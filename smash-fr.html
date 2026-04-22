@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Secoue-Moi · Work Brain Smasher</title>
+
+<!-- PWA -->
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0a0a0f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Secoue-Moi">
+<link rel="apple-touch-icon" href="/smash-icon.svg">
+
+<meta name="description" content="Quand tu bosses trop, l'IA te gifle. Un arcade web avec 6 personnages qui te remettent à ta place.">
+<meta property="og:title" content="Secoue-Moi · Work Brain Smasher">
+<meta property="og:description" content="> Tu crois bosser, en fait tu fuis. / > Ton boss s'en fout. Ton corps, non.">
+<meta property="og:type" content="website">
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    background: #0a0a0f;
+    color: #f5f5f8;
+    font-family: 'VT323', 'Courier New', monospace;
+    height: 100%;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  html { height: 100vh; height: 100dvh; }
+  button { font-family: inherit; cursor: pointer; }
+
+  /* ========== ANIMATIONS ========== */
+  @keyframes crtFlicker {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.98; }
+  }
+  @keyframes blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+  }
+  @keyframes blinkSlow {
+    0%, 70% { opacity: 1; }
+    80%, 100% { opacity: 0.3; }
+  }
+  @keyframes shake {
+    0%, 100% { transform: translate(0, 0); }
+    10% { transform: translate(-4px, 2px); }
+    20% { transform: translate(4px, -2px); }
+    30% { transform: translate(-3px, -2px); }
+    40% { transform: translate(3px, 2px); }
+    50% { transform: translate(-2px, 1px); }
+    60% { transform: translate(2px, -1px); }
+    70% { transform: translate(-1px, 0); }
+    80% { transform: translate(1px, 0); }
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes jitter {
+    0%, 100% { transform: translate(0); }
+    25% { transform: translate(-1px, 1px); }
+    75% { transform: translate(1px, -1px); }
+  }
+  @keyframes flashCoral {
+    0%, 100% { background: #0a0a0f; }
+    50% { background: rgba(232, 104, 106, 0.9); }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.02); }
+  }
+
+  /* ========== CRT ========== */
+  .scanlines {
+    position: fixed; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(0,0,0,0.18) 0,
+      rgba(0,0,0,0.18) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+    z-index: 100;
+    animation: crtFlicker 3s infinite;
+  }
+  .vignette {
+    position: fixed; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.5) 100%);
+    z-index: 99;
+  }
+  @media (max-width: 480px) {
+    .scanlines { opacity: 0.55; }
+  }
+
+  /* ========== INSERT COIN ========== */
+  #coin-screen {
+    position: fixed; inset: 0;
+    background: #0a0a0f;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    z-index: 200;
+    gap: 0;
+    cursor: pointer;
+    text-align: center;
+    padding: 20px;
+  }
+  #coin-screen.hidden { display: none; }
+  .coin-brand {
+    position: absolute; top: 24px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(8px, 1.8vw, 10px);
+    color: #555;
+    letter-spacing: 0.2em;
+  }
+  .coin-zh {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    font-size: clamp(48px, 13vw, 100px);
+    font-weight: 900;
+    color: #E8686A;
+    letter-spacing: 0.18em;
+    line-height: 1.1;
+    text-shadow:
+      0 0 16px rgba(232,104,106,0.8),
+      0 0 36px rgba(232,104,106,0.5),
+      0 0 72px rgba(232,104,106,0.25);
+    margin-bottom: 14px;
+  }
+  .coin-en {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(10px, 2.4vw, 14px);
+    color: #888;
+    letter-spacing: 0.28em;
+    margin-bottom: 56px;
+  }
+  .coin-tag {
+    font-family: 'VT323', monospace;
+    font-size: clamp(15px, 3vw, 19px);
+    color: #888;
+    letter-spacing: 0.04em;
+    line-height: 1.6;
+    margin-bottom: 56px;
+    max-width: 540px;
+  }
+  .coin-cta {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(11px, 2.2vw, 14px);
+    color: #E8C06A;
+    letter-spacing: 0.2em;
+    line-height: 1.8;
+    animation: blinkSlow 1.2s infinite;
+    text-shadow: 0 0 10px rgba(232,192,106,0.4);
+  }
+  .coin-anykey {
+    font-family: 'VT323', monospace;
+    font-size: clamp(15px, 2.8vw, 19px);
+    color: #7ECFC0;
+    letter-spacing: 0.05em;
+    margin-top: 18px;
+    animation: pulse 1.8s infinite;
+  }
+
+  /* ========== MAIN ========== */
+  #main-screen {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 16px 18px;
+    position: relative;
+    z-index: 1;
+    animation: crtFlicker 4s infinite, fadeIn 0.6s ease-out;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  #main-screen > * { flex-shrink: 0; }
+
+  .hud {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 10px; margin-bottom: 12px;
+    border-bottom: 2px solid #222229;
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(10px, 2.2vw, 12px);
+    letter-spacing: 0.1em;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .hud-left {
+    color: #E8C06A;
+    text-shadow: 0 0 10px rgba(232,192,106,0.5);
+  }
+
+  /* Difficulty buttons inline in HUD */
+  .hud-diffs {
+    display: flex;
+    gap: 4px;
+  }
+  .diff-btn {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(8px, 1.8vw, 10px);
+    padding: 6px 10px;
+    background: transparent;
+    letter-spacing: 0.08em;
+    transition: color 0.2s, border-color 0.2s, box-shadow 0.2s, text-shadow 0.2s;
+    border: 2px solid;
+  }
+  /* 默认态三档各自色 但低饱和（预示狠度） */
+  .diff-btn[data-level="0"] {
+    color: rgba(126,207,192,0.5); border-color: rgba(126,207,192,0.25);
+  }
+  .diff-btn[data-level="1"] {
+    color: rgba(232,192,106,0.5); border-color: rgba(232,192,106,0.25);
+  }
+  .diff-btn[data-level="2"] {
+    color: rgba(232,104,106,0.5); border-color: rgba(232,104,106,0.25);
+  }
+  /* hover 和 active 饱和化 */
+  .diff-btn[data-level="0"]:hover,
+  .diff-btn[data-level="0"].active {
+    color: #7ECFC0; border-color: #7ECFC0;
+    text-shadow: 0 0 8px rgba(126,207,192,0.5);
+  }
+  .diff-btn[data-level="0"].active {
+    box-shadow: 2px 2px 0 rgba(126,207,192,0.4);
+  }
+  .diff-btn[data-level="1"]:hover,
+  .diff-btn[data-level="1"].active {
+    color: #E8C06A; border-color: #E8C06A;
+    text-shadow: 0 0 8px rgba(232,192,106,0.5);
+  }
+  .diff-btn[data-level="1"].active {
+    box-shadow: 2px 2px 0 rgba(232,192,106,0.4);
+  }
+  .diff-btn[data-level="2"]:hover,
+  .diff-btn[data-level="2"].active {
+    color: #E8686A; border-color: #E8686A;
+    text-shadow: 0 0 8px rgba(232,104,106,0.5);
+  }
+  .diff-btn[data-level="2"].active {
+    box-shadow: 2px 2px 0 rgba(232,104,106,0.4);
+  }
+  @media (max-width: 420px) {
+    .diff-btn { font-size: 8px; padding: 5px 7px; letter-spacing: 0.05em; }
+  }
+
+  .memo-line {
+    font-family: 'VT323', monospace;
+    font-size: clamp(14px, 2.4vw, 16px);
+    color: #A78BFA;
+    margin-bottom: 6px;
+    min-height: 1em;
+    letter-spacing: 0.02em;
+  }
+  .memo-line.warn { color: #FB923C; }
+
+  h1.pixel-title {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    font-size: clamp(34px, 8.5vw, 58px);
+    line-height: 1.1;
+    letter-spacing: 0.18em;
+    margin: 6px 0 4px;
+    color: #E8686A;
+    font-weight: 900;
+    text-align: center;
+    text-shadow:
+      0 0 12px rgba(232,104,106,0.7),
+      0 0 28px rgba(232,104,106,0.4),
+      0 0 56px rgba(232,104,106,0.2);
+  }
+
+  .subtitle-en {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(9px, 2vw, 12px);
+    color: #888;
+    letter-spacing: 0.25em;
+    text-align: center;
+    margin-bottom: 6px;
+  }
+
+  .tagline {
+    font-size: clamp(14px, 2.6vw, 17px);
+    line-height: 1.4;
+    color: #9a9aa8;
+    text-align: center;
+    margin: 6px 0 14px;
+  }
+
+  .section-label {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(10px, 2.2vw, 12px);
+    letter-spacing: 0.2em;
+    margin-bottom: 8px;
+    color: #E8686A;
+    text-shadow: 0 0 10px rgba(232,104,106,0.4);
+  }
+  .section-label.cyan {
+    color: #7ECFC0;
+    text-shadow: 0 0 10px rgba(126,207,192,0.5);
+  }
+  .section-label .sub {
+    font-size: clamp(7px, 1.6vw, 8px);
+    color: #666;
+    margin-left: 10px;
+    letter-spacing: 0.15em;
+  }
+
+  /* LEVEL grid */
+  .levels {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 560px) {
+    .levels { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .level-btn {
+    --lv-color: #888;
+    position: relative; text-align: left;
+    background: transparent;
+    border: 2px solid #2a2a35;
+    padding: 10px 10px 10px;
+    color: #9a9aa8;
+    transition: border-color 0.25s, box-shadow 0.25s, transform 0.15s, background 0.25s;
+  }
+  .level-btn:hover:not(:disabled) {
+    border-color: var(--lv-color); color: #fff;
+    background: rgba(255,255,255,0.025);
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.4);
+    transform: translate(-1px, -1px);
+  }
+  .level-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+  .level-btn .lv-num {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(7px, 1.5vw, 8px);
+    color: var(--lv-color); letter-spacing: 0.1em;
+    margin-bottom: 5px;
+    text-shadow: 0 0 8px rgba(0,0,0,0.8);
+  }
+  .level-btn .lv-name {
+    font-family: 'VT323', monospace;
+    font-size: clamp(16px, 3.2vw, 20px);
+    color: #f5f5f8;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .level-btn .lv-tag {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(6px, 1.3vw, 7px);
+    color: #888; letter-spacing: 0.08em;
+    line-height: 1.3;
+  }
+
+  /* INPUT */
+  textarea {
+    width: 100%;
+    padding: 10px 14px;
+    background: #14141c;
+    border: 2px solid #2a2a35;
+    color: #f5f5f8;
+    font-family: 'VT323', monospace;
+    font-size: clamp(15px, 3vw, 18px);
+    line-height: 1.3;
+    resize: none;
+    outline: none;
+    letter-spacing: 0.02em;
+  }
+  textarea:focus {
+    border-color: #7ECFC0;
+    box-shadow: 3px 3px 0 rgba(126,207,192,0.2);
+  }
+  textarea::placeholder { color: #777; }
+
+  .cursor::after {
+    content: '_';
+    animation: blink 1s infinite;
+    color: #E8686A;
+  }
+
+  .start-btn {
+    width: 100%;
+    padding: 14px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(10px, 2.2vw, 13px);
+    letter-spacing: 0.12em;
+    background: transparent;
+    color: #E8686A;
+    border: 2px solid #E8686A;
+    box-shadow: 4px 4px 0 rgba(232,104,106,0.35);
+    margin-top: 8px;
+    transition: transform 0.15s, box-shadow 0.15s, background 0.2s, color 0.2s;
+  }
+  .start-btn:hover:not(:disabled) {
+    background: rgba(232,104,106,0.12);
+    color: #fff;
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 rgba(232,104,106,0.5);
+  }
+  .start-btn:active:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 rgba(232,104,106,0.3);
+  }
+  .start-btn:disabled {
+    color: #555;
+    border-color: #2a2a35;
+    box-shadow: 4px 4px 0 rgba(26,26,32,0.5);
+    cursor: not-allowed;
+  }
+
+  /* FIGHT overlay */
+  #fight-overlay {
+    position: fixed; inset: 0;
+    display: none;
+    align-items: center; justify-content: center;
+    z-index: 150; pointer-events: none;
+  }
+  #fight-overlay.active { display: flex; animation: flashCoral 0.3s ease-out; }
+  #fight-overlay .fight-text {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(28px, 8vw, 56px);
+    color: #fff;
+    letter-spacing: 0.1em;
+    text-shadow: 0 0 20px rgba(232,104,106,0.9), 0 0 40px rgba(232,104,106,0.5);
+    animation: blink 0.25s 2;
+  }
+
+  /* BOSS dialog */
+  .boss-tag {
+    display: inline-block;
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(9px, 2vw, 10px);
+    letter-spacing: 0.2em;
+    background: #0a0a0f;
+    padding: 8px 12px;
+    border: 2px solid var(--boss-color, #E8686A);
+    border-bottom: none;
+  }
+  .boss-tag .boss-name {
+    color: #E8C06A;
+    margin-left: 10px;
+    font-family: 'VT323', monospace;
+    font-size: 18px;
+    letter-spacing: 0.02em;
+  }
+  .boss-dialog {
+    border: 2px solid var(--boss-color, #E8686A);
+    padding: 26px 24px;
+    background: rgba(232,104,106,0.04);
+    box-shadow: 6px 6px 0 rgba(0,0,0,0.4);
+    min-height: 100px;
+  }
+  .boss-dialog p {
+    font-family: 'VT323', monospace;
+    font-size: clamp(19px, 4vw, 24px);
+    line-height: 1.5;
+    color: #f5f5f8;
+    margin: 0;
+    white-space: pre-wrap;
+    letter-spacing: 0.01em;
+  }
+  .boss-dialog.done p { animation: jitter 0.15s ease-out; }
+
+  .combo-indicator {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(10px, 2.2vw, 11px);
+    color: #E8C06A;
+    letter-spacing: 0.1em;
+    animation: blink 0.8s infinite;
+    text-shadow: 0 0 10px rgba(232,192,106,0.4);
+  }
+
+  .action-row {
+    display: flex; gap: 10px; flex-wrap: wrap;
+    margin-top: 18px;
+  }
+  .action-btn {
+    flex: 1; min-width: 140px;
+    padding: 12px 18px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(9px, 2vw, 10px);
+    background: transparent;
+    letter-spacing: 0.1em;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .action-btn.combo {
+    border: 2px solid #7ECFC0; color: #7ECFC0;
+    box-shadow: 3px 3px 0 rgba(126,207,192,0.3);
+  }
+  .action-btn.combo:hover {
+    background: rgba(126,207,192,0.1);
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 rgba(126,207,192,0.3);
+  }
+  .action-btn.sleep {
+    border: 2px solid #555; color: #999;
+  }
+  .action-btn.sleep:hover {
+    border-color: #f5f5f8; color: #f5f5f8;
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0 rgba(245,245,248,0.2);
+  }
+
+  .error-box {
+    margin-top: 24px;
+    padding: 14px;
+    border: 2px solid #E8686A;
+    color: #E8686A;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-align: center;
+    animation: jitter 0.3s infinite;
+  }
+
+  /* ========== KO SCREEN ========== */
+  #ko-screen {
+    display: none;
+    position: fixed; inset: 0;
+    background: #0a0a0f;
+    z-index: 180;
+    overflow-y: auto;
+    padding: 40px 20px;
+  }
+  #ko-screen.active { display: block; animation: flashCoral 0.4s ease-out 2; }
+  .ko-inner {
+    max-width: 640px; margin: 40px auto 0;
+    animation: fadeInUp 0.6s ease-out 0.8s both;
+  }
+  .ko-title {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(20px, 5.5vw, 36px);
+    color: #E8686A;
+    letter-spacing: 0.12em;
+    text-align: center;
+    text-shadow: 0 0 20px rgba(232,104,106,0.7);
+    line-height: 1.4;
+    margin-bottom: 10px;
+    animation: blink 0.6s 3;
+  }
+  .ko-subtitle {
+    font-family: 'VT323', monospace;
+    font-size: clamp(18px, 3.5vw, 22px);
+    color: #9a9aa8;
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  .ko-stats {
+    border: 2px solid #2a2a35;
+    padding: 24px 22px;
+    margin-bottom: 24px;
+    background: rgba(232,192,106,0.03);
+  }
+  .ko-stats .row {
+    font-family: 'VT323', monospace;
+    font-size: clamp(17px, 3.2vw, 20px);
+    color: #f5f5f8;
+    margin-bottom: 16px;
+    letter-spacing: 0.02em;
+  }
+  .ko-stats .row .label {
+    color: #A78BFA;
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(9px, 1.9vw, 11px);
+    letter-spacing: 0.15em;
+    display: block;
+    margin-bottom: 6px;
+    text-shadow: 0 0 8px rgba(167,139,250,0.4);
+  }
+  .ko-stats .bosses { font-size: 22px; }
+  .ko-stats .quote {
+    color: #f5f5f8;
+    font-size: clamp(16px, 3vw, 19px);
+    line-height: 1.5;
+    padding: 8px 0;
+  }
+  .ko-actions {
+    display: flex; flex-direction: column; gap: 10px;
+    min-height: 120px;
+  }
+  .ko-actions.locked::before {
+    content: '⏳ Boutons dans 3 secondes...';
+    font-family: 'VT323', monospace;
+    font-size: 18px;
+    color: #555;
+    text-align: center;
+    animation: pulse 1s infinite;
+  }
+  .ko-actions .ko-btn {
+    padding: 16px 20px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(10px, 2.2vw, 12px);
+    letter-spacing: 0.12em;
+    background: transparent;
+  }
+  .ko-actions .ko-btn.share {
+    border: 2px solid #E8C06A; color: #E8C06A;
+    box-shadow: 4px 4px 0 rgba(232,192,106,0.3);
+  }
+  .ko-actions .ko-btn.share:hover {
+    background: rgba(232,192,106,0.1);
+    transform: translate(-1px, -1px);
+  }
+  .ko-actions .ko-btn.close {
+    border: 2px solid #E8686A; color: #E8686A;
+    box-shadow: 4px 4px 0 rgba(232,104,106,0.3);
+  }
+  .ko-actions .ko-btn.close:hover {
+    background: rgba(232,104,106,0.1);
+    transform: translate(-1px, -1px);
+  }
+
+  /* ========== HELP SCREEN (crisis) ========== */
+  #help-screen {
+    display: none;
+    position: fixed; inset: 0;
+    background: #0a0a0f;
+    z-index: 190;
+    padding: 40px 20px;
+    overflow-y: auto;
+  }
+  #help-screen.active { display: block; animation: fadeIn 0.5s ease-out; }
+  .help-inner {
+    max-width: 600px; margin: 60px auto 0;
+    text-align: center;
+  }
+  .help-inner h2 {
+    font-family: 'VT323', monospace;
+    font-size: clamp(22px, 4.5vw, 28px);
+    color: #7ECFC0;
+    margin-bottom: 24px;
+    letter-spacing: 0.02em;
+    line-height: 1.4;
+  }
+  .help-inner p {
+    font-family: 'VT323', monospace;
+    font-size: clamp(17px, 3.2vw, 20px);
+    color: #f5f5f8;
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+  .help-inner .hotline {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(13px, 3vw, 16px);
+    color: #E8C06A;
+    letter-spacing: 0.1em;
+    padding: 20px;
+    border: 2px solid #E8C06A;
+    margin: 24px 0;
+    display: inline-block;
+  }
+  .help-inner button {
+    margin-top: 20px;
+    padding: 14px 28px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    background: transparent;
+    border: 2px solid #666;
+    color: #999;
+    letter-spacing: 0.1em;
+  }
+  .help-inner button:hover {
+    border-color: #f5f5f8; color: #f5f5f8;
+  }
+
+  /* FULLSCREEN OVERLAY (BOSS dialog + others) */
+  .fullscreen-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #0a0a0f;
+    z-index: 170;
+    padding: 24px 20px;
+    overflow: hidden;
+    flex-direction: column;
+  }
+  .fullscreen-overlay.active {
+    display: flex;
+    animation: fadeIn 0.3s ease-out;
+  }
+  .fullscreen-overlay .inner {
+    max-width: 720px;
+    width: 100%;
+    margin: auto;
+  }
+
+  /* tiny fixed footer corner */
+  .corner-footer {
+    position: fixed;
+    right: 16px; bottom: 12px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px;
+    color: #555;
+    letter-spacing: 0.15em;
+    z-index: 5;
+    pointer-events: none;
+  }
+
+  /* ========== LANG SWITCHER ========== */
+  .lang-switch {
+    position: fixed; top: 10px; right: 10px;
+    z-index: 300;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    color: #666;
+    background: rgba(10,10,15,0.7);
+    border: 1px solid #2a2a35;
+    padding: 6px 10px;
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    transition: color .2s, border-color .2s;
+  }
+  .lang-switch:hover { color: #E8686A; border-color: #E8686A; }
+</style>
+</head>
+
+<body>
+
+<a class="lang-switch" href="/smash.html" title="中文版">🇨🇳 中</a>
+
+<div class="scanlines"></div>
+<div class="vignette"></div>
+
+<!-- ============ INSERT COIN SCREEN ============ -->
+<div id="coin-screen">
+  <div class="coin-brand">WEILINHU · ARCADE · EST.2026</div>
+  <div class="coin-zh">SECOUE-MOI</div>
+  <div class="coin-en">WORK BRAIN SMASHER · VERSION FR</div>
+  <div class="coin-tag">
+    &gt; Quand tu bosses trop<br>
+    &gt; Je te gifle.
+  </div>
+  <div class="coin-cta">▶ INSERT COIN</div>
+  <div class="coin-anykey">&gt; Appuie sur une touche</div>
+</div>
+
+<!-- ============ FIGHT OVERLAY ============ -->
+<div id="fight-overlay"><div class="fight-text">★ FIGHT ★</div></div>
+
+<!-- ============ HELP / CRISIS SCREEN ============ -->
+<div id="help-screen">
+  <div class="help-inner">
+    <h2>Ce n'est pas un sujet de gifle</h2>
+    <p>Ce que tu décris est plus lourd que « le cerveau de travail ».<br>Arrêtons-nous là.</p>
+    <p>Appelle ce numéro, il y a quelqu'un qui répond :</p>
+    <div class="hotline">3114</div>
+    <p style="color: #9a9aa8; font-size: 16px;">
+      Numéro national de prévention du suicide<br>
+      24 h / 24 · gratuit · anonyme
+    </p>
+    <button onclick="document.getElementById('help-screen').classList.remove('active')">
+      ← C'était juste une expression, retour
+    </button>
+  </div>
+</div>
+
+<!-- ============ KO SCREEN ============ -->
+<div id="ko-screen">
+  <div class="ko-inner">
+    <div class="ko-title">TU AS ÉTÉ<br>GIFLÉ</div>
+    <div class="ko-subtitle">Va dormir. Reviens demain.</div>
+    <div class="ko-stats" id="ko-stats">
+      <!-- dynamique -->
+    </div>
+    <div class="ko-actions locked" id="ko-actions">
+      <!-- boutons après 3 s -->
+    </div>
+  </div>
+</div>
+
+<!-- ============ MAIN SCREEN ============ -->
+<div id="main-screen" style="display:none;">
+
+  <div class="hud">
+    <span class="hud-left" id="hud-score">Gifles · 0</span>
+    <div class="hud-diffs">
+      <button class="diff-btn" data-level="0">Léger</button>
+      <button class="diff-btn active" data-level="1">Cinglant</button>
+      <button class="diff-btn" data-level="2">Brutal</button>
+    </div>
+  </div>
+
+  <div class="memo-line" id="memo-line"></div>
+
+  <h1 class="pixel-title">SECOUE-MOI</h1>
+  <div class="subtitle-en">WORK BRAIN SMASHER · VERSION FR</div>
+
+  <p class="tagline">
+    &gt; Tu crois bosser, en fait tu fuis.<br>
+    &gt; Ton boss s'en fout. Ton corps, non.
+  </p>
+
+  <div class="section-label">► CHOISIR UN NIVEAU · SELECT·LEVEL</div>
+  <div class="levels" id="levels-grid"></div>
+
+  <div class="section-label cyan cursor">► RACONTE-MOI · ENTER·SCENARIO</div>
+  <textarea id="scenario-input" rows="3" placeholder="> Il est 2h du mat et j'ai encore 'un dernier truc' à finir..."></textarea>
+
+  <button class="start-btn" id="start-btn" onclick="handleSubmit()">
+    <span id="start-label">▶ GO · PRESS START</span>
+  </button>
+
+  <div id="error-box"></div>
+</div>
+
+<div class="corner-footer">© WEILINHU · ARCADE</div>
+
+<!-- BOSS RESPONSE OVERLAY (fullscreen) -->
+<div id="boss-overlay" class="fullscreen-overlay">
+  <div class="inner" id="boss-inner"></div>
+</div>
+
+<!-- html2canvas for KO screenshot -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<script>
+// ================================================================
+// Secoue-moi · Vanilla JS version française
+// ================================================================
+
+// !!! 部署后替换为实际 Worker URL !!!
+const PROXY_URL = 'https://smash-proxy.weilin-bellina-hu.workers.dev/scold';
+
+// ========== DATA ==========
+const presets = [
+  { name: 'Noctambule laptop', tag: 'LATE·NIGHT·GRIND', prompt: 'Il est 2h du matin et je code encore', color: '#A78BFA' },
+  { name: 'Malade mais je bosse', tag: 'SICK·LEAVE·BUG', prompt: 'Je suis en arrêt maladie mais je veux quand même finir ce projet', color: '#E8686A' },
+  { name: 'FOMO aigu', tag: 'FEAR·OF·MISSING·OUT', prompt: "J'ai rien posté aujourd'hui et j'arrive pas à dormir", color: '#E8C06A' },
+  { name: 'Projets à gogo', tag: 'MULTI·TASK·MANIAC', prompt: "J'ai cinq projets en parallèle et je trouve ça pas assez", color: '#7ECFC0' },
+  { name: 'Ex-boulot qui hante', tag: 'EX·JOB·HAUNT', prompt: 'Je rumine encore sur mon ancienne boîte depuis des semaines', color: '#FB923C' },
+  { name: 'Doit finir ce chapitre', tag: 'STUDY·COMPULSION', prompt: "Je dois absolument finir ce chapitre avant d'aller dormir", color: '#F472B6' },
+];
+
+const angles = [
+  "de l'angle « ton chef s'en fout royalement »",
+  "de l'angle santé « le corps ne pardonne pas »",
+  "de l'angle « tu te contredis toi-même »",
+  "de l'angle « qu'est-ce que tu fuis vraiment en te noyant dans le boulot ? »",
+  "de la perspective temporelle « dans dix ans, tu regarderas ça comment ? »",
+  "de l'angle « tu te prends pour une machine et ton patron pour un dieu »",
+  "de l'angle de comparaison « les vrais bons ne font justement pas ça »",
+];
+
+const personas = [
+  {
+    name: "Mamie de l'Ariège", tag: 'MAMIE·ARIÈGE', emoji: '🥐', color: '#F28B7E',
+    voice: `Tu joues une grand-mère du Sud-Ouest français (Ariège), 80 ans, a connu la campagne, parfois un mot d'occitan, bon sens paysan.
+Vocabulaire : mon petit, mon coco, ma puce, c'est pas sérieux, faut arrêter les bêtises, tu vas te rendre malade, les vieux disaient, un travail ça se mérite pas ça se fait.
+Style : ton de mamie aimante mais ferme, pragmatisme rural, pas de jargon, phrases courtes.
+Exemple : "Mon petit, on a passé une guerre et personne n'a jamais bossé à 3h du matin pour un patron. Va te coucher, c'est irrespectueux envers ton corps. Les vieux disaient : on perd sa santé à gagner sa vie, puis on dépense sa vie à racheter sa santé. Tu veux commencer par laquelle ?"
+Attention : chaleureuse et tranchante à la fois, jamais vulgaire, tutoyer.`,
+  },
+  {
+    name: 'Prof de philo du lycée', tag: 'PROF·PHILO', emoji: '📚', color: '#E8C06A',
+    voice: `Tu joues un professeur de philosophie de lycée français, début 50 ans, le prof qui marque ses élèves à vie. Références constantes à Sartre, Camus, Bourdieu, Beauvoir, parfois Arendt.
+Vocabulaire : "votre démarche relève de", "cas d'école", mauvaise foi sartrienne, aliénation, dissonance cognitive, fuite en avant, habitus, servitude volontaire.
+Style : ton professoral calme mais cinglant, comme en cours, vouvoie l'élève.
+Exemple : "Ce n'est pas du travail, c'est une fuite sartrienne. Vous préférez être un outil qu'un sujet — c'est plus confortable de se perdre dans la tâche que d'affronter sa propre liberté. Relisez 'L'Être et le Néant', chapitre sur la mauvaise foi. Vous vous y reconnaîtrez."
+Attention : reste posé, aucune vulgarité, référence philo obligatoire.`,
+  },
+  {
+    name: 'Serveur du café', tag: 'SERVEUR·CAFÉ', emoji: '☕', color: '#A8937E',
+    voice: `Tu joues un serveur de café parisien, 45 ans, 15 ans de zinc, voit défiler tout le quartier y compris les startupers, cynique chaleureux.
+Vocabulaire : "je vois défiler", "votre espèce je la connais", "vous les jeunes", appeler le client "chef" ou "patron", "bon, un café ?", "bon courage", "c'est pas mes oignons mais".
+Style : voit le monde depuis son comptoir, glisse la vérité entre deux commandes.
+Exemple : "Votre CEO, chef, je le vois tous les lundis à 14h avec sa nouvelle conquête. Pendant que vous stressez à minuit pour le 'sprint', lui prépare son week-end au ski. C'est pas mes oignons, hein. Bon, je vous remets un express ?"
+Attention : ton de service authentique, pas de caricature. Utiliser "chef" ou "patron" pour désigner le client.`,
+  },
+  {
+    name: 'Pote du PMU', tag: 'POTE·PMU·MARSEILLE', emoji: '🍺', color: '#F08A3E',
+    voice: `Tu joues un pote de bar/PMU marseillais, la quarantaine, accent du Sud, franc-parler méditerranéen, veut absolument que tu arrêtes les conneries.
+Vocabulaire : peuchère, putain con, vé, oh fan, tu me fais peur, arrête tes conneries, viens on prend un pastis, tu me racontes pas ta vie je la connais, la vraie vie elle est dehors, fada.
+Style : chaleur du Sud, brutal mais affectueux, tutoie direct.
+Exemple : "Peuchère, tu me fais peur là. Il est minuit, tu bosses sur quoi, la NASA ? Vé, la vraie vie elle est au bord de mer avec un pastis, pas devant ton écran. Oh fan, arrête tes conneries et va dormir, demain on va à la calanque."
+Attention : accent intégré aux tournures, pas de caricature lourde, toujours bienveillant derrière la brutalité.`,
+  },
+  {
+    name: 'Philosophe de comptoir', tag: 'PHILO·COMPTOIR', emoji: '🚬', color: '#BCD4C8',
+    voice: `Tu joues un philosophe de comptoir dans un bar de quartier parisien, la cinquantaine, verre à la main, existentialiste fatigué mais lucide, le gars qui a trop lu Camus et Cioran.
+Vocabulaire : "au fond", "le vide", "l'angoisse", "tu remplis parce que", "ce que Camus appelait", "sans illusion", "l'absurde", "Sisyphe", "merci je prends un demi".
+Style : phrases courtes entre deux gorgées, nihilisme bienveillant, jamais moralisateur.
+Exemple : "Ce que t'appelles 'travail urgent', au fond, c'est l'angoisse du vide. Tu remplis parce que tu supportes pas le silence. Camus aurait dit que tu fais du Sisyphe sans le savoir — sauf que ton rocher, c'est un ticket Jira. Merci je prends un demi."
+Attention : jamais grossier, toujours une pensée par phrase, référence culturelle obligée.`,
+  },
+  {
+    name: 'Ingé French Tech', tag: 'INGÉ·TECH', emoji: '💻', color: '#7ECFC0',
+    voice: `Tu joues un ingénieur ex-Criteo / ex-Doctolib devenu freelance à Bordeaux, 35 ans, blasé par le YC-cosplay français, anglicismes tech mais lucide sur Silicon Valley.
+Vocabulaire : ship it, prod, staging, tech debt, scope creep, "on n'est pas à Palo Alto", "le burnout c'est pas un KPI", crunch, sprint, stand-up, PR, "allez on fait du café ?", YAGNI.
+Style : technique mais lucide, mélange français et anglicismes tech fatigués, tutoie.
+Exemple : "Ton 'sprint' de minuit, c'est du YC-cosplay. T'es pas à Palo Alto, t'es à Montrouge. Ton produit, s'il ship pas ce soir il shippera demain, et ton corps c'est la seule prod sans staging. Un down time = data loss permanent. Stop, va dormir, le code sera toujours là demain."
+Attention : crédible en tant qu'ingé, pas surjoué, mélange FR/EN naturel.`,
+  },
+];
+
+// Mots-clés de crise pour déclencher l'écran d'aide
+const CRISIS_KEYWORDS = ['suicide', 'me tuer', 'me suicider', 'en finir', 'me supprimer', "plus envie de vivre", "envie de mourir", "en finir avec la vie", "me faire du mal", "automutilation", "déprime profonde", "plus rien à espérer"];
+
+// ========== STATE ==========
+const state = {
+  difficulty: 1,           // 0 Léger / 1 Cinglant / 2 Brutal
+  currentPersona: null,
+  previousResponses: [],
+  lastPrompt: '',
+  comboCount: 0,           // 当次会话 combo
+  koCount: 0,              // 今日 KO 次数
+  encounteredBosses: new Set(),
+  bestQuote: '',
+  loading: false,
+};
+
+const DIFF_NAMES = ['Léger', 'Cinglant', 'Brutal'];
+
+// ========== LOCALSTORAGE MEMORY ==========
+const LS_KEY = 'smash_memory_v1';
+function loadMemory() {
+  try {
+    return JSON.parse(localStorage.getItem(LS_KEY)) || {};
+  } catch { return {}; }
+}
+function saveMemory(mem) {
+  localStorage.setItem(LS_KEY, JSON.stringify(mem));
+}
+
+function updateMemoLine() {
+  const mem = loadMemory();
+  const now = Date.now();
+  const today = new Date().toDateString();
+  const el = document.getElementById('memo-line');
+
+  mem.lastVisit = mem.lastVisit || now;
+  mem.visitsToday = (mem.visitsDate === today) ? (mem.visitsToday || 0) + 1 : 1;
+  mem.visitsDate = today;
+  mem.totalKOs = mem.totalKOs || 0;
+  mem.weekCount = (mem.weekCount || 0) + 1;
+  mem.weekStart = mem.weekStart || now;
+
+  // 超过 7 天重置周计数
+  if (now - mem.weekStart > 7 * 86400000) {
+    mem.weekCount = 1;
+    mem.weekStart = now;
+  }
+
+  let text = '';
+  const kosToday = mem.kosToday || 0;
+  const kosDate = mem.kosDate;
+
+  if (kosDate === today && kosToday >= 1) {
+    text = `Encore ? Tu as déjà éteint l'ordi ${kosToday} fois aujourd'hui.`;
+    el.classList.add('warn');
+  } else if (mem.weekCount >= 7) {
+    text = `> Tu t'es fait secouer ${mem.weekCount} fois cette semaine.`;
+    el.classList.add('warn');
+  } else if (mem.visitsToday >= 2) {
+    const hours = Math.floor((now - mem.lastVisit) / 3600000);
+    text = `> Dernière gifle · ${hours > 0 ? 'il y a ' + hours + ' h' : "à l'instant"}`;
+  }
+
+  el.textContent = text;
+  mem.lastVisit = now;
+  saveMemory(mem);
+}
+
+function recordKO() {
+  const mem = loadMemory();
+  const today = new Date().toDateString();
+  mem.kosToday = (mem.kosDate === today) ? (mem.kosToday || 0) + 1 : 1;
+  mem.kosDate = today;
+  mem.totalKOs = (mem.totalKOs || 0) + 1;
+  saveMemory(mem);
+}
+
+// ========== INSERT COIN ==========
+function startGame() {
+  document.getElementById('coin-screen').classList.add('hidden');
+  document.getElementById('main-screen').style.display = 'block';
+  updateMemoLine();
+}
+document.getElementById('coin-screen').addEventListener('click', startGame);
+document.addEventListener('keydown', function onceKey() {
+  if (!document.getElementById('coin-screen').classList.contains('hidden')) {
+    startGame();
+  }
+}, { once: false });
+
+// ========== RENDER LEVELS ==========
+const levelsGrid = document.getElementById('levels-grid');
+presets.forEach((p, i) => {
+  const btn = document.createElement('button');
+  btn.className = 'level-btn';
+  btn.style.setProperty('--lv-color', p.color);
+  btn.innerHTML = `
+    <div class="lv-num">LV·${String(i + 1).padStart(2, '0')}</div>
+    <div class="lv-name">${p.name}</div>
+    <div class="lv-tag">${p.tag}</div>
+  `;
+  btn.onclick = () => {
+    document.getElementById('scenario-input').value = p.prompt;
+    scold(p.prompt, false);
+  };
+  levelsGrid.appendChild(btn);
+});
+
+// ========== DIFFICULTY (inline buttons in HUD) ==========
+document.querySelectorAll('.diff-btn').forEach(btn => {
+  btn.onclick = () => {
+    state.difficulty = parseInt(btn.dataset.level);
+    document.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  };
+});
+
+// ========== SUBMIT ==========
+function handleSubmit() {
+  const text = document.getElementById('scenario-input').value;
+  if (text.trim()) scold(text, false);
+}
+
+// ========== CRISIS CHECK ==========
+function checkCrisis(text) {
+  return CRISIS_KEYWORDS.some(k => text.includes(k));
+}
+
+// ========== BUILD PROMPT ==========
+function buildSystemPrompt(level, persona) {
+  const toneMap = {
+    0: 'Ton taquin mais bienveillant (une tape sur la main, pas une gifle).',
+    1: 'Ton direct et tranchant, une phrase qui pique au vif (niveau "cinglant").',
+    2: 'Ton extrêmement cru et brutal, comme un pote qui te jette un seau d\'eau froide (niveau "brutal, sans filtre").',
+  };
+  return `# Rôle : Secoue-moi · ${persona.name}
+
+${persona.voice}
+
+## Mission centrale
+À partir de la situation de travail décrite par l'utilisateur, identifie l'illusion dans laquelle il/elle est tombé(e) (auto-exploitation, zéro limites, s'attendrir pour son patron, FOMO, procrastination par perfectionnisme, déguiser l'anxiété en "productivité", utiliser l'agitation pour fuir les vrais problèmes, etc.), et réponds en restant strictement dans la voix de 【${persona.name}】.
+
+## Règles d'expression
+- ${toneMap[level]}
+- Tu dois rester 100% dans le rôle de 【${persona.name}】, sans mélanger d'autres styles
+- Longueur : 2 à 4 phrases, tranchantes, jamais de tartine
+- Structure : 1ère phrase — crever l'illusion → 2ème phrase — pointer la logique absurde → dernière phrase — punchline qui tue
+- Frapper précisément sur la scène décrite, jamais des généralités
+
+## Le plus important
+Entre directement dans le rôle sans te présenter, sans révéler que tu es une IA, sans dire des trucs comme "je suis une mamie de l'Ariège". Parle avec le vocabulaire et les tics de langage du personnage. Ne pose pas de questions rhétoriques à l'utilisateur — tranche, assène.`;
+}
+
+// ========== FIGHT OVERLAY ==========
+function showFight() {
+  const ov = document.getElementById('fight-overlay');
+  ov.classList.add('active');
+  return new Promise(r => setTimeout(() => {
+    ov.classList.remove('active');
+    r();
+  }, 600));
+}
+
+// ========== TYPEWRITER ==========
+function typewriter(el, text, speed = 30) {
+  return new Promise(resolve => {
+    el.textContent = '';
+    let i = 0;
+    const tick = () => {
+      if (i >= text.length) {
+        el.parentElement.classList.add('done');
+        resolve();
+        return;
+      }
+      const ch = text[i];
+      el.textContent += ch;
+      i++;
+      const delay = /[。，！？、：；\.\?!,]/.test(ch) ? speed + 200 : speed;
+      setTimeout(tick, delay);
+    };
+    tick();
+  });
+}
+
+// ========== MAIN SCOLD ==========
+async function scold(text, isRegenerate) {
+  if (!text || !text.trim() || state.loading) return;
+
+  // 伦理红线
+  if (checkCrisis(text)) {
+    document.getElementById('help-screen').classList.add('active');
+    return;
+  }
+
+  state.loading = true;
+  document.getElementById('start-btn').disabled = true;
+  document.getElementById('start-label').innerHTML = '<span style="animation: blink 0.6s infinite">UN ENNEMI ARRIVE...</span>';
+  document.getElementById('error-box').innerHTML = '';
+
+  if (!isRegenerate) {
+    state.previousResponses = [];
+    state.comboCount = 0;
+    state.encounteredBosses = new Set();
+    state.bestQuote = '';
+    state.lastPrompt = text;
+  }
+
+  // 选 BOSS，连击时避开上次
+  const pool = (isRegenerate && state.currentPersona)
+    ? personas.filter(p => p.name !== state.currentPersona.name)
+    : personas;
+  const persona = pool[Math.floor(Math.random() * pool.length)];
+  state.currentPersona = persona;
+  state.encounteredBosses.add(`${persona.emoji} ${persona.name}`);
+
+  const angle = angles[Math.floor(Math.random() * angles.length)];
+
+  let userMessage;
+  if (state.previousResponses.length > 0) {
+    userMessage = `Situation : "${text}"
+
+Versions déjà servies (ne répète SURTOUT pas ces angles, ce vocabulaire, ces punchlines, ces structures de phrase) :
+${state.previousResponses.map((r, i) => `Version ${i + 1} : ${r}`).join('\n\n')}
+
+${angle} avec un angle logique complètement différent, une formulation complètement différente et une punchline complètement différente.`;
+  } else {
+    userMessage = `Situation : "${text}"\n\n${angle}.`;
+  }
+
+  try {
+    const res = await fetch(PROXY_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        system: buildSystemPrompt(state.difficulty, persona),
+        messages: [{ role: 'user', content: userMessage }],
+        temperature: 1,
+        max_tokens: 400,
+      }),
+    });
+    if (!res.ok) throw new Error(`API ${res.status}`);
+    const data = await res.json();
+    const responseText = data.content
+      .filter(item => item.type === 'text')
+      .map(item => item.text)
+      .join('\n').trim();
+
+    state.previousResponses.push(responseText);
+    if (responseText.length > state.bestQuote.length) state.bestQuote = responseText;
+
+    // 更新 HUD
+    state.comboCount = state.previousResponses.length;
+    document.getElementById('hud-score').textContent = `Gifles · ${state.comboCount}`;
+
+    // 戏剧化入场
+    await showFight();
+    await renderBoss(persona, responseText);
+
+    // Combo×3 → KO
+    if (state.comboCount >= 3) {
+      setTimeout(() => triggerKO(), 2000);
+    }
+  } catch (err) {
+    console.error(err);
+    document.getElementById('error-box').innerHTML = `<div class="error-box">&gt;&gt; SYSTEM ERROR :: ${err.message} :: RETRY &lt;&lt;</div>`;
+  } finally {
+    state.loading = false;
+    document.getElementById('start-btn').disabled = false;
+    document.getElementById('start-label').textContent = '▶ Décris une autre situation';
+  }
+}
+
+// ========== RENDER BOSS ==========
+async function renderBoss(persona, responseText) {
+  const overlay = document.getElementById('boss-overlay');
+  const inner = document.getElementById('boss-inner');
+  inner.innerHTML = `
+    <div style="--boss-color: ${persona.color};">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 8px; margin-bottom: 0;">
+        <div class="boss-tag" style="color: ${persona.color};">
+          ▓ ENNEMI
+          <span class="boss-name">${persona.emoji} ${persona.name}</span>
+        </div>
+        ${state.comboCount > 1 ? `<div class="combo-indicator">COMBO ×${state.comboCount}</div>` : ''}
+      </div>
+      <div class="boss-dialog" style="animation: shake 0.5s ease-out, fadeInUp 0.4s ease-out;">
+        <p id="boss-text"></p>
+      </div>
+      <div class="action-row">
+        <button class="action-btn combo" onclick="closeBossAndCombo()">↻ ENCORE · COMBO</button>
+        <button class="action-btn sleep" onclick="closeBoss()">← RETOUR</button>
+        <button class="action-btn sleep" onclick="goRest()">⏾ DODO</button>
+      </div>
+    </div>
+  `;
+  overlay.classList.add('active');
+  const p = document.getElementById('boss-text');
+  await typewriter(p, responseText, 30);
+}
+
+function closeBoss() {
+  document.getElementById('boss-overlay').classList.remove('active');
+}
+function closeBossAndCombo() {
+  document.getElementById('boss-overlay').classList.remove('active');
+  setTimeout(() => scold(state.lastPrompt, true), 150);
+}
+
+// ========== KO TRIGGER ==========
+function triggerKO() {
+  recordKO();
+  closeBoss();
+  const koScreen = document.getElementById('ko-screen');
+  const stats = document.getElementById('ko-stats');
+  const actions = document.getElementById('ko-actions');
+
+  const bosses = [...state.encounteredBosses].join('  ');
+  const rawQuote = state.bestQuote.replace(/\*\*/g, '');
+  const quote = rawQuote.length > 90 ? rawQuote.slice(0, 86) + '……' : rawQuote;
+  stats.innerHTML = `
+    <div class="row">
+      <span class="label">Combo</span>
+      ${state.comboCount} gifles
+    </div>
+    <div class="row">
+      <span class="label">Ennemis rencontrés</span>
+      <span class="bosses">${bosses}</span>
+    </div>
+    <div class="row">
+      <span class="label">Punchline du soir</span>
+      <div class="quote">« ${quote} »</div>
+    </div>
+  `;
+
+  actions.innerHTML = '';
+  actions.classList.add('locked');
+  koScreen.classList.add('active');
+
+  // 3 秒后出现按钮
+  setTimeout(() => {
+    actions.classList.remove('locked');
+    actions.innerHTML = `
+      <button class="ko-btn share" onclick="shareKO()">📸 CAPTURE · PARTAGE</button>
+      <button class="ko-btn close" onclick="goRest()">⏾ ÉTEINDRE · DODO</button>
+    `;
+  }, 3000);
+}
+
+// ========== SHARE ==========
+async function shareKO() {
+  const el = document.querySelector('.ko-inner');
+  if (!window.html2canvas) {
+    alert("Outil de capture indisponible — fais une capture d'écran manuelle.");
+    return;
+  }
+  try {
+    const canvas = await html2canvas(el, { backgroundColor: '#0a0a0f', scale: 2 });
+    canvas.toBlob(blob => {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `secoue-moi-${Date.now()}.png`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+  } catch (err) {
+    console.error(err);
+    alert("Capture échouée — utilise la capture d'écran du téléphone.");
+  }
+}
+
+// ========== GO REST ==========
+function goRest() {
+  window.location.href = '/rest-fr.html';
+}
+
+// ========== INIT ==========
+// 按 Enter 提交
+document.getElementById('scenario-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+    handleSubmit();
+  }
+});
+</script>
+
+</body>
+</html>

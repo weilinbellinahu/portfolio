@@ -704,10 +704,28 @@
     z-index: 5;
     pointer-events: none;
   }
+
+  /* ========== LANG SWITCHER ========== */
+  .lang-switch {
+    position: fixed; top: 10px; right: 10px;
+    z-index: 300;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    color: #666;
+    background: rgba(10,10,15,0.7);
+    border: 1px solid #2a2a35;
+    padding: 6px 10px;
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    transition: color .2s, border-color .2s;
+  }
+  .lang-switch:hover { color: #E8686A; border-color: #E8686A; }
 </style>
 </head>
 
 <body>
+
+<a class="lang-switch" href="/smash-fr.html" title="Version française">🇫🇷 FR</a>
 
 <div class="scanlines"></div>
 <div class="vignette"></div>
