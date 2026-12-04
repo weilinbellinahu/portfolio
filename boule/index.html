@@ -133,8 +133,8 @@
     white-space:pre-wrap;word-break:break-word;background:var(--bg);padding:14px;border-radius:3px;
   }
   .recap .note{font-size:12.5px;color:var(--muted);margin-top:12px}
-  .strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:26px}
-  @media(max-width:700px){.strip{grid-template-columns:repeat(4,1fr);gap:6px}}
+  .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px}
+  @media(max-width:700px){.strip{grid-template-columns:repeat(3,1fr);gap:6px}}
   .strip figure{margin:0;overflow:hidden;border-radius:3px;background:#efece7}
   .strip img{width:100%;height:100%;aspect-ratio:1/1;object-fit:cover;display:block}
   .stripcap{font-size:12.5px;color:var(--muted);margin-top:9px}
@@ -183,14 +183,15 @@
 <p class="deadline" data-t="dl">Commandez avant le <b>lundi 14 décembre</b> pour une boule prête le 17. Après le 14 : passez directement au stand, je peins sur place.</p>
 
 <div class="strip">
-  <figure><img src="img/b06.jpg" alt="Boule peinte à la main : femme et chat"></figure>
-  <figure><img src="img/b02.jpg" alt="Boule peinte à la main avec prénoms"></figure>
-  <figure><img src="img/b09.jpg" alt="Boule peinte à la main : chien"></figure>
-  <figure><img src="img/b04.jpg" alt="Boule peinte à la main : portrait de grand-père"></figure>
-  <figure><img src="img/b03.jpg" alt="Boule peinte à la main : enfant et ourson"></figure>
-  <figure><img src="img/b07.jpg" alt="Boule peinte à la main : lunettes rouges"></figure>
-  <figure><img src="img/b05.jpg" alt="Boule peinte à la main : enfant au bonnet"></figure>
-  <figure><img src="img/b01.jpg" alt="Boule peinte à la main : portrait de grand-mère"></figure>
+  <figure><img src="img/b06.jpg" alt="Boule de Noël peinte à la main"></figure>
+  <figure><img src="img/b02.jpg" alt="Boule de Noël peinte à la main"></figure>
+  <figure><img src="img/b09.jpg" alt="Boule de Noël peinte à la main"></figure>
+  <figure><img src="img/b04.jpg" alt="Boule de Noël peinte à la main"></figure>
+  <figure><img src="img/b03.jpg" alt="Boule de Noël peinte à la main"></figure>
+  <figure><img src="img/b07.jpg" alt="Boule de Noël peinte à la main"></figure>
+  <figure><img src="img/b05.jpg" alt="Boule de Noël peinte à la main"></figure>
+  <figure><img src="img/b01.jpg" alt="Boule de Noël peinte à la main"></figure>
+  <figure><img src="img/b08.jpg" alt="Boule de Noël peinte à la main"></figure>
 </div>
 <p class="stripcap" data-t="s_cap">Des boules déjà réalisées les années précédentes. Chacune est peinte à la main d'après vos photos.</p>
 
@@ -299,10 +300,9 @@
 
     <fieldset>
       <legend data-t="l2">02</legend>
-      <div class="q" data-t="q_mood">L'ambiance</div>
-      <p class="hint" data-t="h_mood">Trois palettes que j'ai composées. Choisissez-en une, puis la couleur du fond.</p>
-      <div class="opts" id="optMood"></div>
-      <div class="swatches" id="optColor" style="margin-top:16px"></div>
+      <div class="q" data-t="q_mood">La couleur du fond</div>
+      <p class="hint" data-t="h_mood">Rouge ou vert de Noël — choisissez le fond de votre boule.</p>
+      <div class="swatches" id="optColor" style="margin-top:4px"></div>
     </fieldset>
 
     <fieldset>
@@ -352,12 +352,6 @@
   </form>
 </div>
 
-<section class="gallery">
-  <h2 data-t="g_title">Déjà réalisées</h2>
-  <p class="hint" data-t="g_note">Enfants, grands-parents, chats, chiens, lunettes, prénom écrit à la main : tout ce qui suit a déjà été peint. Votre boule sera dans le même esprit, jamais identique.</p>
-  <div class="grid"><figure><img loading="lazy" src="img/b01.jpg" alt="Boule de Noël peinte à la main"></figure><figure><img loading="lazy" src="img/b02.jpg" alt="Boule de Noël peinte à la main"></figure><figure><img loading="lazy" src="img/b03.jpg" alt="Boule de Noël peinte à la main"></figure><figure><img loading="lazy" src="img/b04.jpg" alt="Boule de Noël peinte à la main"></figure><figure><img loading="lazy" src="img/b05.jpg" alt="Boule de Noël peinte à la main"></figure><figure><img loading="lazy" src="img/b06.jpg" alt="Boule de Noël peinte à la main"></figure><figure><img loading="lazy" src="img/b07.jpg" alt="Boule de Noël peinte à la main"></figure><figure><img loading="lazy" src="img/b08.jpg" alt="Boule de Noël peinte à la main"></figure><figure><img loading="lazy" src="img/b09.jpg" alt="Boule de Noël peinte à la main"></figure></div>
-</section>
-
 <footer>
   <span data-t="foot">Peinture acrylique à la main, vernis protégé. Chaque boule est unique — le rendu est une illustration, pas un portrait photoréaliste.</span>
 </footer>
@@ -384,18 +378,18 @@ var MOODS = {
   },
   noel:{
     fr:"Noël", zh:"圣诞红绿",
-    colors:["#B4282A","#2D5F3F","#8C1F21","#3E7A52"],
+    colors:["#B4282A","#8C1F21","#D64545","#2D5F3F","#1F4A31","#3E7A52"],
     leaf:"#D4A843", dot:"#ffffff"
   }
 };
 
 var PULLS = [
-  {id:"argyle", fr:"Jacquard",  zh:"菱格纹", a:"#7A2330", b:"#2B5F8C", c:"#D4A843"},
-  {id:"fleuri", fr:"Fleuri",    zh:"碎花",   a:"#3A3A42", b:"#E05A6B", c:"#C9D467"},
-  {id:"pois",   fr:"À pois",    zh:"圆点",   a:"#E8A8BC", b:"#B4282A", c:"#F5D5DC"},
-  {id:"geo",    fr:"Géométrique",zh:"几何块面",a:"#C4502A", b:"#8A8F96", c:"#E8E4DE"},
-  {id:"raye",   fr:"Rayé",      zh:"条纹",   a:"#1F5F55", b:"#E8D5B0", c:"#D4A843"},
-  {id:"uni",    fr:"Uni",       zh:"素色",   a:"#2F6B57", b:"#2F6B57", c:"#2F6B57"}
+  {id:"sapin", fr:"Sapins", zh:"枞树", a:"#F7F3EA", b:"#B4282A", c:"#2D5F3F"},
+  {id:"renne", fr:"Rennes", zh:"驯鹿", a:"#2D5F3F", b:"#F7F3EA", c:"#F7F3EA"},
+  {id:"flocon", fr:"Flocons", zh:"雪花", a:"#B4282A", b:"#F7F3EA", c:"#F7F3EA"},
+  {id:"houx", fr:"Houx & baies", zh:"冬青浆果", a:"#F7F3EA", b:"#B4282A", c:"#2D5F3F"},
+  {id:"sucre", fr:"Sucres d'orge", zh:"拐杖糖", a:"#F7F3EA", b:"#B4282A", c:"#2D5F3F"},
+  {id:"uni", fr:"Uni", zh:"素色", a:"#2D5F3F", b:"#2D5F3F", c:"#2D5F3F"}
 ];
 
 var WHOS = [
@@ -409,10 +403,10 @@ var T = {
   fr:{
     h1:"Votre boule de Noël, peinte à la main",
     lede:"Choisissez l'ambiance et le pull, envoyez une photo. Je peins la boule à la main — à récupérer au marché de Noël du 17 décembre.",
-    q_who:"Taille et nombre de personnes", q_mood:"L'ambiance",
+    q_who:"Taille et nombre de personnes", q_mood:"La couleur du fond",
     b_pet:"Un animal dans le lot",
     h_who:"Un animal compte comme une personne. À 3 personnes, chaque visage est plus petit : les détails restent, mais plus fins.",
-    h_mood:"Trois palettes que j'ai composées. Choisissez-en une, puis la couleur du fond.",
+    h_mood:"Rouge ou vert de Noël — choisissez le fond de votre boule.",
     q_pull:"Le motif du pull",
     h_pull:"C'est ce qui fait reconnaître la personne — choisissez ce qui lui ressemble le plus.",
     q_photo:"La photo",
@@ -428,19 +422,19 @@ var T = {
     b_mail:"Envoyer ma commande par email",
     h_mail:"Important : joignez la photo à cet email avant de l'envoyer.",
     foot:"Peinture acrylique à la main, vernis protégé. Chaque boule est unique — le rendu est une illustration, pas un portrait photoréaliste.",
-    cap_pick:"Choisissez une ambiance pour voir l'aperçu.",
+    cap_pick:"Choisissez une couleur de fond pour voir l'aperçu.",
     cap_live:"Aperçu indicatif — le visage sera peint d'après votre photo, dans mon style illustré.",
     ph_none:"Aucune photo pour l'instant.", ph_ok:"Photo reçue.",
     note:"Le bouton ouvre votre messagerie avec la commande déjà remplie : ajoutez la photo en pièce jointe et envoyez. Paiement sur place le 17 décembre.",
-    copied:"Copié !", need:"Complétez l'ambiance, le pull et votre nom."
+    copied:"Copié !", need:"Choisissez la couleur, le motif, et indiquez votre nom."
   },
   zh:{
     h1:"你的手绘圣诞球",
     lede:"选配色和毛衣花纹，上传一张照片。我手工绘制 —— 12 月 17 日圣诞市集现场取。",
-    q_who:"尺寸和人数", q_mood:"配色调性",
+    q_who:"尺寸和人数", q_mood:"球的底色",
     b_pet:"其中一个是宠物",
     h_who:"宠物算一个人头。3 人时每张脸会小一些 —— 眼镜、毛衣这些细节还在，但画得更细。",
-    h_mood:"三套我搭好的配色。先选一套，再选底色。",
+    h_mood:"圣诞红或圣诞绿 —— 选球的底色。",
     q_pull:"毛衣花纹",
     h_pull:"这是认出人的关键 —— 选最像他/她的那种。",
     q_photo:"照片",
@@ -456,16 +450,16 @@ var T = {
     b_mail:"用邮件发送订单",
     h_mail:"重要：发送前把照片作为附件加进这封邮件。",
     foot:"丙烯手绘，封层保护。每颗都是独一无二的 —— 成品是插画风格，不是写实肖像。",
-    cap_pick:"选一套配色看预览。",
+    cap_pick:"先选底色才能看预览。",
     cap_live:"预览仅示意 —— 脸会照你的照片画，用我的插画风格。",
     ph_none:"还没有照片。", ph_ok:"已收到照片。",
     note:"按钮会打开你的邮件客户端，订单内容已自动填好：把照片作为附件加上再发送即可。12 月 17 日现场付款。",
-    copied:"已复制！", need:"请先选配色、毛衣花纹，并填写你的名字。"
+    copied:"已复制！", need:"请先选底色、毛衣图案，并填写你的名字。"
   }
 };
 
 /* ---------- ÉTAT ---------- */
-var S = { lang:"fr", who:"p1", pet:false, mood:null, color:null, pull:null, photo:null, name:"", buyer:"" };
+var S = { lang:"fr", who:"p1", pet:false, mood:"noel", color:null, pull:null, photo:null, name:"", buyer:"" };
 var $ = function(id){ return document.getElementById(id); };
 
 /* ---------- RENDU DES OPTIONS ---------- */
@@ -480,12 +474,7 @@ function drawPet(){
   b.setAttribute("aria-pressed", String(S.pet));
   b.textContent = T[S.lang].b_pet;
 }
-function drawMood(){
-  $("optMood").innerHTML = Object.keys(MOODS).map(function(k){
-    return '<button type="button" data-mood="'+k+'" aria-pressed="'+(S.mood===k)+'">'+MOODS[k][S.lang]+'</button>';
-  }).join("");
-  drawColors();
-}
+function drawMood(){ drawColors(); }
 function drawColors(){
   var box = $("optColor");
   if(!S.mood){ box.innerHTML=""; return; }
@@ -501,8 +490,9 @@ function drawPulls(){
   }).join("");
   // patterns pour les vignettes
   var defs = PULLS.map(function(p){
-    return '<pattern id="sw_'+p.id+'" width="34" height="34" patternUnits="userSpaceOnUse" '+
-      'style="--pullA:'+p.a+';--pullB:'+p.b+';--pullC:'+p.c+'">'+ patternBody(p.id) +'</pattern>';
+    return '<pattern id="sw_'+p.id+'" width="'+MOTIFTILE+'" height="'+MOTIFTILE+'" patternUnits="userSpaceOnUse" '+
+      'patternTransform="scale(.62)" style="--pullA:'+p.a+';--pullB:'+p.b+';--pullC:'+p.c+'">'+
+      (MOTIFBODY[p.id]||MOTIFBODY.uni) +'</pattern>';
   }).join("");
   var holder = document.getElementById("swdefs");
   if(!holder){
@@ -513,40 +503,30 @@ function drawPulls(){
   }
   holder.innerHTML = "<defs>"+defs+"</defs>";
 }
-function patternBody(id){
-  var m = {
-    argyle:'<rect width="34" height="34" fill="var(--pullA)"/><path d="M17 1 L33 17 L17 33 L1 17 Z" fill="var(--pullB)"/><path d="M17 1 L33 17 L17 33 L1 17 Z" fill="none" stroke="var(--pullC)" stroke-width="1.4" stroke-dasharray="3 3"/>',
-    fleuri:'<rect width="34" height="34" fill="var(--pullA)"/><circle cx="9" cy="9" r="3.6" fill="var(--pullB)"/><circle cx="26" cy="23" r="3.6" fill="var(--pullB)"/><circle cx="9" cy="9" r="1.5" fill="var(--pullC)"/><circle cx="26" cy="23" r="1.5" fill="var(--pullC)"/>',
-    pois:'<rect width="34" height="34" fill="var(--pullA)"/><circle cx="9" cy="9" r="4" fill="var(--pullB)"/><circle cx="26" cy="26" r="4" fill="var(--pullC)"/>',
-    geo:'<rect width="34" height="34" fill="var(--pullA)"/><path d="M0 34 L17 4 L34 34 Z" fill="var(--pullB)"/><path d="M0 34 L17 4 L34 34 Z" fill="none" stroke="var(--pullC)" stroke-width="1.8"/>',
-    raye:'<rect width="34" height="34" fill="var(--pullA)"/><rect width="17" height="34" fill="var(--pullB)"/><rect x="17" width="4" height="34" fill="var(--pullC)"/>',
-    uni:'<rect width="34" height="34" fill="var(--pullA)"/>'
-  };
-  return m[id] || m.uni;
-}
 
 /* ---------- MOTIFS DE LA BOULE ---------- */
-var BALLPAT = {
-  argyle:{w:34,h:34,tf:"",body:'<rect width="34" height="34" fill="var(--pullA)"/><path d="M17 1 L33 17 L17 33 L1 17 Z" fill="var(--pullB)"/><path d="M17 1 L33 17 L17 33 L1 17 Z" fill="none" stroke="var(--pullC)" stroke-width="1.4" stroke-dasharray="3 3"/>'},
-  fleuri:{w:28,h:28,tf:"",body:'<rect width="28" height="28" fill="var(--pullA)"/><circle cx="8" cy="8" r="3.1" fill="var(--pullB)"/><circle cx="22" cy="19" r="3.1" fill="var(--pullB)"/><circle cx="8" cy="8" r="1.3" fill="var(--pullC)"/><circle cx="22" cy="19" r="1.3" fill="var(--pullC)"/><rect x="14" y="4" width="2" height="6" rx="1" fill="var(--pullC)"/><rect x="5" y="20" width="2" height="6" rx="1" fill="var(--pullC)"/>'},
-  pois:{w:20,h:20,tf:"",body:'<rect width="20" height="20" fill="var(--pullA)"/><circle cx="5" cy="5" r="2.6" fill="var(--pullB)"/><circle cx="15" cy="15" r="2.6" fill="var(--pullC)"/>'},
-  geo:{w:30,h:26,tf:"",body:'<rect width="30" height="26" fill="var(--pullA)"/><path d="M0 26 L15 2 L30 26 Z" fill="var(--pullB)"/><path d="M0 26 L15 2 L30 26 Z" fill="none" stroke="var(--pullC)" stroke-width="1.6"/>'},
-  raye:{w:18,h:18,tf:' patternTransform="rotate(12)"',body:'<rect width="18" height="18" fill="var(--pullA)"/><rect width="9" height="18" fill="var(--pullB)"/><rect x="9" width="2.4" height="18" fill="var(--pullC)"/>'},
-  uni:{w:10,h:10,tf:"",body:'<rect width="10" height="10" fill="var(--pullA)"/>'}
+var MOTIFTILE = 48;
+var MOTIFBODY = {
+  sapin:"<rect width=\"48\" height=\"48\" fill=\"var(--pullA)\"/><g transform=\"translate(12,13) scale(1)\"><path d=\"M0 -11 L5.5 -3.6 L2.8 -3.6 L8.2 3.6 L-8.2 3.6 L-2.8 -3.6 L-5.5 -3.6 Z\" fill=\"var(--pullC)\"/><rect x=\"-1.4\" y=\"3.4\" width=\"2.8\" height=\"3.4\" rx=\".7\" fill=\"var(--pullC)\"/></g><g transform=\"translate(36,37) scale(1)\"><path d=\"M0 -11 L5.5 -3.6 L2.8 -3.6 L8.2 3.6 L-8.2 3.6 L-2.8 -3.6 L-5.5 -3.6 Z\" fill=\"var(--pullC)\"/><rect x=\"-1.4\" y=\"3.4\" width=\"2.8\" height=\"3.4\" rx=\".7\" fill=\"var(--pullC)\"/></g><path d=\"M36.0 7.4 L37.4 11.0 L41.3 11.3 L38.3 13.8 L39.3 17.5 L36.0 15.5 L32.7 17.5 L33.7 13.8 L30.7 11.3 L34.6 11.0 Z\" fill=\"var(--pullB)\"/><path d=\"M12.0 31.4 L13.4 35.0 L17.3 35.3 L14.3 37.8 L15.3 41.5 L12.0 39.5 L8.7 41.5 L9.7 37.8 L6.7 35.3 L10.6 35.0 Z\" fill=\"var(--pullB)\"/><circle cx=\"24\" cy=\"2\" r=\"1.3\" fill=\"var(--pullB)\"/><circle cx=\"2\" cy=\"25\" r=\"1.3\" fill=\"var(--pullB)\"/><circle cx=\"46\" cy=\"25\" r=\"1.3\" fill=\"var(--pullB)\"/><circle cx=\"24\" cy=\"48\" r=\"1.3\" fill=\"var(--pullB)\"/>",
+  renne:"<rect width=\"48\" height=\"48\" fill=\"var(--pullA)\"/><g transform=\"translate(12,13) scale(1)\"><path d=\"M-3.4 -5.6 L-6 -11.4 M-6 -11.4 l-3.4 -1.6 M-6 -11.4 l.6 -4 M3.4 -5.6 L6 -11.4 M6 -11.4 l3.4 -1.6 M6 -11.4 l-.6 -4\" stroke=\"var(--pullB)\" stroke-width=\"1.7\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"-5.4\" cy=\"-2.2\" rx=\"2.3\" ry=\"1.6\" fill=\"var(--pullB)\" transform=\"rotate(-28 -5.4 -2.2)\"/><ellipse cx=\"5.4\" cy=\"-2.2\" rx=\"2.3\" ry=\"1.6\" fill=\"var(--pullB)\" transform=\"rotate(28 5.4 -2.2)\"/><ellipse cx=\"0\" cy=\".4\" rx=\"5\" ry=\"6.2\" fill=\"var(--pullB)\"/><circle cx=\"0\" cy=\"5.4\" r=\"2.1\" fill=\"var(--pullA)\"/></g><g transform=\"translate(36,37) scale(1)\"><path d=\"M-3.4 -5.6 L-6 -11.4 M-6 -11.4 l-3.4 -1.6 M-6 -11.4 l.6 -4 M3.4 -5.6 L6 -11.4 M6 -11.4 l3.4 -1.6 M6 -11.4 l-.6 -4\" stroke=\"var(--pullB)\" stroke-width=\"1.7\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"-5.4\" cy=\"-2.2\" rx=\"2.3\" ry=\"1.6\" fill=\"var(--pullB)\" transform=\"rotate(-28 -5.4 -2.2)\"/><ellipse cx=\"5.4\" cy=\"-2.2\" rx=\"2.3\" ry=\"1.6\" fill=\"var(--pullB)\" transform=\"rotate(28 5.4 -2.2)\"/><ellipse cx=\"0\" cy=\".4\" rx=\"5\" ry=\"6.2\" fill=\"var(--pullB)\"/><circle cx=\"0\" cy=\"5.4\" r=\"2.1\" fill=\"var(--pullA)\"/></g><g transform=\"translate(36,13) scale(0.72)\" stroke=\"var(--pullC)\" stroke-width=\"1.6\" stroke-linecap=\"round\" fill=\"none\"><path d=\"M0 -8.5 V8.5 M-7.4 -4.2 L7.4 4.2 M-7.4 4.2 L7.4 -4.2\"/><path d=\"M0 -8.5 l-2.6 2.6 M0 -8.5 l2.6 2.6 M0 8.5 l-2.6 -2.6 M0 8.5 l2.6 -2.6\"/><path d=\"M-7.4 -4.2 l.4 3.6 M-7.4 -4.2 l3.5 -.8 M7.4 4.2 l-.4 -3.6 M7.4 4.2 l-3.5 .8\"/><path d=\"M-7.4 4.2 l3.5 .8 M-7.4 4.2 l.4 -3.6 M7.4 -4.2 l-3.5 -.8 M7.4 -4.2 l-.4 3.6\"/></g><g transform=\"translate(12,37) scale(0.72)\" stroke=\"var(--pullC)\" stroke-width=\"1.6\" stroke-linecap=\"round\" fill=\"none\"><path d=\"M0 -8.5 V8.5 M-7.4 -4.2 L7.4 4.2 M-7.4 4.2 L7.4 -4.2\"/><path d=\"M0 -8.5 l-2.6 2.6 M0 -8.5 l2.6 2.6 M0 8.5 l-2.6 -2.6 M0 8.5 l2.6 -2.6\"/><path d=\"M-7.4 -4.2 l.4 3.6 M-7.4 -4.2 l3.5 -.8 M7.4 4.2 l-.4 -3.6 M7.4 4.2 l-3.5 .8\"/><path d=\"M-7.4 4.2 l3.5 .8 M-7.4 4.2 l.4 -3.6 M7.4 -4.2 l-3.5 -.8 M7.4 -4.2 l-.4 3.6\"/></g><circle cx=\"24\" cy=\"3\" r=\"1.2\" fill=\"var(--pullC)\"/><circle cx=\"3\" cy=\"24\" r=\"1.2\" fill=\"var(--pullC)\"/><circle cx=\"45\" cy=\"24\" r=\"1.2\" fill=\"var(--pullC)\"/><circle cx=\"24\" cy=\"45\" r=\"1.2\" fill=\"var(--pullC)\"/>",
+  flocon:"<rect width=\"48\" height=\"48\" fill=\"var(--pullA)\"/><g transform=\"translate(12,12) scale(1)\" stroke=\"var(--pullB)\" stroke-width=\"1.6\" stroke-linecap=\"round\" fill=\"none\"><path d=\"M0 -8.5 V8.5 M-7.4 -4.2 L7.4 4.2 M-7.4 4.2 L7.4 -4.2\"/><path d=\"M0 -8.5 l-2.6 2.6 M0 -8.5 l2.6 2.6 M0 8.5 l-2.6 -2.6 M0 8.5 l2.6 -2.6\"/><path d=\"M-7.4 -4.2 l.4 3.6 M-7.4 -4.2 l3.5 -.8 M7.4 4.2 l-.4 -3.6 M7.4 4.2 l-3.5 .8\"/><path d=\"M-7.4 4.2 l3.5 .8 M-7.4 4.2 l.4 -3.6 M7.4 -4.2 l-3.5 -.8 M7.4 -4.2 l-.4 3.6\"/></g><g transform=\"translate(36,36) scale(1)\" stroke=\"var(--pullB)\" stroke-width=\"1.6\" stroke-linecap=\"round\" fill=\"none\"><path d=\"M0 -8.5 V8.5 M-7.4 -4.2 L7.4 4.2 M-7.4 4.2 L7.4 -4.2\"/><path d=\"M0 -8.5 l-2.6 2.6 M0 -8.5 l2.6 2.6 M0 8.5 l-2.6 -2.6 M0 8.5 l2.6 -2.6\"/><path d=\"M-7.4 -4.2 l.4 3.6 M-7.4 -4.2 l3.5 -.8 M7.4 4.2 l-.4 -3.6 M7.4 4.2 l-3.5 .8\"/><path d=\"M-7.4 4.2 l3.5 .8 M-7.4 4.2 l.4 -3.6 M7.4 -4.2 l-3.5 -.8 M7.4 -4.2 l-.4 3.6\"/></g><g transform=\"translate(36,12) scale(0.66)\" stroke=\"var(--pullC)\" stroke-width=\"1.6\" stroke-linecap=\"round\" fill=\"none\"><path d=\"M0 -8.5 V8.5 M-7.4 -4.2 L7.4 4.2 M-7.4 4.2 L7.4 -4.2\"/><path d=\"M0 -8.5 l-2.6 2.6 M0 -8.5 l2.6 2.6 M0 8.5 l-2.6 -2.6 M0 8.5 l2.6 -2.6\"/><path d=\"M-7.4 -4.2 l.4 3.6 M-7.4 -4.2 l3.5 -.8 M7.4 4.2 l-.4 -3.6 M7.4 4.2 l-3.5 .8\"/><path d=\"M-7.4 4.2 l3.5 .8 M-7.4 4.2 l.4 -3.6 M7.4 -4.2 l-3.5 -.8 M7.4 -4.2 l-.4 3.6\"/></g><g transform=\"translate(12,36) scale(0.66)\" stroke=\"var(--pullC)\" stroke-width=\"1.6\" stroke-linecap=\"round\" fill=\"none\"><path d=\"M0 -8.5 V8.5 M-7.4 -4.2 L7.4 4.2 M-7.4 4.2 L7.4 -4.2\"/><path d=\"M0 -8.5 l-2.6 2.6 M0 -8.5 l2.6 2.6 M0 8.5 l-2.6 -2.6 M0 8.5 l2.6 -2.6\"/><path d=\"M-7.4 -4.2 l.4 3.6 M-7.4 -4.2 l3.5 -.8 M7.4 4.2 l-.4 -3.6 M7.4 4.2 l-3.5 .8\"/><path d=\"M-7.4 4.2 l3.5 .8 M-7.4 4.2 l.4 -3.6 M7.4 -4.2 l-3.5 -.8 M7.4 -4.2 l-.4 3.6\"/></g><circle cx=\"24\" cy=\"24\" r=\"1.4\" fill=\"var(--pullB)\"/><circle cx=\"0\" cy=\"0\" r=\"1.4\" fill=\"var(--pullB)\"/><circle cx=\"48\" cy=\"0\" r=\"1.4\" fill=\"var(--pullB)\"/><circle cx=\"0\" cy=\"48\" r=\"1.4\" fill=\"var(--pullB)\"/><circle cx=\"48\" cy=\"48\" r=\"1.4\" fill=\"var(--pullB)\"/>",
+  houx:"<rect width=\"48\" height=\"48\" fill=\"var(--pullA)\"/><g transform=\"translate(12,13) scale(1.05) rotate(-10)\"><g transform=\"rotate(-32) translate(1.6,0)\"><path d=\"M0 0 Q4 -3.4 8.6 -2.2 Q6.4 0 8.6 2.2 Q4 3.4 0 0 Z\" fill=\"var(--pullC)\"/></g><g transform=\"rotate(32) translate(1.6,0)\"><path d=\"M0 0 Q4 -3.4 8.6 -2.2 Q6.4 0 8.6 2.2 Q4 3.4 0 0 Z\" fill=\"var(--pullC)\"/></g><g transform=\"rotate(180) translate(2,0)\"><path d=\"M0 0 Q4 -3.4 8.6 -2.2 Q6.4 0 8.6 2.2 Q4 3.4 0 0 Z\" fill=\"var(--pullC)\"/></g><circle cx=\"1.4\" cy=\"-1.6\" r=\"1.9\" fill=\"var(--pullB)\"/><circle cx=\"3.2\" cy=\"1.6\" r=\"1.9\" fill=\"var(--pullB)\"/><circle cx=\"-.4\" cy=\"1.9\" r=\"1.9\" fill=\"var(--pullB)\"/></g><g transform=\"translate(36,37) scale(1.05) rotate(160)\"><g transform=\"rotate(-32) translate(1.6,0)\"><path d=\"M0 0 Q4 -3.4 8.6 -2.2 Q6.4 0 8.6 2.2 Q4 3.4 0 0 Z\" fill=\"var(--pullC)\"/></g><g transform=\"rotate(32) translate(1.6,0)\"><path d=\"M0 0 Q4 -3.4 8.6 -2.2 Q6.4 0 8.6 2.2 Q4 3.4 0 0 Z\" fill=\"var(--pullC)\"/></g><g transform=\"rotate(180) translate(2,0)\"><path d=\"M0 0 Q4 -3.4 8.6 -2.2 Q6.4 0 8.6 2.2 Q4 3.4 0 0 Z\" fill=\"var(--pullC)\"/></g><circle cx=\"1.4\" cy=\"-1.6\" r=\"1.9\" fill=\"var(--pullB)\"/><circle cx=\"3.2\" cy=\"1.6\" r=\"1.9\" fill=\"var(--pullB)\"/><circle cx=\"-.4\" cy=\"1.9\" r=\"1.9\" fill=\"var(--pullB)\"/></g><path d=\"M36.0 7.4 L37.2 10.4 L40.4 10.6 L37.9 12.6 L38.7 15.7 L36.0 14.0 L33.3 15.7 L34.1 12.6 L31.6 10.6 L34.8 10.4 Z\" fill=\"var(--pullB)\"/><path d=\"M12.0 32.4 L13.2 35.4 L16.4 35.6 L13.9 37.6 L14.7 40.7 L12.0 39.0 L9.3 40.7 L10.1 37.6 L7.6 35.6 L10.8 35.4 Z\" fill=\"var(--pullB)\"/><circle cx=\"24\" cy=\"24\" r=\"1.6\" fill=\"var(--pullC)\"/>",
+  sucre:"<rect width=\"48\" height=\"48\" fill=\"var(--pullA)\"/><g transform=\"translate(12,12) scale(1.15) rotate(-14)\"><path d=\"M-2.6 8.4 V-1.8 a4.4 4.4 0 0 1 8.8 0 V.6\" stroke=\"var(--pullB)\" stroke-width=\"3.6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M-2.6 8.4 V-1.8 a4.4 4.4 0 0 1 8.8 0 V.6\" stroke=\"var(--pullA)\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"butt\" stroke-dasharray=\"1.8 3.4\"/></g><g transform=\"translate(36,36) scale(1.15) rotate(14)\"><path d=\"M-2.6 8.4 V-1.8 a4.4 4.4 0 0 1 8.8 0 V.6\" stroke=\"var(--pullB)\" stroke-width=\"3.6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M-2.6 8.4 V-1.8 a4.4 4.4 0 0 1 8.8 0 V.6\" stroke=\"var(--pullA)\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"butt\" stroke-dasharray=\"1.8 3.4\"/></g><g transform=\"translate(36,13) scale(0.8) rotate(20)\"><g transform=\"rotate(-32) translate(1.6,0)\"><path d=\"M0 0 Q4 -3.4 8.6 -2.2 Q6.4 0 8.6 2.2 Q4 3.4 0 0 Z\" fill=\"var(--pullC)\"/></g><g transform=\"rotate(32) translate(1.6,0)\"><path d=\"M0 0 Q4 -3.4 8.6 -2.2 Q6.4 0 8.6 2.2 Q4 3.4 0 0 Z\" fill=\"var(--pullC)\"/></g><g transform=\"rotate(180) translate(2,0)\"><path d=\"M0 0 Q4 -3.4 8.6 -2.2 Q6.4 0 8.6 2.2 Q4 3.4 0 0 Z\" fill=\"var(--pullC)\"/></g><circle cx=\"1.4\" cy=\"-1.6\" r=\"1.9\" fill=\"var(--pullB)\"/><circle cx=\"3.2\" cy=\"1.6\" r=\"1.9\" fill=\"var(--pullB)\"/><circle cx=\"-.4\" cy=\"1.9\" r=\"1.9\" fill=\"var(--pullB)\"/></g><g transform=\"translate(12,37) scale(0.8) rotate(-160)\"><g transform=\"rotate(-32) translate(1.6,0)\"><path d=\"M0 0 Q4 -3.4 8.6 -2.2 Q6.4 0 8.6 2.2 Q4 3.4 0 0 Z\" fill=\"var(--pullC)\"/></g><g transform=\"rotate(32) translate(1.6,0)\"><path d=\"M0 0 Q4 -3.4 8.6 -2.2 Q6.4 0 8.6 2.2 Q4 3.4 0 0 Z\" fill=\"var(--pullC)\"/></g><g transform=\"rotate(180) translate(2,0)\"><path d=\"M0 0 Q4 -3.4 8.6 -2.2 Q6.4 0 8.6 2.2 Q4 3.4 0 0 Z\" fill=\"var(--pullC)\"/></g><circle cx=\"1.4\" cy=\"-1.6\" r=\"1.9\" fill=\"var(--pullB)\"/><circle cx=\"3.2\" cy=\"1.6\" r=\"1.9\" fill=\"var(--pullB)\"/><circle cx=\"-.4\" cy=\"1.9\" r=\"1.9\" fill=\"var(--pullB)\"/></g><circle cx=\"24\" cy=\"24\" r=\"1.4\" fill=\"var(--pullB)\"/>",
+  uni:"<rect width=\"48\" height=\"48\" fill=\"var(--pullA)\"/>"
 };
 function injectPullDefs(){
   var holder = $("pullDefs");
   if(!holder) return;
   holder.innerHTML = PULLS.map(function(p){
-    var d = BALLPAT[p.id] || BALLPAT.uni;
-    return '<pattern id="mb_'+p.id+'" width="'+d.w+'" height="'+d.h+'" patternUnits="userSpaceOnUse"'+d.tf+
-           ' style="--pullA:'+p.a+';--pullB:'+p.b+';--pullC:'+p.c+'">'+d.body+'</pattern>';
+    return '<pattern id="mb_'+p.id+'" width="'+MOTIFTILE+'" height="'+MOTIFTILE+'" patternUnits="userSpaceOnUse"'+
+           ' patternTransform="scale(.62)" style="--pullA:'+p.a+';--pullB:'+p.b+';--pullC:'+p.c+'">'+
+           (MOTIFBODY[p.id]||MOTIFBODY.uni)+'</pattern>';
   }).join("");
 }
 
 /* ---------- APERÇU ---------- */
 function figure(cx, cy, scale, pull, withGlasses){
-  var p = PULLS.filter(function(x){ return x.id===pull; })[0] || PULLS[5];
+  var p = PULLS.filter(function(x){ return x.id===pull; })[0] || PULLS[PULLS.length-1];
   var url = 'url(#mb_'+p.id+')';
   var g = '<g transform="translate('+cx+','+cy+') scale('+scale+')">';
   // buste
@@ -562,7 +542,7 @@ function figure(cx, cy, scale, pull, withGlasses){
   g += '<circle cx="-23" cy="-13" r="5.6" fill="#F2A08C" opacity=".75"/><circle cx="23" cy="-13" r="5.6" fill="#F2A08C" opacity=".75"/>';
   g += '<path d="M-6 -9 Q0 -4 6 -9" stroke="#1a1a1a" stroke-width="2.1" fill="none" stroke-linecap="round"/>';
   if(withGlasses){
-    g += '<g stroke="'+(S.mood==="doux"?"#E0312A":"#1a1a1a")+'" stroke-width="2.4" fill="none">'+
+    g += '<g stroke="'+("#1a1a1a")+'" stroke-width="2.4" fill="none">'+
          '<circle cx="-13" cy="-24" r="9"/><circle cx="13" cy="-24" r="9"/><path d="M-4 -24 L4 -24"/></g>';
   }
   g += '</g>';
@@ -643,7 +623,7 @@ function buildRecap(){
   lines.push((L==="fr"?"De : ":"下单人：")+S.buyer);
   lines.push((L==="fr"?"Taille : ":"尺寸：")+TAILLE[S.who]+" cm");
   lines.push((L==="fr"?"Sujet : ":"画谁：")+labelOf(WHOS,S.who)+(S.pet?(L==="fr"?" (dont 1 animal)":"（其中 1 只宠物）"):""));
-  lines.push((L==="fr"?"Ambiance : ":"配色：")+MOODS[S.mood][L]+"  ("+S.color+")");
+  lines.push((L==="fr"?"Couleur du fond : ":"底色：")+S.color);
   lines.push((L==="fr"?"Pull : ":"毛衣：")+labelOf(PULLS,S.pull));
   lines.push((L==="fr"?"Texte : ":"文字：")+(S.name.trim() || (L==="fr"?"aucun":"无")));
   lines.push((L==="fr"?"Photo : ":"照片：")+(S.photo ? (L==="fr"?"jointe ("+S.photo+")":"已附（"+S.photo+"）") : (L==="fr"?"À ENVOYER":"待发送")));
@@ -679,11 +659,6 @@ $("optWho").addEventListener("click", function(e){
 });
 $("petBtn").addEventListener("click", function(){
   S.pet = !S.pet; drawPet(); refresh();
-});
-$("optMood").addEventListener("click", function(e){
-  var b = e.target.closest("button[data-mood]"); if(!b) return;
-  S.mood = b.dataset.mood; S.color = MOODS[S.mood].colors[0];
-  drawMood(); refresh();
 });
 $("optColor").addEventListener("click", function(e){
   var b = e.target.closest("button[data-color]"); if(!b) return;
