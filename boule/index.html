@@ -133,6 +133,21 @@
     white-space:pre-wrap;word-break:break-word;background:var(--bg);padding:14px;border-radius:3px;
   }
   .recap .note{font-size:12.5px;color:var(--muted);margin-top:12px}
+  .strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:26px}
+  @media(max-width:700px){.strip{grid-template-columns:repeat(2,1fr)}}
+  .strip figure{margin:0;overflow:hidden;border-radius:3px;background:#efece7}
+  .strip img{width:100%;height:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+  .stripcap{font-size:12.5px;color:var(--muted);margin-top:9px}
+
+  .gallery{margin-top:64px;padding-top:30px;border-top:1px solid var(--line)}
+  .gallery h2{font-size:clamp(21px,3vw,28px);letter-spacing:-.035em;margin-bottom:8px}
+  .gallery .hint{max-width:58ch;margin-bottom:20px}
+  .gallery .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media(max-width:700px){.gallery .grid{grid-template-columns:repeat(2,1fr);gap:8px}}
+  .gallery figure{margin:0;overflow:hidden;border-radius:3px;background:#efece7}
+  .gallery img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;transition:transform .35s}
+  .gallery figure:hover img{transform:scale(1.04)}
+
   .deadline{
     margin-top:14px;border-left:3px solid var(--red);padding:9px 0 9px 13px;
     font-size:13.5px;color:var(--ink);max-width:54ch;
@@ -166,6 +181,14 @@
 <h1 data-t="h1">Votre boule de Noël, peinte à la main</h1>
 <p class="lede" data-t="lede">Choisissez l'ambiance et le pull, envoyez une photo. Je peins la boule à la main — à récupérer au marché de Noël du 17 décembre.</p>
 <p class="deadline" data-t="dl">Commandez avant le <b>lundi 14 décembre</b> pour une boule prête le 17. Après le 14 : passez directement au stand, je peins sur place.</p>
+
+<div class="strip">
+  <figure><img src="img/b06.jpg" alt="Boule peinte à la main : femme et chat"></figure>
+  <figure><img src="img/b02.jpg" alt="Boule peinte à la main avec prénoms"></figure>
+  <figure><img src="img/b09.jpg" alt="Boule peinte à la main : chien"></figure>
+  <figure><img src="img/b04.jpg" alt="Boule peinte à la main : portrait de grand-père"></figure>
+</div>
+<p class="stripcap" data-t="s_cap">Des boules déjà réalisées les années précédentes. Chacune est peinte à la main d'après vos photos.</p>
 
 <div class="cols">
 
@@ -325,6 +348,12 @@
   </form>
 </div>
 
+<section class="gallery">
+  <h2 data-t="g_title">Déjà réalisées</h2>
+  <p class="hint" data-t="g_note">Enfants, grands-parents, chats, chiens, lunettes, prénom écrit à la main : tout ce qui suit a déjà été peint. Votre boule sera dans le même esprit, jamais identique.</p>
+  <div class="grid"><figure><img loading="lazy" src="img/b01.jpg" alt="Boule de Noël peinte à la main"></figure><figure><img loading="lazy" src="img/b02.jpg" alt="Boule de Noël peinte à la main"></figure><figure><img loading="lazy" src="img/b03.jpg" alt="Boule de Noël peinte à la main"></figure><figure><img loading="lazy" src="img/b04.jpg" alt="Boule de Noël peinte à la main"></figure><figure><img loading="lazy" src="img/b05.jpg" alt="Boule de Noël peinte à la main"></figure><figure><img loading="lazy" src="img/b06.jpg" alt="Boule de Noël peinte à la main"></figure><figure><img loading="lazy" src="img/b07.jpg" alt="Boule de Noël peinte à la main"></figure><figure><img loading="lazy" src="img/b08.jpg" alt="Boule de Noël peinte à la main"></figure><figure><img loading="lazy" src="img/b09.jpg" alt="Boule de Noël peinte à la main"></figure></div>
+</section>
+
 <footer>
   <span data-t="foot">Peinture acrylique à la main, vernis protégé. Chaque boule est unique — le rendu est une illustration, pas un portrait photoréaliste.</span>
 </footer>
@@ -389,6 +418,9 @@ var T = {
     q_contact:"Vous êtes ?", t_total:"Total", b_submit:"Valider ma commande",
     r_title:"Votre commande", b_copy:"Copier le récapitulatif (Teams)",
     dl:"Commandez avant le <b>lundi 14 décembre</b> pour une boule prête le 17. Après le 14 : passez directement au stand, je peins sur place.",
+    s_cap:"Des boules déjà réalisées les années précédentes. Chacune est peinte à la main d'après vos photos.",
+    g_title:"Déjà réalisées",
+    g_note:"Enfants, grands-parents, chats, chiens, lunettes, prénom écrit à la main : tout ce qui suit a déjà été peint. Votre boule sera dans le même esprit, jamais identique.",
     b_mail:"Envoyer ma commande par email",
     h_mail:"Important : joignez la photo à cet email avant de l'envoyer.",
     foot:"Peinture acrylique à la main, vernis protégé. Chaque boule est unique — le rendu est une illustration, pas un portrait photoréaliste.",
@@ -414,6 +446,9 @@ var T = {
     q_contact:"你是？", t_total:"合计", b_submit:"确认下单",
     r_title:"你的订单", b_copy:"复制订单摘要（Teams）",
     dl:"<b>12 月 14 日（周一）</b>前下单，17 日取货。14 日之后：直接来摊位，我现场画。",
+    s_cap:"往年已经画过的球。每一个都是照着你的照片手绘的。",
+    g_title:"往年作品",
+    g_note:"小孩、老人、猫、狗、眼镜、手写名字，下面这些都画过。你的球会是同一个路子，但不会跟谁重样。",
     b_mail:"用邮件发送订单",
     h_mail:"重要：发送前把照片作为附件加进这封邮件。",
     foot:"丙烯手绘，封层保护。每颗都是独一无二的 —— 成品是插画风格，不是写实肖像。",
