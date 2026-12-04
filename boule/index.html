@@ -82,12 +82,14 @@
   .opts button .eur{color:var(--muted);font-weight:normal;font-size:12.5px;margin-left:5px}
   .opts button[aria-pressed="true"] .eur{color:var(--red)}
 
-  .swatches{display:flex;flex-wrap:wrap;gap:9px}
+  .swatches{display:grid;grid-template-columns:repeat(6,42px);gap:10px;justify-content:start}
+  @media(max-width:420px){.swatches{grid-template-columns:repeat(6,1fr)}.swatches button{width:100%;aspect-ratio:1/1;height:auto}}
   .swatches button{
     width:42px;height:42px;border-radius:50%;border:2px solid transparent;
     cursor:pointer;padding:0;outline-offset:2px;
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);
   }
-  .swatches button[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 2px #fff inset}
+  .swatches button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 2px #fff}
 
   .motifs{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:9px}
   .motifs button{
@@ -301,7 +303,7 @@
     <fieldset>
       <legend data-t="l2">02</legend>
       <div class="q" data-t="q_mood">La couleur du fond</div>
-      <p class="hint" data-t="h_mood">Rouge ou vert de Noël — choisissez le fond de votre boule.</p>
+      <p class="hint" data-t="h_mood">Douze fonds : six soutenus, six pastel. C'est la couleur de la boule elle-même.</p>
       <div class="swatches" id="optColor" style="margin-top:4px"></div>
     </fieldset>
 
@@ -378,7 +380,7 @@ var MOODS = {
   },
   noel:{
     fr:"Noël", zh:"圣诞红绿",
-    colors:["#B4282A","#8C1F21","#D64545","#2D5F3F","#1F4A31","#3E7A52"],
+    colors:["#B4282A","#D4622A","#D9A527","#2D5F3F","#22406B","#7A4B8C","#F0B8BE","#F4C6AC","#F2E3B0","#BFDCC8","#AFCBE8","#CFBEE2"],
     leaf:"#D4A843", dot:"#ffffff"
   }
 };
@@ -406,7 +408,7 @@ var T = {
     q_who:"Taille et nombre de personnes", q_mood:"La couleur du fond",
     b_pet:"Un animal dans le lot",
     h_who:"Un animal compte comme une personne. À 3 personnes, chaque visage est plus petit : les détails restent, mais plus fins.",
-    h_mood:"Rouge ou vert de Noël — choisissez le fond de votre boule.",
+    h_mood:"Douze fonds : six soutenus, six pastel. C'est la couleur de la boule elle-même.",
     q_pull:"Le motif du pull",
     h_pull:"C'est ce qui fait reconnaître la personne — choisissez ce qui lui ressemble le plus.",
     q_photo:"La photo",
@@ -434,7 +436,7 @@ var T = {
     q_who:"尺寸和人数", q_mood:"球的底色",
     b_pet:"其中一个是宠物",
     h_who:"宠物算一个人头。3 人时每张脸会小一些 —— 眼镜、毛衣这些细节还在，但画得更细。",
-    h_mood:"圣诞红或圣诞绿 —— 选球的底色。",
+    h_mood:"12 个底色，6 浓 6 淡。这是球本身的颜色。",
     q_pull:"毛衣花纹",
     h_pull:"这是认出人的关键 —— 选最像他/她的那种。",
     q_photo:"照片",
