@@ -179,8 +179,8 @@
 </header>
 
 <h1 data-t="h1">Votre boule de Noël, peinte à la main</h1>
-<p class="lede" data-t="lede">Choisissez l'ambiance et le pull, envoyez une photo. Je peins la boule à la main — à récupérer au marché de Noël du 17 décembre.</p>
-<p class="deadline" data-t="dl">Commandez avant le <b>lundi 14 décembre</b> pour une boule prête le 17. Après le 14 : passez directement au stand, je peins sur place.</p>
+<p class="lede" data-t="lede">Choisissez l'ambiance et le pull, envoyez une photo. Je peins la boule à la main — à récupérer au marché de Noël.</p>
+<p class="deadline" data-t="dl">Commandez <b>le plus tôt possible</b> : chaque boule est peinte à la main, une par une. Vous pouvez aussi passer directement au stand — je peins sur place.</p>
 
 <div class="strip">
   <figure><img src="img/b06.jpg" alt="Boule de Noël peinte à la main"></figure>
@@ -402,7 +402,7 @@ var WHOS = [
 var T = {
   fr:{
     h1:"Votre boule de Noël, peinte à la main",
-    lede:"Choisissez l'ambiance et le pull, envoyez une photo. Je peins la boule à la main — à récupérer au marché de Noël du 17 décembre.",
+    lede:"Choisissez l'ambiance et le pull, envoyez une photo. Je peins la boule à la main — à récupérer au marché de Noël.",
     q_who:"Taille et nombre de personnes", q_mood:"La couleur du fond",
     b_pet:"Un animal dans le lot",
     h_who:"Un animal compte comme une personne. À 3 personnes, chaque visage est plus petit : les détails restent, mais plus fins.",
@@ -415,7 +415,7 @@ var T = {
     q_name:'Un prénom ou une année ? <span style="font-weight:normal;color:var(--muted)">+5 €</span>',
     q_contact:"Vous êtes ?", t_total:"Total", b_submit:"Valider ma commande",
     r_title:"Votre commande", b_copy:"Copier le récapitulatif (Teams)",
-    dl:"Commandez avant le <b>lundi 14 décembre</b> pour une boule prête le 17. Après le 14 : passez directement au stand, je peins sur place.",
+    dl:"Commandez <b>le plus tôt possible</b> : chaque boule est peinte à la main, une par une. Vous pouvez aussi passer directement au stand — je peins sur place.",
     s_cap:"Des boules déjà réalisées les années précédentes. Chacune est peinte à la main d'après vos photos.",
     g_title:"Déjà réalisées",
     g_note:"Enfants, grands-parents, chats, chiens, lunettes, prénom écrit à la main : tout ce qui suit a déjà été peint. Votre boule sera dans le même esprit, jamais identique.",
@@ -425,12 +425,12 @@ var T = {
     cap_pick:"Choisissez une couleur de fond pour voir l'aperçu.",
     cap_live:"Aperçu indicatif — le visage sera peint d'après votre photo, dans mon style illustré.",
     ph_none:"Aucune photo pour l'instant.", ph_ok:"Photo reçue.",
-    note:"Le bouton ouvre votre messagerie avec la commande déjà remplie : ajoutez la photo en pièce jointe et envoyez. Paiement sur place le 17 décembre.",
+    note:"Le bouton ouvre votre messagerie avec la commande déjà remplie : ajoutez la photo en pièce jointe et envoyez. Paiement sur place, au marché.",
     copied:"Copié !", need:"Choisissez la couleur, le motif, et indiquez votre nom."
   },
   zh:{
     h1:"你的手绘圣诞球",
-    lede:"选配色和毛衣花纹，上传一张照片。我手工绘制 —— 12 月 17 日圣诞市集现场取。",
+    lede:"选配色和毛衣花纹，上传一张照片。我手工绘制 —— 圣诞市集现场取。",
     q_who:"尺寸和人数", q_mood:"球的底色",
     b_pet:"其中一个是宠物",
     h_who:"宠物算一个人头。3 人时每张脸会小一些 —— 眼镜、毛衣这些细节还在，但画得更细。",
@@ -443,7 +443,7 @@ var T = {
     q_name:'要加名字或年份吗？<span style="font-weight:normal;color:var(--muted)">+5 €</span>',
     q_contact:"你是？", t_total:"合计", b_submit:"确认下单",
     r_title:"你的订单", b_copy:"复制订单摘要（Teams）",
-    dl:"<b>12 月 14 日（周一）</b>前下单，17 日取货。14 日之后：直接来摊位，我现场画。",
+    dl:"<b>尽早下单</b>：每个球都是一个一个手绘的。也可以直接来摊位，我现场画。",
     s_cap:"往年已经画过的球。每一个都是照着你的照片手绘的。",
     g_title:"往年作品",
     g_note:"小孩、老人、猫、狗、眼镜、手写名字，下面这些都画过。你的球会是同一个路子，但不会跟谁重样。",
@@ -453,7 +453,7 @@ var T = {
     cap_pick:"先选底色才能看预览。",
     cap_live:"预览仅示意 —— 脸会照你的照片画，用我的插画风格。",
     ph_none:"还没有照片。", ph_ok:"已收到照片。",
-    note:"按钮会打开你的邮件客户端，订单内容已自动填好：把照片作为附件加上再发送即可。12 月 17 日现场付款。",
+    note:"按钮会打开你的邮件客户端，订单内容已自动填好：把照片作为附件加上再发送即可。市集现场付款。",
     copied:"已复制！", need:"请先选底色、毛衣图案，并填写你的名字。"
   }
 };
@@ -628,7 +628,7 @@ function buildRecap(){
   lines.push((L==="fr"?"Texte : ":"文字：")+(S.name.trim() || (L==="fr"?"aucun":"无")));
   lines.push((L==="fr"?"Photo : ":"照片：")+(S.photo ? (L==="fr"?"jointe ("+S.photo+")":"已附（"+S.photo+"）") : (L==="fr"?"À ENVOYER":"待发送")));
   lines.push((L==="fr"?"TOTAL : ":"合计：")+total()+" €");
-  lines.push(L==="fr" ? "Retrait : marché de Noël, 17 décembre" : "取货：12 月 17 日圣诞市集");
+  lines.push(L==="fr" ? "Retrait : marché de Noël" : "取货：圣诞市集");
   return lines.join("\n");
 }
 
