@@ -228,10 +228,10 @@
 
         <g clip-path="url(#ballclip)">
           <!-- feuillage -->
-          <g id="leaves" stroke="#D4A843" fill="#D4A843">
+          <g id="leaves" stroke="#4E9E69" fill="#4E9E69">
             <g transform="translate(40,150) rotate(-12)">
               <path d="M0 0 Q26 -12 52 -4" stroke-width="2.4" fill="none"/>
-              <g fill="currentColor">
+              <g>
                 <ellipse cx="9" cy="-6" rx="8" ry="4.2" transform="rotate(-28 9 -6)"/>
                 <ellipse cx="26" cy="-11" rx="8" ry="4.2" transform="rotate(-18 26 -11)"/>
                 <ellipse cx="43" cy="-10" rx="7" ry="3.8" transform="rotate(-6 43 -10)"/>
@@ -239,7 +239,7 @@
             </g>
             <g transform="translate(260,150) rotate(12) scale(-1,1)">
               <path d="M0 0 Q26 -12 52 -4" stroke-width="2.4" fill="none"/>
-              <g fill="currentColor">
+              <g>
                 <ellipse cx="9" cy="-6" rx="8" ry="4.2" transform="rotate(-28 9 -6)"/>
                 <ellipse cx="26" cy="-11" rx="8" ry="4.2" transform="rotate(-18 26 -11)"/>
                 <ellipse cx="43" cy="-10" rx="7" ry="3.8" transform="rotate(-6 43 -10)"/>
@@ -247,14 +247,14 @@
             </g>
             <g transform="translate(44,252) rotate(170)">
               <path d="M0 0 Q22 -10 44 -3" stroke-width="2.2" fill="none"/>
-              <g fill="currentColor">
+              <g>
                 <ellipse cx="11" cy="-6" rx="7" ry="3.6" transform="rotate(-24 11 -6)"/>
                 <ellipse cx="29" cy="-9" rx="7" ry="3.6" transform="rotate(-12 29 -9)"/>
               </g>
             </g>
             <g transform="translate(256,252) rotate(170) scale(-1,1)">
               <path d="M0 0 Q22 -10 44 -3" stroke-width="2.2" fill="none"/>
-              <g fill="currentColor">
+              <g>
                 <ellipse cx="11" cy="-6" rx="7" ry="3.6" transform="rotate(-24 11 -6)"/>
                 <ellipse cx="29" cy="-9" rx="7" ry="3.6" transform="rotate(-12 29 -9)"/>
               </g>
@@ -372,7 +372,7 @@ var MOODS = {
   vif:{
     fr:"Vif", zh:"高饱和",
     colors:["#1B4F8C","#C9302C","#E8894B","#6FBFBA","#9B7FC4"],
-    leaf:"#D4A843", dot:"#ffffff"
+    leaf:"#4E9E69", dot:"#ffffff"
   },
   doux:{
     fr:"Doux", zh:"低饱和",
@@ -382,7 +382,7 @@ var MOODS = {
   noel:{
     fr:"Noël", zh:"圣诞红绿",
     colors:["#B4282A","#2D5F3F","#22406B","#D9A527","#F0B8BE","#BFDCC8"],
-    leaf:"#D4A843", dot:"#ffffff"
+    leaf:"#4E9E69", dot:"#ffffff"
   }
 };
 
@@ -621,7 +621,7 @@ function buildRecap(){
   lines.push(L==="fr" ? "— COMMANDE BOULE DE NOËL —" : "— 圣诞球订单 —");
   lines.push((L==="fr"?"De : ":"下单人：")+S.buyer);
   lines.push((L==="fr"?"Taille : ":"尺寸：")+TAILLE[S.who]+" cm");
-  lines.push((L==="fr"?"Sujet : ":"画谁：")+labelOf(WHOS,S.who)+(S.pet?(L==="fr"?" (dont 1 animal)":"（其中 1 只宠物）"):""));
+  lines.push((L==="fr"?"Sujet : ":"画谁：")+(WHOS.filter(function(w){return w.id===S.who;})[0]||{}).n+(L==="fr"?((WHOS.filter(function(w){return w.id===S.who;})[0]||{}).n>1?" personnes":" personne"):" 人")+(S.pet?(L==="fr"?" (dont 1 animal)":"（其中 1 只宠物）"):""));
   lines.push((L==="fr"?"Couleur du fond : ":"底色：")+S.color);
   lines.push((L==="fr"?"Pull : ":"毛衣：")+labelOf(PULLS,S.pull));
   lines.push((L==="fr"?"Texte : ":"文字：")+(S.name.trim() || (L==="fr"?"aucun":"无")));
