@@ -144,6 +144,12 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;display:flex;justify
       <p>Deux lapins bleus sur une chemise. Jusqu'à 30 × 40 cm.</p>
       <div class="buy"><span class="price">5 €</span><a class="btn" data-id="lapins" data-nom="La chemise aux lapins">Commander</a></div>
     </article>
+    <article class="item">
+      <div class="pic"><img src="boutique/arche.jpg" loading="lazy" alt="Illustration de deux personnes avec une grande plante, sous une arche, devant un clocher"></div>
+      <h3>Sous l'arche</h3>
+      <p>Une plante, un clocher, une rencontre. Jusqu'à 30 × 40 cm.</p>
+      <div class="buy"><span class="price">5 €</span><a class="btn" data-id="arche" data-nom="Sous l'arche">Commander</a></div>
+    </article>
   </div>
 </section>
 
@@ -170,7 +176,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;display:flex;justify
 <script>
 // 付款链接：开通后把链接填进引号里，按钮会自动从「邮件下单」变成「购买」
 const LIENS = {
-  alphabet: "", calendrier: "", promenade: "", ride: "", paris: "", chateau: "", gare: "", lapins: ""
+  alphabet: "", calendrier: "", promenade: "", ride: "", paris: "", chateau: "", gare: "", lapins: "", arche: ""
 };
 const MAIL = "weilin.bellina.hu@gmail.com";
 document.querySelectorAll("[data-id]").forEach(a => {
