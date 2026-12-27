@@ -109,12 +109,6 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;display:flex;justify
       <div class="buy"><span class="price">8 €</span><a class="btn" data-id="calendrier" data-nom="Calendrier illustré 2027">Commander</a></div>
     </article>
     <article class="item">
-      <div class="pic"><img src="boutique/stickers.jpg" loading="lazy" alt="Planche de stickers illustrés : cyclistes, cafetière, cassette, mouton rose"></div>
-      <h3>Planche de stickers</h3>
-      <p>Une planche A4 à imprimer sur papier autocollant et à découper.</p>
-      <div class="buy"><span class="price">5 €</span><a class="btn" data-id="stickers" data-nom="Planche de stickers">Commander</a></div>
-    </article>
-    <article class="item">
       <div class="pic"><img src="boutique/promenade.jpg" loading="lazy" alt="Illustration d'une dame couronnée qui promène son petit chien sous la neige"></div>
       <h3>La promenade</h3>
       <p>Une reine et son chien, sous la neige. Jusqu'à 30 × 40 cm.</p>
@@ -176,7 +170,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;display:flex;justify
 <script>
 // 付款链接：开通后把链接填进引号里，按钮会自动从「邮件下单」变成「购买」
 const LIENS = {
-  alphabet: "", calendrier: "", stickers: "", promenade: "", ride: "", paris: "", chateau: "", gare: "", lapins: ""
+  alphabet: "", calendrier: "", promenade: "", ride: "", paris: "", chateau: "", gare: "", lapins: ""
 };
 const MAIL = "weilin.bellina.hu@gmail.com";
 document.querySelectorAll("[data-id]").forEach(a => {
