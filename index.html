@@ -67,6 +67,12 @@ section{padding-bottom:72px}
 .boule .duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .boule .duo img{aspect-ratio:3/4;object-fit:cover;border-radius:4px}
 .boule p{color:var(--muted);max-width:44ch;margin-bottom:22px}
+.boule .des{color:var(--ink);font-weight:bold;font-size:18px;margin:0 0 10px}
+.tarifs{width:100%;max-width:440px;border-collapse:collapse;margin-bottom:16px;font-size:15px}
+.tarifs th,.tarifs td{padding:9px 0;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.tarifs th[scope=row]{text-align:left;font-weight:normal}
+.tarifs tbody td{font-weight:bold}
+.boule .note{font-size:14px}
 .how{border-top:1px solid var(--line);padding-top:40px}
 .how dl{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
 .how dt{font-weight:bold;margin-bottom:4px}
@@ -192,7 +198,17 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;display:flex;justify
   <div class="duo"><img src="boutique/portrait-couleur.jpg" loading="lazy" width="720" height="960" alt="Portrait dessiné en couleurs d'une famille de quatre, devant des collines au soleil couchant"><img src="boutique/portrait-trait.jpg" loading="lazy" width="720" height="960" alt="Portrait dessiné au trait noir d'une famille de quatre et de ses deux chats"></div>
   <div>
     <h2>Votre famille, en dessin</h2>
+    <p class="des">À partir de 45 €</p>
     <p>Toute la tribu, vous en solo, ou le chat qui commande à la maison. Envoyez-moi une photo, je vous dessine sur mesure, en couleurs ou au trait noir.</p>
+    <table class="tarifs">
+      <thead><tr><td></td><th scope="col">Trait noir</th><th scope="col">En couleurs</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1 personne</th><td>45 €</td><td>75 €</td></tr>
+        <tr><th scope="row">Par personne en plus</th><td>+ 20 €</td><td>+ 35 €</td></tr>
+        <tr><th scope="row">Par animal</th><td>+ 10 €</td><td>+ 20 €</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Vous recevez le dessin par mail, prêt à imprimer. La moitié à la commande, le reste à la fin. Une retouche offerte sur le croquis. Pour un usage personnel ; usage commercial sur devis.</p>
     <a class="btn" href="mailto:weilin.bellina.hu@gmail.com?subject=Un%20portrait%20sur%20mesure&amp;body=Bonjour%20Weilin%2C%0A%0AJ%27aimerais%20un%20portrait%20dessin%C3%A9.%0A%0AQui%20%28personnes%2C%20animaux%29%20%3A%20%0AEn%20couleurs%20ou%20au%20trait%20noir%20%3A%20%0APour%20quelle%20date%20%3A%20%0A%0AJe%20joins%20une%20photo.%0A%0AMerci%20%21">Demander un portrait</a>
   </div>
 </section>
