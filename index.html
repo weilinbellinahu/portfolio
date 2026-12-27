@@ -1,366 +1,169 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Weilin Hu — Automatisation, Agents IA & E-commerce Franco-Chinois</title>
-<meta name="description" content="Automatisation, agents IA et outils e-commerce franco-chinois. 4 outils en production, 45 min/jour économisées. Bordeaux.">
-<meta name="keywords" content="Weilin Hu, automatisation, agents IA, e-commerce, franco-chinois, Cdiscount, Octopia, n8n, Python, Bordeaux">
-<meta property="og:title" content="Weilin Hu — Automatisation, Agents IA & E-commerce Franco-Chinois">
-<meta property="og:description" content="Entre deux mondes, j'apprends à construire le troisième. 4 outils en production, 45 min/jour économisées.">
-<meta property="og:image" content="https://weilinhu.com/og-image.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weilin Hu · Illustrations, affiches et cadeaux peints à la main</title>
+<meta name="description" content="Affiches à imprimer, calendrier 2027, stickers et boules peintes à la main d'après photo. Illustrations originales de Weilin Hu, à Bordeaux.">
+<meta property="og:title" content="Weilin Hu · Illustrations">
+<meta property="og:description" content="Affiches à imprimer, calendrier 2027, stickers et boules peintes à la main.">
+<meta property="og:image" content="https://weilinhu.com/boutique/og.jpg">
 <meta property="og:url" content="https://weilinhu.com">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
-<meta property="og:locale:alternate" content="zh_CN">
-<meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Weilin Hu — Automatisation & Agents IA">
-<meta name="twitter:description" content="Entre deux mondes, j'apprends à construire le troisième.">
-<meta name="twitter:image" content="https://weilinhu.com/og-image.png">
 <link rel="icon" type="image/png" href="avatar.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300;0,400;0,500;0,900;1,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
 <style>
-*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-:root {
-  --bg: #000000;
-  --bg2: #0f0f0f;
-  --white: #ffffff;
-  --white-dim: rgba(255,255,255,0.72);
-  --white-faint: rgba(255,255,255,0.56);
-  --white-ghost: rgba(255,255,255,0.05);
-  --accent: #E8686A;
-  --mint: #9DC8B5;
-  --apricot: #E8C4A0;
-  --mono: 'DM Mono', 'Courier New', monospace;
-  --sans: 'Figtree', 'Arial Black', sans-serif;
+/* 配色和字体与 /boule 定制页一致 */
+:root{--red:#C9271F;--ink:#1a1a1a;--line:#e2e0dc;--bg:#faf8f5;--muted:#6f685e}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:auto}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;padding:22px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:bold;text-decoration:none}
+.brand img{width:34px}
+nav{display:flex;gap:22px}
+nav a{font-size:15px;text-decoration:none;padding:6px 0}
+nav a:hover{color:var(--red)}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:28px 0 72px}
+h1{font-size:clamp(34px,5.2vw,58px);line-height:1.03;letter-spacing:-.04em;margin-bottom:18px;text-wrap:balance}
+.hero p{color:var(--muted);font-size:18px;max-width:38ch;margin-bottom:28px}
+.hero img{border-radius:4px;aspect-ratio:4/5;object-fit:cover;object-position:50% 100%}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-size:15px;padding:12px 20px;border-radius:3px}
+.btn:hover{background:var(--red)}
+h2{font-size:clamp(25px,3.4vw,36px);letter-spacing:-.03em;line-height:1.1;margin-bottom:8px}
+.intro{color:var(--muted);max-width:60ch;margin-bottom:30px}
+section{padding-bottom:72px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 26px}
+.item{display:flex;flex-direction:column}
+.item .pic{aspect-ratio:4/5;overflow:hidden;border-radius:4px;background:#e4e8df;margin-bottom:14px}
+.item .pic img{height:100%;object-fit:cover}
+.item .pic.whole{background:#cdc7bf}
+.item .pic.whole img{object-fit:contain}
+.item h3{font-size:18px;line-height:1.25;letter-spacing:-.01em}
+.item p{color:var(--muted);font-size:15px;margin:6px 0 16px}
+.buy{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.price{font-weight:bold;font-size:18px;white-space:nowrap}
+.boule{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.boule .duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.boule .duo img{aspect-ratio:3/4;object-fit:cover;border-radius:4px}
+.boule p{color:var(--muted);max-width:44ch;margin-bottom:22px}
+.how{border-top:1px solid var(--line);padding-top:40px}
+.how dl{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.how dt{font-weight:bold;margin-bottom:4px}
+.how dd{color:var(--muted);font-size:15px}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+@media(max-width:820px){
+  .hero,.boule{grid-template-columns:1fr;gap:28px}
+  .hero{padding:8px 0 56px}
+  .grid{grid-template-columns:1fr 1fr;gap:34px 16px}
+  .how dl{grid-template-columns:1fr}
 }
-html { scroll-behavior: smooth; }
-body {
-  background: var(--bg);
-  color: var(--white);
-  font-family: var(--sans);
-  font-weight: 400;
-  line-height: 1.6;
-  overflow-x: hidden;
-  min-height: 100vh;
-}
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.6;
-}
-
-/* NAV */
-nav {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  z-index: 100;
-  padding: 1.5rem 2.5rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid var(--white-ghost);
-  background: rgba(0,0,0,0.85);
-  backdrop-filter: blur(12px);
-}
-.nav-logo { font-family: var(--mono); font-size: 13px; color: var(--white-dim); text-decoration: none; transition: color 0.2s; display: flex; align-items: center; gap: 10px; }
-.nav-logo:hover { color: var(--white); }
-.nav-logo:hover .nav-avatar { transform: scale(1.08); }
-.nav-avatar { width: 28px; height: 28px; border-radius: 50%; overflow: hidden; flex-shrink: 0; transition: transform 0.2s; border: 1px solid rgba(255,255,255,0.12); }
-.nav-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; background: #000; }
-.nav-links { display: flex; gap: 2rem; list-style: none; }
-.nav-links a { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; color: var(--white-dim); text-decoration: none; text-transform: uppercase; transition: color 0.2s; }
-.nav-links a:hover { color: var(--white); }
-
-/* HERO */
-.hero {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 100vh;
-  padding: 120px 5vw 80px;
-}
-.hero-inner {
-  display: grid;
-  grid-template-columns: 1fr 360px;
-  align-items: center;
-  gap: 5vw;
-  width: 100%;
-  max-width: 1100px;
-}
-.hero-tag { font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; color: var(--accent); text-transform: uppercase; margin-bottom: 2rem; opacity: 0; transform: translateY(10px); animation: fadeUp 0.7s ease 0.1s forwards; }
-.hero-headline { font-weight: 900; line-height: 1.0; letter-spacing: -0.035em; margin-bottom: 2rem; }
-.h-line-1 { font-size: clamp(2.2rem, 4.8vw, 4.2rem); color: rgba(255,255,255,0.18); display: block; opacity: 0; transform: translateY(20px); animation: fadeUp 0.8s ease 0.2s forwards; }
-.h-line-2 { font-size: clamp(2.2rem, 4.8vw, 4.2rem); color: rgba(255,255,255,0.50); display: block; opacity: 0; transform: translateY(20px); animation: fadeUp 0.8s ease 0.35s forwards; }
-.h-line-3 { font-size: clamp(2.2rem, 4.8vw, 4.2rem); color: #ffffff; display: block; opacity: 0; transform: translateY(20px); animation: fadeUp 0.8s ease 0.5s forwards; }
-
-.hero-sub { margin-bottom: 2.5rem; opacity: 0; transform: translateY(10px); animation: fadeUp 0.7s ease 0.75s forwards; }
-.hero-sub p { font-size: clamp(0.9rem, 1.5vw, 1rem); font-weight: 300; color: var(--white-dim); font-style: italic; line-height: 1.5; }
-.hero-cta { display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; opacity: 0; transform: translateY(10px); animation: fadeUp 0.7s ease 0.9s forwards; }
-.btn-primary { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.85rem 1.6rem; background: var(--white); color: var(--bg); font-family: var(--sans); font-weight: 700; font-size: 13px; letter-spacing: 0.03em; text-decoration: none; border-radius: 10px; transition: background 0.2s, transform 0.2s; }
-.btn-primary:hover { background: rgba(255,255,255,0.88); transform: translateY(-1px); }
-.btn-ghost { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; color: var(--white-dim); text-decoration: none; text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 2px; transition: color 0.2s, border-color 0.2s; }
-.btn-ghost:hover { color: var(--white); border-color: var(--white-dim); }
-
-.hero-right { position: relative; display: flex; align-items: center; justify-content: center; opacity: 0; transform: translateY(16px); animation: fadeUp 0.9s ease 0.6s forwards; }
-.avatar-img { width: 100%; max-width: 340px; filter: drop-shadow(0 0 45px rgba(232,104,106,0.18)) drop-shadow(0 0 90px rgba(232,104,106,0.08)); position: relative; z-index: 2; }
-
-/* 成果锚 — 标语下一行事实句，3 秒扫抓到数字。不带边框不强调 */
-.hero-stat-anchor {
-  font-family: var(--sans);
-  font-size: clamp(0.88rem, 1.3vw, 1rem);
-  font-weight: 400;
-  color: rgba(255,255,255,0.85);
-  margin-bottom: 1.8rem;
-  line-height: 1.5;
-  opacity: 0;
-  transform: translateY(10px);
-  animation: fadeUp 0.7s ease 0.6s forwards;
-}
-
-/* STATS BAR — 数据栏（社交证明）*/
-.stats-wrap {
-  position: relative;
-  z-index: 1;
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 0 5vw;
-}
-.stats-bar {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 2rem;
-  padding: 2.5rem 0;
-  border-top: 1px solid var(--white-ghost);
-  border-bottom: 1px solid var(--white-ghost);
-  opacity: 0;
-  animation: fadeUp 0.7s ease 0.3s forwards;
-}
-.stat-item { text-align: left; }
-.stat-num { font-weight: 900; font-size: clamp(1.6rem, 2.8vw, 2.4rem); letter-spacing: -0.04em; line-height: 1; margin-bottom: 0.4rem; color: var(--white); }
-.stat-num .unit { font-size: 0.55em; font-weight: 500; color: var(--white-dim); margin-left: 0.2em; }
-.stat-label { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.18em; color: var(--white-faint); text-transform: uppercase; line-height: 1.5; }
-
-/* FEATURED — 首页精选项目预览 */
-.featured {
-  position: relative;
-  z-index: 1;
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 6rem 5vw 4rem;
-}
-.featured-head { margin-bottom: 3rem; display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 1rem; }
-.featured-tag { font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; color: var(--accent); text-transform: uppercase; margin-bottom: 0.8rem; }
-.featured-title { font-weight: 900; font-size: clamp(1.8rem, 3.5vw, 2.6rem); letter-spacing: -0.03em; line-height: 1.05; }
-.featured-title span { color: rgba(255,255,255,0.25); }
-.featured-link { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; color: var(--white-dim); text-decoration: none; text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 2px; transition: color 0.2s, border-color 0.2s; }
-.featured-link:hover { color: var(--white); border-color: var(--white-dim); }
-
-.featured-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-.f-card {
-  background: var(--bg2);
-  padding: 2.2rem;
-  border-radius: 14px;
-  border: 1px solid rgba(255,255,255,0.07);
-  position: relative;
-  transition: background 0.25s, transform 0.25s;
-  text-decoration: none;
-  color: inherit;
-  display: block;
-}
-.f-card:hover { background: #161616; transform: translateY(-2px); }
-.f-badge { position: absolute; top: 1.4rem; right: 1.4rem; font-family: var(--mono); font-size: 9px; letter-spacing: 0.18em; padding: 3px 8px; border-radius: 6px; }
-.f-badge-live { border: 1px solid var(--accent); color: var(--accent); }
-.f-badge-deployed { border: 1px solid var(--mint); color: var(--mint); }
-.f-category { font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em; color: var(--accent); text-transform: uppercase; margin-bottom: 0.8rem; }
-.f-title { font-weight: 900; font-size: 1.2rem; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 0.9rem; color: var(--white); }
-.f-desc { font-size: 0.85rem; color: var(--white-dim); font-weight: 300; line-height: 1.7; margin-bottom: 1rem; }
-.f-impact {
-  font-size: 0.82rem;
-  color: var(--mint);
-  font-weight: 400;
-  font-style: italic;
-  margin-bottom: 1.3rem;
-  padding-left: 0.8rem;
-  border-left: 2px solid var(--mint);
-  line-height: 1.55;
-}
-.f-stack { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.f-tag { font-family: var(--mono); font-size: 9px; letter-spacing: 0.1em; padding: 3px 8px; border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.45); border-radius: 6px; }
-
-/* FOOTER */
-footer {
-  position: relative;
-  z-index: 1;
-  border-top: 1px solid var(--white-ghost);
-  padding: 2rem 2.5rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.8rem;
-  margin-top: 2rem;
-}
-footer span { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; color: rgba(255,255,255,0.4); }
-
-@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
-
-/* Hamburger */
-.nav-burger { display: none; background: none; border: none; color: rgba(255,255,255,0.7); font-size: 22px; cursor: pointer; padding: 4px 8px; line-height: 1; }
-
-@media (max-width: 780px) {
-  .hero { padding: 100px 1.5rem 3rem; min-height: auto; }
-  .hero-inner { grid-template-columns: 1fr; text-align: center; gap: 2rem; }
-  .hero-stat-anchor { text-align: center; }
-  .hero-right { order: -1; margin-top: 1rem; }
-  .avatar-img { max-width: 180px; }
-  .hero-cta { justify-content: center; }
-  nav { padding: 1.2rem 1.5rem; }
-  .nav-burger { display: block; }
-  .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: rgba(0,0,0,0.95); backdrop-filter: blur(12px); flex-direction: column; padding: 1rem 2rem; gap: 0.8rem; border-bottom: 1px solid rgba(255,255,255,0.05); }
-  .nav-links.open { display: flex; }
-  .nav-links a { font-size: 10px; }
-
-  .stats-wrap { padding: 0 1.5rem; }
-  .stats-bar { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; padding: 1.8rem 0; }
-
-  .featured { padding: 3.5rem 1.5rem 2rem; }
-  .featured-grid { grid-template-columns: 1fr; }
-  .featured-head { flex-direction: column; align-items: flex-start; }
-
-  footer { padding: 1.5rem; justify-content: center; text-align: center; }
-}
-
-/* Page transition - body fade */
-body { opacity: 0; animation: pageIn 0.5s ease forwards; }
-body.leaving { opacity: 0 !important; transition: opacity 0.3s ease; }
-@keyframes pageIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@media(max-width:520px){.grid{grid-template-columns:1fr}.wrap{padding:0 18px}nav{gap:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<nav>
-  <a href="index.html" class="nav-logo">
-    <span class="nav-avatar"><img src="avatar.png" alt="Weilin"></span>
-    weilin.hu
-  </a>
-  <button class="nav-burger" aria-label="Menu">&#9776;</button>
-  <ul class="nav-links">
-    <li><a href="projets.html">Projets</a></li>
-    <li><a href="blog.html">Blog</a></li>
-    <li><a href="contact.html">Contact</a></li>
-  </ul>
-</nav>
-
-<section class="hero">
-  <div class="hero-inner">
-    <div class="hero-left">
-      <p class="hero-tag">Bordeaux, France — 2026</p>
-      <h1 class="hero-headline">
-        <span class="h-line-1">Entre deux mondes,</span>
-        <span class="h-line-2">j'apprends à construire</span>
-        <span class="h-line-3">le troisième.</span>
-      </h1>
-      <p class="hero-stat-anchor">4 outils en production. 45 min gagnées chaque jour.</p>
-      <div class="hero-sub">
-        <p>Quelque chose s'est transformé.</p>
-        <p>J'écris ce chemin ici.</p>
-      </div>
-      <div class="hero-cta">
-        <a href="projets.html" class="btn-primary">Voir ce que je construis &rarr;</a>
-        <a href="https://www.linkedin.com/in/weilin-b-b68416303/" target="_blank" rel="noopener" class="btn-ghost">LinkedIn</a>
-      </div>
-    </div>
-    <div class="hero-right">
-      <img src="avatar.png" alt="Weilin Hu" class="avatar-img">
-    </div>
+<div class="wrap">
+<header>
+  <a class="brand" href="index.html"><img src="avatar.png" alt="">Weilin Hu</a>
+  <nav><a href="#boutique">Boutique</a><a href="boule/">Boules</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+<div class="hero">
+  <div>
+    <h1>Des images à accrocher, à coller, à offrir.</h1>
+    <p>Je m'appelle Weilin, je dessine à Bordeaux. Des marchands de marrons, des chats, des animaux de l'alphabet et vos proches, peints à la main.</p>
+    <a class="btn" href="#boutique">Voir la boutique</a>
   </div>
-</section>
-
-<div class="stats-wrap">
-  <div class="stats-bar">
-    <div class="stat-item">
-      <p class="stat-num">5</p>
-      <p class="stat-label">Projets actifs</p>
-    </div>
-    <div class="stat-item">
-      <p class="stat-num">4</p>
-      <p class="stat-label">En production</p>
-    </div>
-    <div class="stat-item">
-      <p class="stat-num">45<span class="unit">min/jour</span></p>
-      <p class="stat-label">Temps économisé</p>
-    </div>
-    <div class="stat-item">
-      <p class="stat-num">FR / CN</p>
-      <p class="stat-label">Marchés ciblés</p>
-    </div>
-  </div>
+  <img src="boutique/marrons.jpg" width="900" height="1200" alt="Illustration d'un marchand de marrons grillés devant un restaurant à l'auvent rouge">
 </div>
 
-<section class="featured">
-  <div class="featured-head">
-    <div>
-      <p class="featured-tag">Travaux en production</p>
-      <h2 class="featured-title">Projets <span>phares</span></h2>
-    </div>
-    <a href="projets.html" class="featured-link">Voir tout &rarr;</a>
-  </div>
-
-  <div class="featured-grid">
-    <a href="projets.html" class="f-card">
-      <span class="f-badge f-badge-deployed">EN SERVICE</span>
-      <p class="f-category">Knowledge Base IA</p>
-      <h3 class="f-title">Octopia Help Centre &mdash; Base IA interne</h3>
-      <p class="f-desc">Scraping complet du Help Centre Octopia &rarr; Markdown &rarr; Tencent IMA. Les vendeurs interrogent la base en langage naturel depuis WeChat Entreprise.</p>
-      <p class="f-impact">Les vendeurs trouvent une réponse en 30 secondes au lieu de 5 minutes.</p>
-      <div class="f-stack">
-        <span class="f-tag">Web Scraping</span>
-        <span class="f-tag">Markdown</span>
-        <span class="f-tag">Tencent IMA</span>
-        <span class="f-tag">WeChat API</span>
-        <span class="f-tag">RAG</span>
-      </div>
-    </a>
-
-    <a href="https://miamfr.app/" target="_blank" rel="noopener" class="f-card">
-      <span class="f-badge f-badge-live">LIVE</span>
-      <p class="f-category">Application Web</p>
-      <h3 class="f-title">MIAM &mdash; Suivi calories par photo</h3>
-      <p class="f-desc">Photo du repas &rarr; reconnaissance IA &rarr; calcul automatique des calories. Suivi quotidien, historique, objectif perte de poids.</p>
-      <p class="f-impact">Produit end-to-end en production sur domaine propre, bilingue FR / 中文.</p>
-      <div class="f-stack">
-        <span class="f-tag">Lovable</span>
-        <span class="f-tag">Vision IA</span>
-        <span class="f-tag">Français</span>
-        <span class="f-tag">中文</span>
-      </div>
-    </a>
+<section id="boutique">
+  <h2>À imprimer chez vous</h2>
+  <p class="intro">Vous recevez les fichiers en haute définition par e-mail. Rien n'est expédié.</p>
+  <div class="grid">
+    <article class="item">
+      <div class="pic"><img src="boutique/alphabet.jpg" loading="lazy" alt="Affiche alphabet illustrée de 26 animaux, encadrée"></div>
+      <h3>L'alphabet des animaux</h3>
+      <p>26 animaux, de l'alligator au zèbre. Cinq formats, de A4 à 50 × 70 cm.</p>
+      <div class="buy"><span class="price">6 €</span><a class="btn" data-id="alphabet" data-nom="L'alphabet des animaux">Commander</a></div>
+    </article>
+    <article class="item">
+      <div class="pic whole"><img src="boutique/calendrier.jpg" loading="lazy" alt="Aperçu des pages du calendrier illustré 2027"></div>
+      <h3>Calendrier illustré 2027</h3>
+      <p>Une couverture et douze mois, une illustration par page. PDF en A4 et A3.</p>
+      <div class="buy"><span class="price">8 €</span><a class="btn" data-id="calendrier" data-nom="Calendrier illustré 2027">Commander</a></div>
+    </article>
+    <article class="item">
+      <div class="pic"><img src="boutique/stickers.jpg" loading="lazy" alt="Planche de stickers illustrés : cyclistes, cafetière, cassette, mouton rose"></div>
+      <h3>Planche de stickers</h3>
+      <p>Une planche A4 à imprimer sur papier autocollant et à découper.</p>
+      <div class="buy"><span class="price">5 €</span><a class="btn" data-id="stickers" data-nom="Planche de stickers">Commander</a></div>
+    </article>
+    <article class="item">
+      <div class="pic"><img src="boutique/marrons.jpg" loading="lazy" alt="Illustration du marchand de marrons, Chez Louise"></div>
+      <h3>Chez Louise</h3>
+      <p>Le marchand de marrons, un soir d'hiver. Jusqu'à 30 × 40 cm.</p>
+      <div class="buy"><span class="price">5 €</span><a class="btn" data-id="marrons" data-nom="Chez Louise">Commander</a></div>
+    </article>
+    <article class="item">
+      <div class="pic"><img src="boutique/nuit.jpg" loading="lazy" alt="Illustration d'une fête de nuit au bord de l'eau, avec un DJ et des danseurs"></div>
+      <h3>Nuit au bord de l'eau</h3>
+      <p>On danse sur les quais, la grande roue au loin. Jusqu'à 30 × 40 cm.</p>
+      <div class="buy"><span class="price">5 €</span><a class="btn" data-id="nuit" data-nom="Nuit au bord de l'eau">Commander</a></div>
+    </article>
+    <article class="item">
+      <div class="pic"><img src="boutique/potager.jpg" loading="lazy" alt="Illustration d'un homme âgé tenant une tomate dans son potager"></div>
+      <h3>Le potager</h3>
+      <p>La récolte du jour, devant la cabane. Jusqu'à 30 × 40 cm.</p>
+      <div class="buy"><span class="price">5 €</span><a class="btn" data-id="potager" data-nom="Le potager">Commander</a></div>
+    </article>
   </div>
 </section>
 
-<footer>
-  <span>&copy; Weilin Hu</span>
-  <span>Entre deux mondes.</span>
-  <span>Bordeaux, France</span>
-</footer>
+<section class="boule">
+  <div class="duo"><img src="boule/img2026/n1.jpg" loading="lazy" alt="Boule peinte à la main d'après une photo"><img src="boule/img2026/n2.jpg" loading="lazy" alt="Autre boule peinte à la main d'après une photo"></div>
+  <div>
+    <h2>Vos proches, peints sur une boule</h2>
+    <p>Envoyez-moi une photo de famille ou de votre animal. Je le peins à la main, une boule après l'autre.</p>
+    <a class="btn" href="boule/">Composer ma boule</a>
+  </div>
+</section>
 
+<section class="how">
+  <h2 style="margin-bottom:22px">Comment ça marche</h2>
+  <dl>
+    <div><dt>Vous commandez</dt><dd data-how></dd></div>
+    <div><dt>Vous recevez les fichiers</dt><dd>Je vous les envoie par e-mail après le paiement.</dd></div>
+    <div><dt>Vous imprimez</dt><dd>Chez vous ou chez un imprimeur, sur un papier mat épais. Pour un usage personnel uniquement.</dd></div>
+  </dl>
+</section>
+</main>
+<footer><span>© 2026 Weilin Hu, Bordeaux</span><a href="mailto:weilin.bellina.hu@gmail.com">weilin.bellina.hu@gmail.com</a></footer>
+</div>
 <script>
-document.querySelectorAll('a[href]').forEach(a => {
-  if (a.hostname === location.hostname && !a.href.includes('#') && a.target !== '_blank') {
-    a.addEventListener('click', e => { e.preventDefault(); document.body.classList.add('leaving'); setTimeout(() => window.location.href = a.href, 300); });
+// 付款链接：开通后把链接填进引号里，按钮会自动从「邮件下单」变成「购买」
+const LIENS = {
+  alphabet: "", calendrier: "", stickers: "", marrons: "", nuit: "", potager: ""
+};
+const MAIL = "weilin.bellina.hu@gmail.com";
+document.querySelectorAll("[data-id]").forEach(a => {
+  const lien = LIENS[a.dataset.id], nom = a.dataset.nom;
+  if (lien) { a.href = lien; a.textContent = "Acheter"; }
+  else {
+    a.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent("Commande : " + nom)
+      + "&body=" + encodeURIComponent("Bonjour Weilin,\n\nJe souhaite commander « " + nom + " ».\n\nMerci !");
   }
+  a.setAttribute("aria-label", a.textContent + " : " + nom);
 });
-const burger = document.querySelector('.nav-burger');
-if (burger) burger.addEventListener('click', () => document.querySelector('.nav-links').classList.toggle('open'));
+document.querySelector("[data-how]").textContent = Object.values(LIENS).every(Boolean)
+  ? "Vous payez en ligne, en quelques clics."
+  : "Un clic ouvre votre messagerie. Je vous réponds avec le lien de paiement.";
 </script>
 </body>
 </html>
