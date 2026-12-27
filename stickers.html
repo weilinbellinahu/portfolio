@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stickers holographiques illustrés · Weilin Hu</title>
+<meta name="description" content="Stickers holographiques dessinés, imprimés et découpés à Bordeaux par Weilin Hu. De 2,50 à 3,50 €.">
+<link rel="icon" type="image/png" href="avatar.png">
+<style>
+:root{--red:#C9271F;--ink:#1a1a1a;--line:#e2e0dc;--bg:#faf8f5;--muted:#6f685e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;padding-bottom:110px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+header a{color:inherit;text-decoration:none;font-size:15px}header a:first-child{font-weight:bold;font-size:17px}
+h1{font-size:clamp(32px,6vw,52px);letter-spacing:-.04em;line-height:1.05;margin:22px 0 10px}
+.intro{color:var(--muted);max-width:52ch;margin-bottom:30px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 20px}
+article{display:flex;flex-direction:column;text-align:center}
+.pic{aspect-ratio:4/5;border-radius:4px;background:var(--c);display:flex;align-items:center;justify-content:center;margin-bottom:12px;padding:9%}
+.om{filter:drop-shadow(0 5px 6px #3b335045)}
+/* 镭射效果：彩虹底按贴纸外形裁切，画用正片叠底盖在上面（和真的一样，白色处透出反光） */
+.st{position:relative;isolation:isolate;-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat;
+background:linear-gradient(115deg,#e6e3ee 0 12%,#b9f2dc 20%,#f8f0a6 27%,#fbbccf 34%,#cdc3f8 42%,#aedffb 49%,#eceaf1 58% 74%,#b9f5d0 82%,#fbdcae 89%,#e6e3ee) calc(var(--p,.3)*100%) 0/280% 100%}
+.st img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+h2{font-size:16px;font-weight:normal;line-height:1.25}
+.d{font-size:14px;color:var(--muted);margin-top:2px}.p{font-weight:bold;margin:3px 0 10px}
+.note{border-top:1px solid var(--line);margin-top:48px;padding-top:22px;color:var(--muted);font-size:15px;max-width:62ch}
+.q{margin-top:auto;display:flex;justify-content:center;align-items:center;gap:6px;min-height:44px}
+button{font:inherit;font-size:15px;cursor:pointer;border-radius:3px;border:1px solid var(--ink);background:none;color:var(--ink);min-height:44px;padding:0 18px}
+button:hover{background:var(--ink);color:#fff}.q .r{width:44px;padding:0}.q b{min-width:26px}
+button:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+#bar{position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--line);padding:14px 0}
+#bar[hidden]{display:none}#bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px}
+#bar small{display:block;color:var(--muted)}
+#go{background:var(--red);color:#fff;text-decoration:none;padding:13px 20px;border-radius:3px;white-space:nowrap}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.grid{grid-template-columns:1fr 1fr;gap:30px 14px}}
+</style></head><body><div class="wrap">
+<header><a href="index.html">Weilin Hu</a><a href="index.html#boutique">Boutique</a></header>
+<h1>Stickers holographiques</h1>
+<p class="intro">Ils changent de couleur avec la lumière. Je les dessine, les imprime et les découpe un par un à Bordeaux, puis je vous les envoie par la poste.</p>
+<div class="grid"><article><div class="pic" style="--c:#efd9b4"><div class="om" style="width:86%"><div class="st" style="--m:url(boutique/stickers/paris.webp)"><img src="boutique/stickers/paris.webp" width="476" height="620" alt="Une femme en grande jupe devant un panneau Paris"></div></div></div>
+<h2>Un jour à Paris</h2><p class="d">6,4 × 8,4 cm</p><p class="p">3,50 €</p><div class="q" data-i="0"></div></article>
+<article><div class="pic" style="--c:#b9d4ef"><div class="om" style="width:100%"><div class="st" style="--m:url(boutique/stickers/promenade.webp)"><img src="boutique/stickers/promenade.webp" width="620" height="389" alt="Une dame couronnée promène son petit chien"></div></div></div>
+<h2>La promenade</h2><p class="d">10,1 × 6,3 cm</p><p class="p">3,50 €</p><div class="q" data-i="1"></div></article>
+<article><div class="pic" style="--c:#f9b9a0"><div class="om" style="width:91%"><div class="st" style="--m:url(boutique/stickers/ride.webp)"><img src="boutique/stickers/ride.webp" width="620" height="610" alt="Un homme et une femme à vélo"></div></div></div>
+<h2>Life is a beautiful ride</h2><p class="d">8,8 × 8,7 cm</p><p class="p">3,50 €</p><div class="q" data-i="2"></div></article>
+<article><div class="pic" style="--c:#f6b1c8"><div class="om" style="width:67%"><div class="st" style="--m:url(boutique/stickers/monstera.webp)"><img src="boutique/stickers/monstera.webp" width="370" height="620" alt="Une fille cachée derrière de grandes feuilles"></div></div></div>
+<h2>La fille monstera</h2><p class="d">5,0 × 8,4 cm</p><p class="p">3,50 €</p><div class="q" data-i="3"></div></article>
+<article><div class="pic" style="--c:#c9e6b8"><div class="om" style="width:75%"><div class="st" style="--m:url(boutique/stickers/coquelicots.webp)"><img src="boutique/stickers/coquelicots.webp" width="594" height="620" alt="Une fille en noir court avec un bouquet rouge"></div></div></div>
+<h2>La fille aux coquelicots</h2><p class="d">6,0 × 6,3 cm</p><p class="p">3,00 €</p><div class="q" data-i="4"></div></article>
+<article><div class="pic" style="--c:#f6e3a8"><div class="om" style="width:75%"><div class="st" style="--m:url(boutique/stickers/lapins.webp)"><img src="boutique/stickers/lapins.webp" width="520" height="620" alt="Une femme dont la chemise porte deux lapins bleus"></div></div></div>
+<h2>La chemise aux lapins</h2><p class="d">5,3 × 6,3 cm</p><p class="p">3,00 €</p><div class="q" data-i="5"></div></article>
+<article><div class="pic" style="--c:#f2c14e"><div class="om" style="width:70%"><div class="st" style="--m:url(boutique/stickers/oiseau.webp)"><img src="boutique/stickers/oiseau.webp" width="620" height="617" alt="Un oiseau blanc avec une écharpe rayée rouge"></div></div></div>
+<h2>L’oiseau à l’écharpe</h2><p class="d">5,7 × 5,6 cm</p><p class="p">3,00 €</p><div class="q" data-i="6"></div></article>
+<article><div class="pic" style="--c:#bfe3dc"><div class="om" style="width:65%"><div class="st" style="--m:url(boutique/stickers/mouton.webp)"><img src="boutique/stickers/mouton.webp" width="620" height="488" alt="Un mouton rose qui dort"></div></div></div>
+<h2>Ne me réveillez pas</h2><p class="d">4,8 × 3,8 cm</p><p class="p">2,50 €</p><div class="q" data-i="7"></div></article>
+<article><div class="pic" style="--c:#f3cdb0"><div class="om" style="width:65%"><div class="st" style="--m:url(boutique/stickers/cassette.webp)"><img src="boutique/stickers/cassette.webp" width="620" height="419" alt="Une cassette audio verte"></div></div></div>
+<h2>Love song</h2><p class="d">4,8 × 3,3 cm</p><p class="p">2,50 €</p><div class="q" data-i="8"></div></article>
+<article><div class="pic" style="--c:#f6d36b"><div class="om" style="width:63%"><div class="st" style="--m:url(boutique/stickers/cafe.webp)"><img src="boutique/stickers/cafe.webp" width="620" height="538" alt="Une tasse et une cafetière italienne"></div></div></div>
+<h2>Pause café</h2><p class="d">4,6 × 4,0 cm</p><p class="p">2,50 €</p><div class="q" data-i="9"></div></article>
+<article><div class="pic" style="--c:#a9d3ea"><div class="om" style="width:62%"><div class="st" style="--m:url(boutique/stickers/love.webp)"><img src="boutique/stickers/love.webp" width="589" height="620" alt="Une femme aux cheveux roses serre un cœur"></div></div></div>
+<h2>Love yourself</h2><p class="d">4,2 × 4,4 cm</p><p class="p">2,50 €</p><div class="q" data-i="10"></div></article></div>
+<p class="note">Papier autocollant holographique : les zones blanches du dessin deviennent argentées et brillent. À garder à l’abri de l’eau. « Commander » ouvre votre messagerie avec la liste déjà remplie, je vous réponds avec les frais de port et le lien de paiement.</p></div>
+<div id="bar" hidden><div class="wrap"><div aria-live="polite"><strong id="tot"></strong><small>Hors frais de port</small></div><a id="go">Commander</a></div></div>
+<script>
+const N=["Un jour à Paris", "La promenade", "Life is a beautiful ride", "La fille monstera", "La fille aux coquelicots", "La chemise aux lapins", "L’oiseau à l’écharpe", "Ne me réveillez pas", "Love song", "Pause café", "Love yourself"],P=[3.5, 3.5, 3.5, 3.5, 3, 3, 3, 2.5, 2.5, 2.5, 2.5],MAIL="weilin.bellina.hu@gmail.com",c={};
+const eur=v=>v.toFixed(2).replace(".",",")+" €";
+function draw(){
+  document.querySelectorAll(".q").forEach(d=>{const i=d.dataset.i,n=c[i]||0;
+    d.innerHTML=n?`<button class="r" data-d="-1" aria-label="Retirer un ${N[i]}">−</button><b>${n}</b><button class="r" data-d="1" aria-label="Ajouter un ${N[i]}">+</button>`:`<button data-d="1" aria-label="Ajouter ${N[i]}">Ajouter</button>`});
+  const k=Object.keys(c).filter(i=>c[i]),q=k.reduce((s,i)=>s+c[i],0),t=k.reduce((s,i)=>s+c[i]*P[i],0);
+  bar.hidden=!q;tot.textContent=q+" article"+(q>1?"s":"")+" · "+eur(t);
+  go.href="mailto:"+MAIL+"?subject="+encodeURIComponent("Commande de stickers")+"&body="+encodeURIComponent("Bonjour Weilin,\n\nJe souhaite commander :\n"+k.map(i=>"- "+c[i]+" × "+N[i]).join("\n")+"\n\nTotal hors frais de port : "+eur(t)+"\n\nMon adresse postale :\n\nMerci !");
+}
+const bar=document.getElementById("bar"),tot=document.getElementById("tot"),go=document.getElementById("go");
+document.querySelector(".grid").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=b.parentNode.dataset.i;c[i]=(c[i]||0)+ +b.dataset.d;draw();
+  document.querySelector(`.q[data-i="${i}"] button:last-child`).focus()});
+draw();
+// 滚动或移动鼠标时，反光跟着走；系统设了「减少动态」就不动
+const root=document.documentElement;let sx=.5;
+const lum=()=>{const v=(scrollY/900+sx*.8)%2;root.style.setProperty("--p",(v>1?2-v:v).toFixed(3))};
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){addEventListener("scroll",lum,{passive:true});addEventListener("pointermove",e=>{sx=e.clientX/innerWidth;lum()},{passive:true})}
+lum();
+</script></body></html>
