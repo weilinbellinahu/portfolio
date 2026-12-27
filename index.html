@@ -42,6 +42,21 @@ section{padding-bottom:72px}
 .item{display:flex;flex-direction:column}
 .item .pic{aspect-ratio:4/5;overflow:hidden;border-radius:4px;background:#e4e8df;margin-bottom:14px}
 .item .pic img{height:100%;object-fit:cover}
+.grid.deux{grid-template-columns:1fr 1fr}.deux .pic{aspect-ratio:1}
+.glisse{min-width:0}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.rail::-webkit-scrollbar{display:none}
+.rail>*{flex:0 0 calc((100% - 12px)/2);scroll-snap-align:start;min-width:0}
+.rail>a img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:4px}
+.fl{display:flex;gap:8px;margin-top:12px}
+.fl button{width:44px;height:44px;border:1px solid currentColor;border-radius:3px;background:none;color:inherit;font:20px/1 Helvetica,Arial,sans-serif;cursor:pointer}
+.fl button:disabled{opacity:.25;cursor:default}
+.rail:focus-visible,.fl button:focus-visible{outline:2px solid #C9271F;outline-offset:2px}
+.affiches{margin-top:56px}
+.affiches .tete{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}
+.affiches .tete h3{font-size:22px;margin:0}.affiches .fl{margin:0}
+.affiches .rail{gap:30px}.affiches .rail>*{flex-basis:calc((100% - 60px)/3)}
+@media(max-width:760px){.rail>*{flex-basis:44%}.affiches .rail{gap:16px}.affiches .rail>*{flex-basis:80%}}
 .item .pic.whole{background:#f8d5c4}
 .item .pic.whole img{object-fit:contain}
 .item h3{font-size:18px;line-height:1.25;letter-spacing:-.01em}
@@ -63,7 +78,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;display:flex;justify
   .grid{grid-template-columns:1fr 1fr;gap:34px 16px}
   .how dl{grid-template-columns:1fr}
 }
-@media(max-width:520px){.grid{grid-template-columns:1fr}.wrap{padding:0 18px}nav{gap:18px}}
+@media(max-width:520px){.grid,.grid.deux{grid-template-columns:1fr}.wrap{padding:0 18px}nav{gap:18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -84,7 +99,22 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;display:flex;justify
 </div>
 
 <section class="boule">
-  <div class="duo"><img src="boutique/stickers/ride_main.jpg" width="720" height="860" alt="Sticker holographique de deux cyclistes, Life is a beautiful ride"><img src="boutique/stickers/mouton_main.jpg" width="720" height="860" alt="Sticker holographique d'un mouton rose qui dort"></div>
+  <div class="glisse">
+    <div class="rail" tabindex="0" role="group" aria-label="Les onze stickers">
+      <a href="stickers.html"><img src="boutique/stickers/ride_main.jpg" width="720" height="860" alt="Sticker holographique Life is a beautiful ride, tenu à la main"></a>
+      <a href="stickers.html"><img src="boutique/stickers/mouton_main.jpg" width="720" height="860" alt="Sticker holographique Ne me réveillez pas, tenu à la main"></a>
+      <a href="stickers.html"><img src="boutique/stickers/paris_main.jpg" width="720" height="860" alt="Sticker holographique Un jour à Paris, tenu à la main"></a>
+      <a href="stickers.html"><img src="boutique/stickers/oiseau_main.jpg" width="720" height="860" loading="lazy" alt="Sticker holographique L'oiseau à l'écharpe, tenu à la main"></a>
+      <a href="stickers.html"><img src="boutique/stickers/monstera_main.jpg" width="720" height="860" loading="lazy" alt="Sticker holographique La fille monstera, tenu à la main"></a>
+      <a href="stickers.html"><img src="boutique/stickers/cassette_main.jpg" width="720" height="860" loading="lazy" alt="Sticker holographique Love song, tenu à la main"></a>
+      <a href="stickers.html"><img src="boutique/stickers/promenade_main.jpg" width="720" height="860" loading="lazy" alt="Sticker holographique La promenade, tenu à la main"></a>
+      <a href="stickers.html"><img src="boutique/stickers/coquelicots_main.jpg" width="720" height="860" loading="lazy" alt="Sticker holographique La fille aux coquelicots, tenu à la main"></a>
+      <a href="stickers.html"><img src="boutique/stickers/cafe_main.jpg" width="720" height="860" loading="lazy" alt="Sticker holographique Pause café, tenu à la main"></a>
+      <a href="stickers.html"><img src="boutique/stickers/lapins_main.jpg" width="720" height="860" loading="lazy" alt="Sticker holographique La chemise aux lapins, tenu à la main"></a>
+      <a href="stickers.html"><img src="boutique/stickers/love_main.jpg" width="720" height="860" loading="lazy" alt="Sticker holographique Love yourself, tenu à la main"></a>
+    </div>
+    <div class="fl"><button type="button" data-dir="-1" aria-label="Voir les précédents">←</button><button type="button" data-dir="1" aria-label="Voir les suivants">→</button></div>
+  </div>
   <div>
     <h2>Stickers holographiques</h2>
     <p>Onze dessins qui changent de couleur avec la lumière. Imprimés et découpés à Bordeaux, envoyés par la poste. De 2,50 à 3,50 €.</p>
@@ -95,7 +125,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;display:flex;justify
 <section id="boutique">
   <h2>À imprimer chez vous</h2>
   <p class="intro">Le dessin arrive dans votre boîte mail, en haute définition. À vous de l'imprimer, à la maison ou chez l'imprimeur du coin.</p>
-  <div class="grid">
+  <div class="grid deux">
     <article class="item">
       <div class="pic"><img src="boutique/alphabet.jpg" loading="lazy" alt="Affiche alphabet illustrée de 26 animaux, encadrée"></div>
       <h3>L'alphabet des animaux</h3>
@@ -108,6 +138,10 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;display:flex;justify
       <p>Une couverture et douze mois, une illustration par page. PDF en A4, à imprimer chez vous.</p>
       <div class="buy"><span class="price">8 €</span><a class="btn" data-id="calendrier" data-nom="Calendrier illustré 2027">Commander</a></div>
     </article>
+  </div>
+  <div class="glisse affiches">
+    <div class="tete"><h3>Les illustrations, 5 € chacune</h3><div class="fl"><button type="button" data-dir="-1" aria-label="Voir les précédents">←</button><button type="button" data-dir="1" aria-label="Voir les suivants">→</button></div></div>
+    <div class="rail" tabindex="0" role="group" aria-label="Les illustrations à 5 €">
     <article class="item">
       <div class="pic"><img src="boutique/promenade.jpg" loading="lazy" alt="Illustration d'une dame couronnée qui promène son petit chien sous la neige"></div>
       <h3>La promenade</h3>
@@ -150,6 +184,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;display:flex;justify
       <p>Une plante, un clocher, une rencontre. Jusqu'à 30 × 40 cm.</p>
       <div class="buy"><span class="price">5 €</span><a class="btn" data-id="arche" data-nom="Sous l'arche">Commander</a></div>
     </article>
+    </div>
   </div>
 </section>
 
@@ -187,6 +222,16 @@ document.querySelectorAll("[data-id]").forEach(a => {
       + "&body=" + encodeURIComponent("Bonjour Weilin,\n\nJe souhaite commander « " + nom + " ».\n\nMerci !");
   }
   a.setAttribute("aria-label", a.textContent + " : " + nom);
+});
+// 左右滑动：按钮一次翻一屏，到头就变灰
+document.querySelectorAll(".glisse").forEach(g => {
+  const rail = g.querySelector(".rail"), [av, ap] = g.querySelectorAll(".fl button");
+  const etat = () => { av.disabled = rail.scrollLeft < 4; ap.disabled = rail.scrollLeft > rail.scrollWidth - rail.clientWidth - 4; };
+  g.querySelectorAll(".fl button").forEach(b => b.onclick = () => {
+    const pas = rail.children[1].offsetLeft - rail.children[0].offsetLeft;
+    rail.scrollBy({ left: b.dataset.dir * pas * Math.max(1, Math.floor((rail.clientWidth + 40) / pas)), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  });
+  rail.addEventListener("scroll", etat, { passive: true }); addEventListener("resize", etat); etat();
 });
 document.querySelector("[data-how]").textContent = Object.values(LIENS).every(Boolean)
   ? "Vous payez en ligne, en quelques clics."
