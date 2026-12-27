@@ -73,6 +73,24 @@ section{padding-bottom:72px}
 .tarifs th[scope=row]{text-align:left;font-weight:normal}
 .tarifs tbody td{font-weight:bold}
 .boule .note{font-size:14px}
+.rail>a{position:relative;display:block}
+.pend{display:block;overflow:hidden;border-radius:4px}
+.pend img{width:100%}
+.holo{display:none}
+@media(prefers-reduced-motion:no-preference){
+  .holo{display:block;position:absolute;inset:0;pointer-events:none;mix-blend-mode:color;opacity:.9;
+    -webkit-mask:var(--m) center/cover no-repeat;mask:var(--m) center/cover no-repeat;overflow:hidden}
+  .holo::before{content:"";position:absolute;inset:0 -221px 0 0;background:repeating-linear-gradient(115deg,#8ff0cf 0,#fff29a 36px,#ffa9c6 80px,#c3b2ff 120px,#93d8ff 160px,#8ff0cf 200px);animation:irise 8s linear infinite}
+  .pend img{animation:balance 5s ease-in-out infinite alternate}
+  .pend+.pend img{animation-duration:6.2s;animation-delay:-2s}
+  @supports(animation-timeline:view()){
+    .item .pic,.boule .duo,.boule>div+div{animation:monte linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+    .rail .item .pic{animation:none}
+  }
+}
+@keyframes irise{to{transform:translateX(-220.68px)}}
+@keyframes balance{from{transform:translateX(1.5%) rotate(-1.6deg) scale(1.14)}to{transform:translateX(-1.5%) rotate(1.6deg) scale(1.14)}}
+@keyframes monte{from{transform:translateY(36px)}to{transform:none}}
 .how{border-top:1px solid var(--line);padding-top:40px}
 .how dl{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
 .how dt{font-weight:bold;margin-bottom:4px}
@@ -107,17 +125,17 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;display:flex;justify
 <section class="boule">
   <div class="glisse">
     <div class="rail" tabindex="0" role="group" aria-label="Les onze stickers">
-      <a href="stickers.html"><img src="boutique/stickers/ride_main.jpg" width="720" height="860" alt="Sticker holographique Life is a beautiful ride, tenu à la main"></a>
-      <a href="stickers.html"><img src="boutique/stickers/mouton_main.jpg" width="720" height="860" alt="Sticker holographique Ne me réveillez pas, tenu à la main"></a>
-      <a href="stickers.html"><img src="boutique/stickers/paris_main.jpg" width="720" height="860" alt="Sticker holographique Un jour à Paris, tenu à la main"></a>
-      <a href="stickers.html"><img src="boutique/stickers/oiseau_main.jpg" width="720" height="860" loading="lazy" alt="Sticker holographique L'oiseau à l'écharpe, tenu à la main"></a>
-      <a href="stickers.html"><img src="boutique/stickers/monstera_main.jpg" width="720" height="860" loading="lazy" alt="Sticker holographique La fille monstera, tenu à la main"></a>
-      <a href="stickers.html"><img src="boutique/stickers/cassette_main.jpg" width="720" height="860" loading="lazy" alt="Sticker holographique Love song, tenu à la main"></a>
-      <a href="stickers.html"><img src="boutique/stickers/promenade_main.jpg" width="720" height="860" loading="lazy" alt="Sticker holographique La promenade, tenu à la main"></a>
-      <a href="stickers.html"><img src="boutique/stickers/coquelicots_main.jpg" width="720" height="860" loading="lazy" alt="Sticker holographique La fille aux coquelicots, tenu à la main"></a>
-      <a href="stickers.html"><img src="boutique/stickers/cafe_main.jpg" width="720" height="860" loading="lazy" alt="Sticker holographique Pause café, tenu à la main"></a>
-      <a href="stickers.html"><img src="boutique/stickers/lapins_main.jpg" width="720" height="860" loading="lazy" alt="Sticker holographique La chemise aux lapins, tenu à la main"></a>
-      <a href="stickers.html"><img src="boutique/stickers/love_main.jpg" width="720" height="860" loading="lazy" alt="Sticker holographique Love yourself, tenu à la main"></a>
+      <a href="stickers.html"><img src="boutique/stickers/ride_main.jpg" width="720" height="860" alt="Sticker holographique Life is a beautiful ride, tenu à la main"><i class="holo" style="--m:url('boutique/stickers/ride_masque.webp')"></i></a>
+      <a href="stickers.html"><img src="boutique/stickers/mouton_main.jpg" width="720" height="860" alt="Sticker holographique Ne me réveillez pas, tenu à la main"><i class="holo" style="--m:url('boutique/stickers/mouton_masque.webp')"></i></a>
+      <a href="stickers.html"><img src="boutique/stickers/paris_main.jpg" width="720" height="860" alt="Sticker holographique Un jour à Paris, tenu à la main"><i class="holo" style="--m:url('boutique/stickers/paris_masque.webp')"></i></a>
+      <a href="stickers.html"><img src="boutique/stickers/oiseau_main.jpg" width="720" height="860" loading="lazy" alt="Sticker holographique L'oiseau à l'écharpe, tenu à la main"><i class="holo" style="--m:url('boutique/stickers/oiseau_masque.webp')"></i></a>
+      <a href="stickers.html"><img src="boutique/stickers/monstera_main.jpg" width="720" height="860" loading="lazy" alt="Sticker holographique La fille monstera, tenu à la main"><i class="holo" style="--m:url('boutique/stickers/monstera_masque.webp')"></i></a>
+      <a href="stickers.html"><img src="boutique/stickers/cassette_main.jpg" width="720" height="860" loading="lazy" alt="Sticker holographique Love song, tenu à la main"><i class="holo" style="--m:url('boutique/stickers/cassette_masque.webp')"></i></a>
+      <a href="stickers.html"><img src="boutique/stickers/promenade_main.jpg" width="720" height="860" loading="lazy" alt="Sticker holographique La promenade, tenu à la main"><i class="holo" style="--m:url('boutique/stickers/promenade_masque.webp')"></i></a>
+      <a href="stickers.html"><img src="boutique/stickers/coquelicots_main.jpg" width="720" height="860" loading="lazy" alt="Sticker holographique La fille aux coquelicots, tenu à la main"><i class="holo" style="--m:url('boutique/stickers/coquelicots_masque.webp')"></i></a>
+      <a href="stickers.html"><img src="boutique/stickers/cafe_main.jpg" width="720" height="860" loading="lazy" alt="Sticker holographique Pause café, tenu à la main"><i class="holo" style="--m:url('boutique/stickers/cafe_masque.webp')"></i></a>
+      <a href="stickers.html"><img src="boutique/stickers/lapins_main.jpg" width="720" height="860" loading="lazy" alt="Sticker holographique La chemise aux lapins, tenu à la main"><i class="holo" style="--m:url('boutique/stickers/lapins_masque.webp')"></i></a>
+      <a href="stickers.html"><img src="boutique/stickers/love_main.jpg" width="720" height="860" loading="lazy" alt="Sticker holographique Love yourself, tenu à la main"><i class="holo" style="--m:url('boutique/stickers/love_masque.webp')"></i></a>
     </div>
     <div class="fl"><button type="button" data-dir="-1" aria-label="Voir les précédents">←</button><button type="button" data-dir="1" aria-label="Voir les suivants">→</button></div>
   </div>
@@ -214,7 +232,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;display:flex;justify
 </section>
 
 <section class="boule">
-  <div class="duo"><img src="boule/img2026/n1.jpg" loading="lazy" alt="Boule peinte à la main d'après une photo"><img src="boule/img2026/n2.jpg" loading="lazy" alt="Autre boule peinte à la main d'après une photo"></div>
+  <div class="duo"><span class="pend"><img src="boule/img2026/n1.jpg" loading="lazy" alt="Boule peinte à la main d'après une photo"></span><span class="pend"><img src="boule/img2026/n2.jpg" loading="lazy" alt="Autre boule peinte à la main d'après une photo"></span></div>
   <div>
     <h2>Vos proches, peints sur une boule</h2>
     <p>Envoyez-moi une photo de famille ou de votre animal. Je le peins à la main, une boule après l'autre.</p>
