@@ -131,10 +131,6 @@
   .gallery img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;transition:transform .35s}
   .gallery figure:hover img{transform:scale(1.04)}
 
-  .deadline{
-    margin-top:14px;border-left:3px solid var(--red);padding:9px 0 9px 13px;
-    font-size:13.5px;color:var(--ink);max-width:54ch;
-  }
   .mailbtn{
     display:block;width:100%;text-align:center;text-decoration:none;
     font:inherit;font-weight:bold;font-size:15px;
@@ -159,8 +155,7 @@
 </header>
 
 <h1 data-t="h1">Votre boule de Noël, peinte à la main</h1>
-<p class="lede" data-t="lede">Envoyez-moi une photo, je m'occupe du reste. Je peins votre portrait à la main sur une boule blanche, et j'invente un pull de Noël pour chacun. Livraison après Noël.</p>
-<p class="deadline" data-t="dl">Commandez <b>le plus tôt possible</b> : chaque boule est peinte à la main, une par une.</p>
+<p class="lede" data-t="lede">Envoyez-moi une photo, je m'occupe du reste. Je peins votre portrait à la main sur une boule blanche, et j'invente un pull de Noël pour chacun.</p>
 
 <div class="strip">
   <figure><img src="img2026/n1.jpg" alt="Boule de Noël peinte à la main"></figure>
@@ -170,7 +165,7 @@
   <figure><img src="img2026/n5.jpg" alt="Boule de Noël peinte à la main"></figure>
   <figure><img src="img2026/n6.jpg" alt="Boule de Noël peinte à la main"></figure>
 </div>
-<p class="stripcap" data-t="s_cap">Mes boules de cette année. Chacune est peinte à la main d'après vos photos.</p>
+<p class="stripcap" data-t="s_cap">Quelques boules déjà peintes, chacune à la main d'après vos photos.</p>
 
 <div class="cols">
 
@@ -365,7 +360,7 @@ var WHOS = [
 var T = {
   fr:{
     h1:"Votre boule de Noël, peinte à la main",
-    lede:"Envoyez-moi une photo, je m'occupe du reste. Je peins votre portrait à la main sur une boule blanche, et j'invente un pull de Noël pour chacun. Livraison après Noël.",
+    lede:"Envoyez-moi une photo, je m'occupe du reste. Je peins votre portrait à la main sur une boule blanche, et j'invente un pull de Noël pour chacun.",
     q_who:"Taille et nombre de personnes", q_mood:"La couleur du fond",
     b_pet:"Un animal dans le lot",
     h_who:"Un animal compte comme une personne. À 3 ou 4 personnes, chaque visage est plus petit : les détails restent, mais plus fins.",
@@ -379,8 +374,7 @@ var T = {
     h_name:"Découpé au Cricut dans du vinyle et appliqué sur la boule.",
     q_contact:"Vous êtes ?", t_total:"Total, hors frais de port", b_submit:"Valider ma commande",
     r_title:"Votre commande", b_copy:"Copier le récapitulatif",
-    dl:"Commandez <b>le plus tôt possible</b> : chaque boule est peinte à la main, une par une.",
-    s_cap:"Mes boules de cette année. Chacune est peinte à la main d'après vos photos.",
+    s_cap:"Quelques boules déjà peintes, chacune à la main d'après vos photos.",
     g_title:"Déjà réalisées",
     g_note:"Enfants, grands-parents, chats, chiens, lunettes, prénom écrit à la main : tout ce qui suit a déjà été peint. Votre boule sera dans le même esprit, jamais identique.",
     b_mail:"Envoyer ma commande par email",
@@ -394,7 +388,7 @@ var T = {
   },
   zh:{
     h1:"你的手绘圣诞球",
-    lede:"发我一张照片，剩下的交给我。我在白色的球上手绘，每个人的圣诞毛衣由我现场发挥。圣诞后寄出。",
+    lede:"发我一张照片，剩下的交给我。我在白色的球上手绘，每个人的圣诞毛衣由我现场发挥。",
     q_who:"尺寸和人数", q_mood:"球的底色",
     b_pet:"其中一个是宠物",
     h_who:"宠物算一个人头。3～4 人时每张脸会小一些 —— 眼镜、毛衣这些细节还在，但画得更细。",
@@ -408,8 +402,7 @@ var T = {
     h_name:"用 Cricut 刻乙烯基贴到球上。",
     q_contact:"你是？", t_total:"合计（邮费另算）", b_submit:"确认下单",
     r_title:"你的订单", b_copy:"复制订单摘要",
-    dl:"<b>尽早下单</b>：每个球都是一个一个手绘的。",
-    s_cap:"这些是我今年画的球。每一个都是照着你的照片手绘的。",
+    s_cap:"这些是我画过的球。每一个都是照着你的照片手绘的。",
     g_title:"往年作品",
     g_note:"小孩、老人、猫、狗、眼镜、手写名字，下面这些都画过。你的球会是同一个路子，但不会跟谁重样。",
     b_mail:"用邮件发送订单",
@@ -560,7 +553,6 @@ function buildRecap(){
   lines.push((L==="fr"?"Texte : ":"文字：")+(S.name.trim() || (L==="fr"?"aucun":"无")));
   lines.push((L==="fr"?"Photo : ":"照片：")+(S.photo ? (L==="fr"?"jointe ("+S.photo+")":"已附（"+S.photo+"）") : (L==="fr"?"À ENVOYER":"待发送")));
   lines.push((L==="fr"?"TOTAL : ":"合计：")+total()+" €"+(L==="fr"?" + frais de port":" + 邮费"));
-  lines.push(L==="fr" ? "Livraison : après Noël" : "寄送：圣诞后");
   return lines.join("\n");
 }
 
