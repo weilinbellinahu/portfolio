@@ -3,13 +3,11 @@
 <title>Stickers holographiques illustrés · Weilin Hu</title>
 <meta name="description" content="Stickers holographiques dessinés, imprimés et découpés à Bordeaux par Weilin Hu. De 2,50 à 3,50 €.">
 <link rel="icon" type="image/png" href="avatar.png">
+<link rel="stylesheet" href="site.css?v=2">
 <style>
 :root{--red:#C9271F;--ink:#1a1a1a;--line:#e2e0dc;--bg:#faf8f5;--muted:#6f685e}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;padding-bottom:110px}
-.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
-header{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
-header a{color:inherit;text-decoration:none;font-size:15px}header a:first-child{font-weight:bold;font-size:17px}
 h1{font-size:clamp(32px,6vw,52px);letter-spacing:-.04em;line-height:1.05;margin:22px 0 10px}
 .intro{color:var(--muted);max-width:52ch;margin-bottom:30px}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 20px}
@@ -34,7 +32,10 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset
 @media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:640px){.grid{grid-template-columns:1fr 1fr;gap:30px 14px}}
 </style></head><body><div class="wrap">
-<header><a href="index.html">Weilin Hu</a><a href="index.html#boutique">Boutique</a></header>
+<header class="entete">
+  <a class="brand" href="index.html"><img src="avatar-tete.png?v=2" alt="">Weilin Hu</a>
+  <nav aria-label="Menu"><a href="affiches.html">Affiches</a><a href="stickers.html" aria-current="page">Stickers</a><a href="portrait.html">Portraits</a><a href="boule/">Boules</a><a href="https://www.instagram.com/weilin.bellina.hu/">Instagram</a><a href="contact.html">Contact</a></nav>
+</header>
 <h1>Stickers holographiques</h1>
 <p class="intro">Ils changent de couleur avec la lumière. Je les dessine, les imprime et les découpe un par un à Bordeaux, puis je vous les envoie par la poste.</p>
 <div class="grid"><article><div class="pic" style="--c:#efd9b4"><div class="om" style="width:86%"><div class="st" style="--m:url(boutique/stickers/paris.webp)"><img src="boutique/stickers/paris.webp" width="476" height="620" alt="Une femme en grande jupe devant un panneau Paris"></div></div></div>
@@ -59,17 +60,20 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset
 <h2>Pause café</h2><p class="d">4,6 × 4,0 cm</p><p class="p">2,50 €</p><div class="q" data-i="9"></div></article>
 <article><div class="pic" style="--c:#a9d3ea"><div class="om" style="width:62%"><div class="st" style="--m:url(boutique/stickers/love.webp)"><img src="boutique/stickers/love.webp" width="589" height="620" alt="Une femme aux cheveux roses serre un cœur"></div></div></div>
 <h2>Love yourself</h2><p class="d">4,2 × 4,4 cm</p><p class="p">2,50 €</p><div class="q" data-i="10"></div></article></div>
-<p class="note">Papier autocollant holographique : les zones blanches du dessin deviennent argentées et brillent. À garder à l’abri de l’eau. « Commander » ouvre votre messagerie avec la liste déjà remplie, je vous réponds avec les frais de port et le lien de paiement.</p></div>
-<div id="bar" hidden><div class="wrap"><div aria-live="polite"><strong id="tot"></strong><small>Hors frais de port</small></div><a id="go">Commander</a></div></div>
+<p class="note">Papier autocollant holographique : les zones blanches du dessin deviennent argentées et brillent. À garder à l’abri de l’eau. « Commander » ouvre votre messagerie avec la liste déjà remplie, je vous réponds avec le lien de paiement. Envoi en lettre suivie : 2,50 € en France, offert dès 15 € de stickers. Hors de France, 3 € en lettre simple.</p></div>
+<div id="bar" hidden><div class="wrap"><div aria-live="polite"><strong id="tot"></strong><small id="port"></small></div><a id="go">Commander</a></div></div>
 <script>
 const N=["Un jour à Paris", "La promenade", "Life is a beautiful ride", "La fille monstera", "La fille aux coquelicots", "La chemise aux lapins", "L’oiseau à l’écharpe", "Ne me réveillez pas", "Love song", "Pause café", "Love yourself"],P=[3.5, 3.5, 3.5, 3.5, 3, 3, 3, 2.5, 2.5, 2.5, 2.5],MAIL="weilin.bellina.hu@gmail.com",c={};
+// 邮费在这里改：FR=法国，MONDE=国外，OFFERT=满多少包邮（只限法国）
+const PORT={FR:2.5,MONDE:3,OFFERT:15};
 const eur=v=>v.toFixed(2).replace(".",",")+" €";
 function draw(){
   document.querySelectorAll(".q").forEach(d=>{const i=d.dataset.i,n=c[i]||0;
     d.innerHTML=n?`<button class="r" data-d="-1" aria-label="Retirer un ${N[i]}">−</button><b>${n}</b><button class="r" data-d="1" aria-label="Ajouter un ${N[i]}">+</button>`:`<button data-d="1" aria-label="Ajouter ${N[i]}">Ajouter</button>`});
   const k=Object.keys(c).filter(i=>c[i]),q=k.reduce((s,i)=>s+c[i],0),t=k.reduce((s,i)=>s+c[i]*P[i],0);
-  bar.hidden=!q;tot.textContent=q+" article"+(q>1?"s":"")+" · "+eur(t);
-  go.href="mailto:"+MAIL+"?subject="+encodeURIComponent("Commande de stickers")+"&body="+encodeURIComponent("Bonjour Weilin,\n\nJe souhaite commander :\n"+k.map(i=>"- "+c[i]+" × "+N[i]).join("\n")+"\n\nTotal hors frais de port : "+eur(t)+"\n\nMon adresse postale :\n\nMerci !");
+  const port=t>=PORT.OFFERT?0:PORT.FR;
+  bar.hidden=!q;document.getElementById("port").textContent=port?"+ "+eur(port)+" de port en France, offert dès "+PORT.OFFERT+" €":"Port offert en France";tot.textContent=q+" article"+(q>1?"s":"")+" · "+eur(t);
+  go.href="mailto:"+MAIL+"?subject="+encodeURIComponent("Commande de stickers")+"&body="+encodeURIComponent("Bonjour Weilin,\n\nJe souhaite commander :\n"+k.map(i=>"- "+c[i]+" × "+N[i]).join("\n")+"\n\nStickers : "+eur(t)+"\nPort en France : "+(port?eur(port):"offert")+"\nTotal : "+eur(t+port)+"\n(Hors de France : port "+eur(PORT.MONDE)+")"+"\n\nMon adresse postale :\n\nMerci !");
 }
 const bar=document.getElementById("bar"),tot=document.getElementById("tot"),go=document.getElementById("go");
 document.querySelector(".grid").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=b.parentNode.dataset.i;c[i]=(c[i]||0)+ +b.dataset.d;draw();

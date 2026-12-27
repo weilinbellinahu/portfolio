@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portrait sur mesure · Weilin Hu</title>
+<meta name="description" content="Votre portrait, votre famille ou votre animal, dessinés d’après photo. En couleurs ou au trait noir, à partir de 45 €.">
+<meta property="og:title" content="Portrait sur mesure · Weilin Hu">
+<meta property="og:description" content="Votre portrait, votre famille ou votre animal, dessinés d’après photo. En couleurs ou au trait noir, à partir de 45 €.">
+<meta property="og:image" content="https://weilinhu.com/boutique/og-arche.jpg">
+<link rel="icon" type="image/png" href="avatar.png">
+<link rel="stylesheet" href="site.css?v=2">
+<style>
+.cols{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:56px;margin-top:36px;align-items:start}
+.vue{position:sticky;top:24px}
+.vue img.ex{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:4px}
+.vig{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.vig button{padding:0;border:0;background:none;cursor:pointer;border-radius:3px;overflow:hidden;opacity:.6}.vig button[aria-pressed=true]{opacity:1;box-shadow:0 0 0 2px var(--ink)}.vig img{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 40%}
+.vue p{font-size:14px;color:var(--muted);margin-top:10px}
+fieldset{border:0;border-top:1px solid var(--line);padding:22px 0 30px}
+legend{float:left;width:100%;font-weight:bold;font-size:18px;margin-bottom:12px}
+legend+*{clear:both}
+.aide{font-size:14px;color:var(--muted);margin-top:12px;max-width:56ch}
+.styles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.styles input{position:absolute;opacity:0}
+.styles label{position:relative;display:block;background:#fff;border:1px solid var(--line);border-radius:3px;padding:14px 16px;cursor:pointer}
+.styles label:has(:checked){border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.styles label:has(:focus-visible){outline:2px solid var(--red);outline-offset:3px}
+.styles b{display:block}.styles span{font-size:14px;color:var(--muted)}
+.nb{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 0;max-width:420px}
+.nb small{display:block;font-size:14px;color:var(--muted)}
+.pas{display:flex;align-items:center;gap:6px}
+.pas button{width:44px;height:44px;border:1px solid var(--ink);background:none;color:inherit;border-radius:3px;font:22px/1 Helvetica,Arial,sans-serif;cursor:pointer}
+.pas button:disabled{opacity:.25;cursor:default}
+.pas output{width:34px;text-align:center;font-weight:bold;font-size:18px}
+.fichier{display:inline-block;border:1px solid var(--ink);border-radius:3px;padding:11px 19px;cursor:pointer}
+.fichier:has(:focus-visible){outline:2px solid var(--red);outline-offset:3px}
+.fichier input{position:absolute;opacity:0;width:1px;height:1px}
+.mini{display:flex;flex-wrap:wrap;gap:8px}.mini:not(:empty){margin-top:14px}
+.mini img{width:76px;height:76px;object-fit:cover;border-radius:3px}
+.champ{display:block;margin-bottom:14px;max-width:420px}.champ span{display:block;font-size:14px;margin-bottom:5px}
+.champ input,.champ textarea{font:inherit;width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:3px;background:#fff;color:inherit}
+.champ input:focus,.champ textarea:focus{outline:2px solid var(--red);outline-offset:0}
+.total{border-top:2px solid var(--ink);padding-top:18px;display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.total output{font-size:38px;font-weight:bold;letter-spacing:-.03em;line-height:1.1}
+.cta{display:block;width:100%;text-align:center;font:bold 16px/1.4 Helvetica,Arial,sans-serif;background:var(--red);color:#fff;border:0;border-radius:3px;padding:15px 20px;margin-top:18px;cursor:pointer;text-decoration:none}
+.recap{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:3px;padding:20px}
+.recap pre{font:14px/1.6 Helvetica,Arial,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0 14px}
+.copie{font:inherit;font-size:15px;background:none;border:1px solid var(--ink);color:inherit;border-radius:3px;padding:10px 18px;margin-top:12px;cursor:pointer}
+@media(max-width:860px){.cols{grid-template-columns:1fr;gap:28px;margin-top:26px}.vue{position:static}.vue img.ex{aspect-ratio:1;object-position:50% 60%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="entete">
+  <a class="brand" href="index.html"><img src="avatar-tete.png?v=2" alt="">Weilin Hu</a>
+  <nav aria-label="Menu"><a href="affiches.html">Affiches</a><a href="stickers.html">Stickers</a><a href="portrait.html" aria-current="page">Portraits</a><a href="boule/">Boules</a><a href="https://www.instagram.com/weilin.bellina.hu/">Instagram</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+<h1 class="titre">Votre famille, en dessin</h1>
+<p class="chapo">Toute la tribu, vous en solo, ou le chat qui commande à la maison. Envoyez-moi une photo, je vous dessine sur mesure.</p>
+<div class="cols">
+  <div class="vue">
+    <img class="ex" id="ex" src="boutique/lapins.jpg" width="720" height="960" alt="Exemple de portrait en solo, en couleurs">
+    <div class="vig"></div>
+    <p id="leg">Un portrait en solo, en couleurs.</p>
+  </div>
+  <form id="f" autocomplete="off">
+    <fieldset>
+      <legend>Quel style ?</legend>
+      <div class="styles">
+        <label><input type="radio" name="st" value="couleur" checked><b>En couleurs</b><span>fond uni ou décor, dès 75 €</span></label>
+        <label><input type="radio" name="st" value="trait"><b>Trait noir</b><span>sur fond blanc, dès 45 €</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Qui est sur le dessin ?</legend>
+      <div class="nb"><div>Personnes<small id="pp"></small></div><div class="pas" data-k="p"><button type="button" aria-label="Une personne de moins">−</button><output aria-live="polite">1</output><button type="button" aria-label="Une personne de plus">+</button></div></div>
+      <div class="nb"><div>Animaux<small id="pa"></small></div><div class="pas" data-k="a"><button type="button" aria-label="Un animal de moins">−</button><output aria-live="polite">0</output><button type="button" aria-label="Un animal de plus">+</button></div></div>
+      <p class="aide">Plus de 8 personnes, ou votre animal tout seul ? Dites-le-moi dans le message, je vous réponds avec un prix.</p>
+    </fieldset>
+    <fieldset>
+      <legend>Vos photos</legend>
+      <label class="fichier">Choisir des photos<input type="file" id="ph" accept="image/*" multiple></label>
+      <div class="mini" id="mini"></div>
+      <p class="aide">Nettes, visages bien visibles. Une photo de groupe suffit, ou une photo par personne : je les réunis dans le même dessin.</p>
+    </fieldset>
+    <fieldset>
+      <legend>Vous et votre projet</legend>
+      <label class="champ"><span>Votre nom</span><input id="nom" maxlength="60" required autocomplete="name"></label>
+      <label class="champ"><span>Pour quelle date ? (facultatif)</span><input id="date" maxlength="60" placeholder="Un anniversaire le 12 mars"></label>
+      <label class="champ"><span>Un message (facultatif)</span><textarea id="msg" rows="3" maxlength="600" placeholder="Les prénoms à écrire, un lieu, un détail qui compte"></textarea></label>
+    </fieldset>
+    <div class="total"><span>Total</span><output id="tot"></output></div>
+    <p class="aide" id="moitie"></p>
+    <button class="cta">Valider ma demande</button>
+    <div class="recap" id="recap" hidden>
+      <b>Votre demande</b>
+      <pre id="txt"></pre>
+      <p>Dernière étape : le bouton ouvre votre messagerie. <b>Ajoutez vos photos à l'e-mail</b>, puis envoyez-le.</p>
+      <a class="cta" id="mail" href="#">Envoyer par e-mail</a>
+      <button type="button" class="copie" id="copie">Copier le texte</button>
+    </div>
+    <p class="aide">Vous recevez le dessin par mail, prêt à imprimer. Une retouche offerte sur le croquis. Pour un usage personnel ; usage commercial sur devis.</p>
+  </form>
+</div>
+</main>
+<script>
+// 价格都在这里改：base=第一个人，p=每加一人，a=每只宠物
+const PRIX = { couleur:{ base:75, p:35, a:20 }, trait:{ base:45, p:20, a:10 } };
+const DEST = "weilin.bellina.hu@gmail.com", MAX = { p:8, a:6 }, MIN = { p:1, a:0 };
+const n = { p:1, a:0 }, $ = i => document.getElementById(i), f = $("f");
+let photos = [];
+const euro = v => v.toLocaleString("fr-FR", { minimumFractionDigits: v % 1 ? 2 : 0 }) + " €";
+const total = () => { const t = PRIX[f.st.value]; return t.base + (n.p - 1) * t.p + n.a * t.a; };
+// 示例图：选画法和人数时自动换，也可以自己点小图看
+const EX = [["lapins", "Un portrait en solo, en couleurs."], ["portrait-couleur", "Une famille en couleurs, avec son décor."], ["portrait-trait", "Une famille au trait noir, avec les prénoms."]];
+let auto = -1;
+function montre(i){
+  $("ex").src = "boutique/" + EX[i][0] + ".jpg"; $("ex").alt = "Exemple : " + EX[i][1]; $("leg").textContent = EX[i][1];
+  document.querySelectorAll(".vig button").forEach((b, k) => b.setAttribute("aria-pressed", k === i));
+}
+document.querySelector(".vig").innerHTML = EX.map(x => `<button type="button" aria-label="Voir : ${x[1]}"><img src="boutique/${x[0]}.jpg" alt=""></button>`).join("");
+document.querySelectorAll(".vig button").forEach((b, i) => b.onclick = () => montre(i));
+function maj(){
+  const s = f.st.value, t = PRIX[s];
+  const e = s === "trait" ? 2 : n.p + n.a === 1 ? 0 : 1;
+  if (e !== auto) montre(auto = e);
+  $("pp").textContent = "+ " + t.p + " € par personne en plus"; $("pa").textContent = "+ " + t.a + " € par animal";
+  document.querySelectorAll(".pas").forEach(d => { const k = d.dataset.k, [m, q] = d.querySelectorAll("button"); d.querySelector("output").textContent = n[k]; m.disabled = n[k] <= MIN[k]; q.disabled = n[k] >= MAX[k]; });
+  $("tot").textContent = euro(total()); $("moitie").textContent = "La moitié à la commande (" + euro(total() / 2) + "), le reste quand le dessin est fini.";
+  $("recap").hidden = true;
+}
+document.querySelectorAll(".pas").forEach(d => d.querySelectorAll("button").forEach((b, i) => b.onclick = () => { n[d.dataset.k] += i ? 1 : -1; maj(); }));
+f.addEventListener("input", maj);
+$("ph").addEventListener("change", e => {
+  photos = [...e.target.files]; $("mini").replaceChildren(...photos.map(p => { const im = new Image(); im.alt = p.name; im.src = URL.createObjectURL(p); return im; })); maj();
+});
+f.addEventListener("submit", e => {
+  e.preventDefault();
+  const s = v => v > 1 ? "s" : "", t = [
+    "Nom : " + $("nom").value.trim(),
+    "Style : " + (f.st.value === "trait" ? "trait noir" : "en couleurs"),
+    "Sur le dessin : " + n.p + " personne" + s(n.p) + (n.a ? ", " + n.a + (n.a > 1 ? " animaux" : " animal") : ""),
+    "Photos : " + (photos.length ? photos.length + " à joindre" : "à envoyer"),
+    $("date").value.trim() && "Pour : " + $("date").value.trim(),
+    $("msg").value.trim() && "Message : " + $("msg").value.trim(),
+    "Total : " + euro(total()) + ", dont " + euro(total() / 2) + " à la commande"].filter(Boolean).join("\n");
+  $("txt").textContent = t;
+  $("mail").href = "mailto:" + DEST + "?subject=" + encodeURIComponent("Portrait sur mesure - " + $("nom").value.trim()) + "&body=" + encodeURIComponent("Bonjour Weilin,\n\nJ'aimerais un portrait dessiné.\n\n" + t + "\n\nMes photos sont en pièce jointe.");
+  $("recap").hidden = false; $("recap").scrollIntoView({ block: "nearest" });
+});
+$("copie").onclick = () => navigator.clipboard.writeText($("txt").textContent).then(() => { $("copie").textContent = "Copié !"; setTimeout(() => $("copie").textContent = "Copier le texte", 1600); });
+maj();
+</script>
+<footer class="pied"><span>© Weilin Hu, Bordeaux</span><a href="https://www.instagram.com/weilin.bellina.hu/">Instagram</a></footer>
+</div>
+</body>
+</html>

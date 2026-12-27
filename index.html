@@ -13,6 +13,7 @@
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="avatar.png">
+<link rel="stylesheet" href="site.css?v=2">
 <style>
 /* 配色和字体与 /boule 定制页一致 */
 :root{--red:#C9271F;--ink:#1a1a1a;--line:#e2e0dc;--bg:#faf8f5;--muted:#6f685e}
@@ -23,12 +24,6 @@ img{display:block;width:100%;height:auto}
 a{color:inherit}
 a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;padding:22px 0;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;font-weight:bold;text-decoration:none}
-.brand img{width:34px}
-nav{display:flex;gap:22px}
-nav a{font-size:15px;text-decoration:none;padding:6px 0}
-nav a:hover{color:var(--red)}
 .hero{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:28px 0 72px}
 h1{font-size:clamp(34px,5.2vw,58px);line-height:1.03;letter-spacing:-.04em;margin-bottom:18px;text-wrap:balance}
 .hero p{color:var(--muted);font-size:18px;max-width:38ch;margin-bottom:28px}
@@ -52,6 +47,7 @@ section{padding-bottom:72px}
 .fl button{width:44px;height:44px;border:1px solid currentColor;border-radius:3px;background:none;color:inherit;font:20px/1 Helvetica,Arial,sans-serif;cursor:pointer}
 .fl button:disabled{opacity:.25;cursor:default}
 .rail:focus-visible,.fl button:focus-visible{outline:2px solid #C9271F;outline-offset:2px}
+.rail>.item{text-decoration:none}.rail>.item:hover h3{color:var(--red)}.rail>.item .pic{margin-bottom:12px}.tout{margin-top:28px}
 .affiches{margin-top:56px}
 .affiches .tete{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}
 .affiches .tete h3{font-size:22px;margin:0}.affiches .fl{margin:0}
@@ -102,15 +98,15 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;display:flex;justify
   .grid{grid-template-columns:1fr 1fr;gap:34px 16px}
   .how dl{grid-template-columns:1fr}
 }
-@media(max-width:520px){.grid,.grid.deux{grid-template-columns:1fr}.wrap{padding:0 18px}nav{gap:18px}}
+@media(max-width:520px){.grid,.grid.deux{grid-template-columns:1fr}.wrap{padding:0 18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header>
-  <a class="brand" href="index.html"><img src="avatar.png" alt="">Weilin Hu</a>
-  <nav><a href="#boutique">Boutique</a><a href="stickers.html">Stickers</a><a href="boule/">Boules</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a></nav>
+<header class="entete">
+  <a class="brand" href="index.html"><img src="avatar-tete.png?v=2" alt="">Weilin Hu</a>
+  <nav aria-label="Menu"><a href="affiches.html">Affiches</a><a href="stickers.html">Stickers</a><a href="portrait.html">Portraits</a><a href="boule/">Boules</a><a href="https://www.instagram.com/weilin.bellina.hu/">Instagram</a><a href="contact.html">Contact</a></nav>
 </header>
 <main>
 <div class="hero">
@@ -154,66 +150,60 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;display:flex;justify
       <div class="pic"><img src="boutique/alphabet.jpg" loading="lazy" alt="Affiche alphabet illustrée de 26 animaux, encadrée"></div>
       <h3>L'alphabet des animaux</h3>
       <p>26 animaux, de l'alligator au zèbre. Cinq formats, de A4 à 50 × 70 cm.</p>
-      <div class="buy"><span class="price">6 €</span><a class="btn" data-id="alphabet" data-nom="L'alphabet des animaux">Commander</a></div>
+      <div class="buy"><span class="price">6 €</span><a class="btn" href="affiches.html#alphabet" aria-label="Voir L'alphabet des animaux">Voir</a></div>
     </article>
     <article class="item">
       <div class="pic whole"><img src="boutique/calendrier.jpg?v=2" loading="lazy" alt="Aperçu des pages du calendrier illustré 2027"></div>
       <h3>Calendrier illustré 2027</h3>
       <p>Une couverture et douze mois, une illustration par page. PDF en A4, à imprimer chez vous.</p>
-      <div class="buy"><span class="price">8 €</span><a class="btn" data-id="calendrier" data-nom="Calendrier illustré 2027">Commander</a></div>
+      <div class="buy"><span class="price">8 €</span><a class="btn" href="affiches.html#calendrier" aria-label="Voir Calendrier illustré 2027">Voir</a></div>
     </article>
   </div>
   <div class="glisse affiches">
     <div class="tete"><h3>Les illustrations, 5 € chacune</h3><div class="fl"><button type="button" data-dir="-1" aria-label="Voir les précédents">←</button><button type="button" data-dir="1" aria-label="Voir les suivants">→</button></div></div>
     <div class="rail" tabindex="0" role="group" aria-label="Les illustrations à 5 €">
-    <article class="item">
+    <a class="item" href="affiches.html#promenade">
       <div class="pic"><img src="boutique/promenade.jpg" loading="lazy" alt="Illustration d'une dame couronnée qui promène son petit chien sous la neige"></div>
       <h3>La promenade</h3>
-      <p>Une reine et son chien, sous la neige. Jusqu'à 30 × 40 cm.</p>
-      <div class="buy"><span class="price">5 €</span><a class="btn" data-id="promenade" data-nom="La promenade">Commander</a></div>
-    </article>
-    <article class="item">
+    </a>
+    <a class="item" href="affiches.html#ride">
       <div class="pic"><img src="boutique/ride.jpg" loading="lazy" alt="Illustration de deux cyclistes sur fond jaune"></div>
       <h3>Life is a beautiful ride</h3>
-      <p>À deux, à vélo, sur fond jaune. Jusqu'à 30 × 40 cm.</p>
-      <div class="buy"><span class="price">5 €</span><a class="btn" data-id="ride" data-nom="Life is a beautiful ride">Commander</a></div>
-    </article>
-    <article class="item">
+    </a>
+    <a class="item" href="affiches.html#paris">
       <div class="pic"><img src="boutique/paris.jpg" loading="lazy" alt="Illustration d'une femme en grande jupe devant une bouche de métro parisienne"></div>
       <h3>Un jour à Paris</h3>
-      <p>Une grande jupe, un plan, le métro. Format A4.</p>
-      <div class="buy"><span class="price">5 €</span><a class="btn" data-id="paris" data-nom="Un jour à Paris">Commander</a></div>
-    </article>
-    <article class="item">
+    </a>
+    <a class="item" href="affiches.html#chateau">
       <div class="pic"><img src="boutique/chateau.jpg" loading="lazy" alt="Illustration d'un château au-dessus des arbres d'automne, sous un ciel rose"></div>
       <h3>Le château en automne</h3>
-      <p>Un ciel rose, des arbres roux. Jusqu'à 30 × 40 cm.</p>
-      <div class="buy"><span class="price">5 €</span><a class="btn" data-id="chateau" data-nom="Le château en automne">Commander</a></div>
-    </article>
-    <article class="item">
+    </a>
+    <a class="item" href="affiches.html#gare">
       <div class="pic"><img src="boutique/gare.jpg" loading="lazy" alt="Illustration du hall de la gare Saint-Jean à Bordeaux, avec sa verrière rose et un piano"></div>
       <h3>Gare Saint-Jean</h3>
-      <p>Le hall de Bordeaux, sa verrière et son piano. Jusqu'à 50 × 60 cm.</p>
-      <div class="buy"><span class="price">5 €</span><a class="btn" data-id="gare" data-nom="Gare Saint-Jean">Commander</a></div>
-    </article>
-    <article class="item">
+    </a>
+    <a class="item" href="affiches.html#lapins">
       <div class="pic"><img src="boutique/lapins.jpg" loading="lazy" alt="Illustration d'une femme dont la chemise porte deux lapins bleus"></div>
       <h3>La chemise aux lapins</h3>
-      <p>Deux lapins bleus sur une chemise. Jusqu'à 30 × 40 cm.</p>
-      <div class="buy"><span class="price">5 €</span><a class="btn" data-id="lapins" data-nom="La chemise aux lapins">Commander</a></div>
-    </article>
-    <article class="item">
+    </a>
+    <a class="item" href="affiches.html#arche">
       <div class="pic"><img src="boutique/arche.jpg" loading="lazy" alt="Illustration de deux personnes avec une grande plante, sous une arche, devant un clocher"></div>
       <h3>Sous l'arche</h3>
-      <p>Une plante, un clocher, une rencontre. Jusqu'à 30 × 40 cm.</p>
-      <div class="buy"><span class="price">5 €</span><a class="btn" data-id="arche" data-nom="Sous l'arche">Commander</a></div>
-    </article>
+    </a>
     </div>
   </div>
+  <p class="tout"><a class="btn" href="affiches.html">Voir toutes les affiches</a></p>
 </section>
 
 <section class="boule" id="portrait">
-  <div class="duo"><img src="boutique/portrait-couleur.jpg" loading="lazy" width="720" height="960" alt="Portrait dessiné en couleurs d'une famille de quatre, devant des collines au soleil couchant"><img src="boutique/portrait-trait.jpg" loading="lazy" width="720" height="960" alt="Portrait dessiné au trait noir d'une famille de quatre et de ses deux chats"></div>
+  <div class="glisse">
+    <div class="rail" tabindex="0" role="group" aria-label="Exemples de portraits">
+      <a href="portrait.html"><img src="boutique/portrait-couleur.jpg" loading="lazy" width="720" height="960" alt="Portrait dessiné en couleurs d'une famille de quatre, devant des collines au soleil couchant"></a>
+      <a href="portrait.html"><img src="boutique/lapins.jpg" loading="lazy" width="1000" height="1250" alt="Portrait dessiné d'une femme en chignon, deux lapins bleus sur sa chemise"></a>
+      <a href="portrait.html"><img src="boutique/portrait-trait.jpg" loading="lazy" width="720" height="960" alt="Portrait dessiné au trait noir d'une famille de quatre et de ses deux chats"></a>
+    </div>
+    <div class="fl"><button type="button" data-dir="-1" aria-label="Voir les précédents">←</button><button type="button" data-dir="1" aria-label="Voir les suivants">→</button></div>
+  </div>
   <div>
     <h2>Votre famille, en dessin</h2>
     <p class="des">À partir de 45 €</p>
@@ -227,7 +217,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;display:flex;justify
       </tbody>
     </table>
     <p class="note">Vous recevez le dessin par mail, prêt à imprimer. La moitié à la commande, le reste à la fin. Une retouche offerte sur le croquis. Pour un usage personnel ; usage commercial sur devis.</p>
-    <a class="btn" href="mailto:weilin.bellina.hu@gmail.com?subject=Un%20portrait%20sur%20mesure&amp;body=Bonjour%20Weilin%2C%0A%0AJ%27aimerais%20un%20portrait%20dessin%C3%A9.%0A%0AQui%20%28personnes%2C%20animaux%29%20%3A%20%0AEn%20couleurs%20ou%20au%20trait%20noir%20%3A%20%0APour%20quelle%20date%20%3A%20%0A%0AJe%20joins%20une%20photo.%0A%0AMerci%20%21">Demander un portrait</a>
+    <a class="btn" href="portrait.html">Composer mon portrait</a>
   </div>
 </section>
 
@@ -243,7 +233,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;display:flex;justify
 <section class="how">
   <h2 style="margin-bottom:22px">Comment ça marche</h2>
   <dl>
-    <div><dt>Vous commandez</dt><dd data-how></dd></div>
+    <div><dt>Vous commandez</dt><dd>Un clic ouvre votre messagerie. Je vous réponds avec le lien de paiement.</dd></div>
     <div><dt>Vous recevez les fichiers</dt><dd>Je vous les envoie par e-mail après le paiement.</dd></div>
     <div><dt>Vous imprimez</dt><dd>Chez vous ou chez un imprimeur, sur un papier mat épais. Pour un usage personnel uniquement.</dd></div>
   </dl>
@@ -252,20 +242,6 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;display:flex;justify
 <footer><span>© 2026 Weilin Hu, Bordeaux</span><a href="mailto:weilin.bellina.hu@gmail.com">weilin.bellina.hu@gmail.com</a></footer>
 </div>
 <script>
-// 付款链接：开通后把链接填进引号里，按钮会自动从「邮件下单」变成「购买」
-const LIENS = {
-  alphabet: "", calendrier: "", promenade: "", ride: "", paris: "", chateau: "", gare: "", lapins: "", arche: ""
-};
-const MAIL = "weilin.bellina.hu@gmail.com";
-document.querySelectorAll("[data-id]").forEach(a => {
-  const lien = LIENS[a.dataset.id], nom = a.dataset.nom;
-  if (lien) { a.href = lien; a.textContent = "Acheter"; }
-  else {
-    a.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent("Commande : " + nom)
-      + "&body=" + encodeURIComponent("Bonjour Weilin,\n\nJe souhaite commander « " + nom + " ».\n\nMerci !");
-  }
-  a.setAttribute("aria-label", a.textContent + " : " + nom);
-});
 // 左右滑动：按钮一次翻一屏，到头就变灰
 document.querySelectorAll(".glisse").forEach(g => {
   const rail = g.querySelector(".rail"), [av, ap] = g.querySelectorAll(".fl button");
@@ -276,9 +252,6 @@ document.querySelectorAll(".glisse").forEach(g => {
   });
   rail.addEventListener("scroll", etat, { passive: true }); addEventListener("resize", etat); etat();
 });
-document.querySelector("[data-how]").textContent = Object.values(LIENS).every(Boolean)
-  ? "Vous payez en ligne, en quelques clics."
-  : "Un clic ouvre votre messagerie. Je vous réponds avec le lien de paiement.";
 </script>
 </body>
 </html>
