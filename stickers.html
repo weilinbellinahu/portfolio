@@ -60,12 +60,12 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset
 <h2>Pause café</h2><p class="d">4,6 × 4,0 cm</p><p class="p">2,50 €</p><div class="q" data-i="9"></div></article>
 <article><div class="pic" style="--c:#a9d3ea"><div class="om" style="width:62%"><div class="st" style="--m:url(boutique/stickers/love.webp)"><img src="boutique/stickers/love.webp" width="589" height="620" alt="Une femme aux cheveux roses serre un cœur"></div></div></div>
 <h2>Love yourself</h2><p class="d">4,2 × 4,4 cm</p><p class="p">2,50 €</p><div class="q" data-i="10"></div></article></div>
-<p class="note">Papier autocollant holographique : les zones blanches du dessin deviennent argentées et brillent. À garder à l’abri de l’eau. « Commander » ouvre votre messagerie avec la liste déjà remplie, je vous réponds avec le lien de paiement. Envoi en lettre suivie : 2,50 € en France, offert dès 15 € de stickers. Hors de France, 3 € en lettre simple.</p></div>
+<p class="note">Papier autocollant holographique : les zones blanches du dessin deviennent argentées et brillent. À garder à l’abri de l’eau. « Commander » ouvre votre messagerie avec la liste déjà remplie, je vous réponds avec le lien de paiement. Envoi sous enveloppe timbrée, quel que soit le nombre de stickers : 1,70 € en France, offert dès 15 €. Hors de France, 2,50 €.</p></div>
 <div id="bar" hidden><div class="wrap"><div aria-live="polite"><strong id="tot"></strong><small id="port"></small></div><a id="go">Commander</a></div></div>
 <script>
 const N=["Un jour à Paris", "La promenade", "Life is a beautiful ride", "La fille monstera", "La fille aux coquelicots", "La chemise aux lapins", "L’oiseau à l’écharpe", "Ne me réveillez pas", "Love song", "Pause café", "Love yourself"],P=[3.5, 3.5, 3.5, 3.5, 3, 3, 3, 2.5, 2.5, 2.5, 2.5],MAIL="weilin.bellina.hu@gmail.com",c={};
 // 邮费在这里改：FR=法国，MONDE=国外，OFFERT=满多少包邮（只限法国）
-const PORT={FR:2.5,MONDE:3,OFFERT:15};
+const PORT={FR:1.7,MONDE:2.5,OFFERT:15};
 const eur=v=>v.toFixed(2).replace(".",",")+" €";
 function draw(){
   document.querySelectorAll(".q").forEach(d=>{const i=d.dataset.i,n=c[i]||0;
