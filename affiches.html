@@ -42,6 +42,12 @@ body:has(#bar:not([hidden])){padding-bottom:84px}
 <h1 class="titre">Affiches à imprimer</h1>
 <p class="chapo">Le dessin arrive dans votre boîte mail, en haute définition. À vous de l'imprimer, à la maison ou chez l'imprimeur du coin.</p>
 <div class="g">
+  <article id="sapin">
+    <div class="pic"><img src="boutique/sapin.jpg" alt="Illustration d'un grand sapin couvert de lumières colorées, dans la nuit bleue"></div>
+    <h2>Le grand sapin</h2>
+    <p>Toutes ses lumières, dans la nuit bleue. Format A4.</p>
+    <div class="buy"><b>5 €</b><button type="button" class="b" data-id="sapin" data-nom="Le grand sapin" data-prix="5" aria-pressed="false">Ajouter</button></div>
+  </article>
   <article id="promenade">
     <div class="pic"><img src="boutique/promenade.jpg" loading="lazy" alt="Illustration d'une dame couronnée qui promène son petit chien sous la neige"></div>
     <h2>La promenade</h2>
@@ -105,7 +111,7 @@ body:has(#bar:not([hidden])){padding-bottom:84px}
 <script>
 // 付款链接：开通后把链接填进引号里，那一张的按钮就会变成「Acheter」直接付款
 const LIENS = {
-  alphabet: "", calendrier: "", promenade: "", ride: "", paris: "", chateau: "", gare: "", lapins: "", arche: ""
+  alphabet: "", calendrier: "", sapin: "", promenade: "", ride: "", paris: "", chateau: "", gare: "", lapins: "", arche: ""
 };
 const MAIL = "weilin.bellina.hu@gmail.com", choix = new Map(), $ = i => document.getElementById(i);
 function maj(){

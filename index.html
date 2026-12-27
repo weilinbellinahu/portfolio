@@ -36,7 +36,7 @@ section{padding-bottom:72px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 26px}
 .item{display:flex;flex-direction:column}
 .item .pic{aspect-ratio:4/5;overflow:hidden;border-radius:4px;background:#e4e8df;margin-bottom:14px}
-.item .pic img{height:100%;object-fit:cover}
+.item .pic img{height:100%;object-fit:cover}.item .pic video{display:block;width:100%;height:100%;object-fit:cover}
 .grid.deux{grid-template-columns:1fr 1fr}.deux .pic{aspect-ratio:1}
 .glisse{min-width:0}
 .rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
@@ -162,6 +162,10 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;display:flex;justify
   <div class="glisse affiches">
     <div class="tete"><h3>Les illustrations, 5 € chacune</h3><div class="fl"><button type="button" data-dir="-1" aria-label="Voir les précédents">←</button><button type="button" data-dir="1" aria-label="Voir les suivants">→</button></div></div>
     <div class="rail" tabindex="0" role="group" aria-label="Les illustrations à 5 €">
+    <a class="item" href="affiches.html#sapin">
+      <div class="pic"><video class="vit" src="boutique/sapin.mp4" poster="boutique/sapin.jpg" width="720" height="900" muted loop playsinline preload="none" role="img" aria-label="Illustration d'un grand sapin couvert de lumières colorées, dans la nuit bleue"></video></div>
+      <h3>Le grand sapin</h3>
+    </a>
     <a class="item" href="affiches.html#promenade">
       <div class="pic"><img src="boutique/promenade.jpg" loading="lazy" alt="Illustration d'une dame couronnée qui promène son petit chien sous la neige"></div>
       <h3>La promenade</h3>
@@ -252,6 +256,11 @@ document.querySelectorAll(".glisse").forEach(g => {
   });
   rail.addEventListener("scroll", etat, { passive: true }); addEventListener("resize", etat); etat();
 });
+// 圣诞树的灯：滑到能看见时才播放；系统设了减少动态就只显示静态画
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const o = new IntersectionObserver(l => l.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: .2 });
+  document.querySelectorAll("video.vit").forEach(v => o.observe(v));
+}
 </script>
 </body>
 </html>
