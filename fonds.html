@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fonds d'écran pour téléphone · Weilin Hu</title>
-<meta name="description" content="Sept illustrations de Weilin Hu pour l'écran de votre téléphone, 2 € chacune. Fichiers envoyés par mail.">
+<meta name="description" content="Six illustrations de Weilin Hu pour l'écran de votre téléphone, 2 € chacune. Fichiers envoyés par mail.">
 <meta property="og:title" content="Fonds d'écran pour téléphone · Weilin Hu">
-<meta property="og:description" content="Sept illustrations de Weilin Hu pour l'écran de votre téléphone, 2 € chacune. Fichiers envoyés par mail.">
+<meta property="og:description" content="Six illustrations de Weilin Hu pour l'écran de votre téléphone, 2 € chacune. Fichiers envoyés par mail.">
 <meta property="og:image" content="https://weilinhu.com/boutique/og-arche.jpg">
 <link rel="icon" type="image/png" href="avatar.png">
 <link rel="stylesheet" href="site.css?v=2">
 <style>
-.g{display:grid;grid-template-columns:repeat(4,1fr);gap:48px 34px;margin-top:36px}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:48px 44px;margin-top:36px;max-width:860px}
 .g article{display:flex;flex-direction:column;scroll-margin-top:20px}
 .g .pic{aspect-ratio:1320/2868;overflow:hidden;border:5px solid #1b1b1d;border-radius:30px;background:#e4e8df;margin-bottom:16px}
 .g .pic img{display:block;width:100%;height:100%;object-fit:cover}
@@ -61,11 +61,6 @@ body:has(#bar:not([hidden])){padding-bottom:84px}
     <h2>Life is a beautiful ride</h2>
     <div class="buy"><b>2 €</b><button type="button" class="b" data-id="ride" data-nom="Life is a beautiful ride" data-prix="2" aria-pressed="false">Ajouter</button></div>
   </article>
-  <article id="lapins">
-    <div class="pic"><img src="boutique/fonds/lapins.jpg" width="480" height="1043" loading="lazy" alt="Fond d'écran : une femme dont la chemise porte deux lapins bleus"></div>
-    <h2>La chemise aux lapins</h2>
-    <div class="buy"><b>2 €</b><button type="button" class="b" data-id="lapins" data-nom="La chemise aux lapins" data-prix="2" aria-pressed="false">Ajouter</button></div>
-  </article>
   <article id="arche">
     <div class="pic"><img src="boutique/fonds/arche.jpg" width="480" height="1043" loading="lazy" alt="Fond d'écran : une femme blonde devant un clocher, sous une arche"></div>
     <h2>Sous l'arche</h2>
@@ -86,7 +81,7 @@ body:has(#bar:not([hidden])){padding-bottom:84px}
 <script>
 // 付款链接：开通后把链接填进引号里，那一张壁纸的按钮就会变成「Acheter」直接付款
 const LIENS = {
-  sapin: "", promenade: "", chateau: "", ride: "", lapins: "", arche: "", gare: ""
+  sapin: "", promenade: "", chateau: "", ride: "", arche: "", gare: ""
 };
 const MAIL = "weilin.bellina.hu@gmail.com", choix = new Map(), $ = i => document.getElementById(i);
 function maj(){
