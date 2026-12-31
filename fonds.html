@@ -72,17 +72,14 @@ body:has(#bar:not([hidden])){padding-bottom:84px}
     <div class="buy"><b>2 €</b><button type="button" class="b" data-id="gare" data-nom="Gare Saint-Jean" data-prix="2" aria-pressed="false">Ajouter</button></div>
   </article>
 </div>
-<p class="note">« Commander » ouvre votre messagerie avec la liste déjà remplie. Je vous réponds avec le lien de paiement, puis je vous envoie les images en 1320 × 2868 pixels. Enregistrez-les dans vos photos, puis choisissez-les comme fond d'écran. Pour un usage personnel uniquement.</p>
+<p class="note"><span data-paye="Vous payez par carte ici même, puis vous téléchargez vos images en 1320 × 2868 pixels aussitôt.">« Commander » ouvre votre messagerie avec la liste déjà remplie. Je vous réponds avec le lien de paiement, puis je vous envoie les images en 1320 × 2868 pixels.</span> Enregistrez-les dans vos photos, puis choisissez-les comme fond d'écran. Pour un usage personnel uniquement.</p>
 <p class="note" style="margin-top:14px">Envie de les accrocher au mur ? <a href="affiches.html">Voir les affiches</a></p>
 </main>
 <footer class="pied"><span>© Weilin Hu, Bordeaux</span><a href="https://www.instagram.com/weilin.bellina.hu/">Instagram</a></footer>
 </div>
-<div id="bar" hidden><div class="wrap"><div aria-live="polite"><strong id="tot"></strong><small>Fichiers envoyés par mail</small></div><a id="go" href="#">Commander</a></div></div>
+<div id="bar" hidden><div class="wrap"><div aria-live="polite"><strong id="tot"></strong><small data-paye="À télécharger après le paiement">Fichiers envoyés par mail</small></div><a id="go" href="#">Commander</a></div></div>
+<script src="paiement.js?v=1"></script>
 <script>
-// 付款链接：开通后把链接填进引号里，那一张壁纸的按钮就会变成「Acheter」直接付款
-const LIENS = {
-  sapin: "", promenade: "", chateau: "", ride: "", arche: "", gare: ""
-};
 const MAIL = "weilin.bellina.hu@gmail.com", choix = new Map(), $ = i => document.getElementById(i);
 function maj(){
   const l = [...choix.values()], t = l.reduce((s, x) => s + +x.prix, 0);
@@ -90,9 +87,16 @@ function maj(){
   $("tot").textContent = l.length + (l.length > 1 ? " fonds d'écran" : " fond d'écran") + " · " + t + " €";
   $("go").href = "mailto:" + MAIL + "?subject=" + encodeURIComponent("Commande de fonds d'écran") + "&body=" + encodeURIComponent("Bonjour Weilin,\n\nJe souhaite commander :\n" + l.map(x => "- " + x.nom + " (" + x.prix + " €)").join("\n") + "\n\nTotal : " + t + " €\n\nMerci !");
 }
+// 开通收款后，「Commander」改为在本页弹出付款框
+$("go").onclick = e => {
+  if (!PAIEMENT.actif) return;
+  e.preventDefault();
+  const l = [...choix.values()];
+  PAIEMENT.ouvrir({ articles: l.map(x => ({ id: "fonds/" + x.id, q: 1 })), total: l.reduce((s, x) => s + Math.round(x.prix * 100), 0),
+    vider: () => document.querySelectorAll('.b[aria-pressed="true"]').forEach(b => b.click()) });
+};
 document.querySelectorAll(".b").forEach(b => {
   const d = b.dataset;
-  if (LIENS[d.id]) { const a = document.createElement("a"); a.className = "b"; a.href = LIENS[d.id]; a.textContent = "Acheter"; a.setAttribute("aria-label", "Acheter " + d.nom); b.replaceWith(a); return; }
   b.setAttribute("aria-label", "Ajouter " + d.nom);
   b.onclick = () => { const oui = !choix.has(d.id); oui ? choix.set(d.id, d) : choix.delete(d.id); b.setAttribute("aria-pressed", oui); b.textContent = oui ? "Ajouté ✓" : "Ajouter"; maj(); };
 });

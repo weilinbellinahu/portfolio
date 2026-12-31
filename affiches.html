@@ -40,7 +40,7 @@ body:has(#bar:not([hidden])){padding-bottom:84px}
 </header>
 <main>
 <h1 class="titre">Affiches à imprimer</h1>
-<p class="chapo">Le dessin arrive dans votre boîte mail, en haute définition. À vous de l'imprimer, à la maison ou chez l'imprimeur du coin.</p>
+<p class="chapo" data-paye="Vous téléchargez le dessin juste après le paiement, en haute définition. À vous de l'imprimer, à la maison ou chez l'imprimeur du coin.">Le dessin arrive dans votre boîte mail, en haute définition. À vous de l'imprimer, à la maison ou chez l'imprimeur du coin.</p>
 <div class="g">
   <article id="sapin">
     <div class="pic"><img src="boutique/sapin.jpg" alt="Illustration d'un grand sapin couvert de lumières colorées, dans la nuit bleue"></div>
@@ -205,18 +205,14 @@ body:has(#bar:not([hidden])){padding-bottom:84px}
     <div class="buy"><b>8 €</b><button type="button" class="b" data-id="calendrier" data-nom="Calendrier illustré 2027" data-prix="8" aria-pressed="false">Ajouter</button></div>
   </article>
 </div>
-<p class="note">« Commander » ouvre votre messagerie avec la liste déjà remplie. Je vous réponds avec le lien de paiement, puis je vous envoie les fichiers. Pour un usage personnel uniquement.</p>
+<p class="note"><span data-paye="Vous payez par carte ici même, puis vous téléchargez vos fichiers aussitôt.">« Commander » ouvre votre messagerie avec la liste déjà remplie. Je vous réponds avec le lien de paiement, puis je vous envoie les fichiers.</span> Pour un usage personnel uniquement.</p>
 <p class="note" style="margin-top:14px">Certains dessins existent aussi en <a href="fonds.html">fonds d'écran</a>, à 2 €.</p>
 </main>
 <footer class="pied"><span>© Weilin Hu, Bordeaux</span><a href="https://www.instagram.com/weilin.bellina.hu/">Instagram</a></footer>
 </div>
-<div id="bar" hidden><div class="wrap"><div aria-live="polite"><strong id="tot"></strong><small>Fichiers envoyés par mail</small></div><a id="go" href="#">Commander</a></div></div>
+<div id="bar" hidden><div class="wrap"><div aria-live="polite"><strong id="tot"></strong><small data-paye="À télécharger après le paiement">Fichiers envoyés par mail</small></div><a id="go" href="#">Commander</a></div></div>
+<script src="paiement.js?v=1"></script>
 <script>
-// 付款链接：开通后把链接填进引号里，那一张的按钮就会变成「Acheter」直接付款
-const LIENS = {
-  alphabet: "", calendrier: "", sapin: "", promenade: "", ride: "", paris: "", chateau: "", gare: "", lapins: "", arche: "", ruelle: "", foret: "", potager: "", nuit: "", tulipes: "", saule: "", couverture: "",
-  tour: "", rousse: "", dinosaures: "", fenetre: "", mariniere: "", coffee: "", cadeau: "", horloge: "", gooddays: "", citron: ""
-};
 const MAIL = "weilin.bellina.hu@gmail.com", choix = new Map(), $ = i => document.getElementById(i);
 function maj(){
   const l = [...choix.values()], t = l.reduce((s, x) => s + +x.prix, 0);
@@ -224,9 +220,16 @@ function maj(){
   $("tot").textContent = l.length + (l.length > 1 ? " affiches" : " affiche") + " · " + t + " €";
   $("go").href = "mailto:" + MAIL + "?subject=" + encodeURIComponent("Commande d'affiches") + "&body=" + encodeURIComponent("Bonjour Weilin,\n\nJe souhaite commander :\n" + l.map(x => "- " + x.nom + " (" + x.prix + " €)").join("\n") + "\n\nTotal : " + t + " €\n\nMerci !");
 }
+// 开通收款后，「Commander」改为在本页弹出付款框
+$("go").onclick = e => {
+  if (!PAIEMENT.actif) return;
+  e.preventDefault();
+  const l = [...choix.values()];
+  PAIEMENT.ouvrir({ articles: l.map(x => ({ id: "affiches/" + x.id, q: 1 })), total: l.reduce((s, x) => s + Math.round(x.prix * 100), 0),
+    vider: () => document.querySelectorAll('.b[aria-pressed="true"]').forEach(b => b.click()) });
+};
 document.querySelectorAll(".b").forEach(b => {
   const d = b.dataset;
-  if (LIENS[d.id]) { const a = document.createElement("a"); a.className = "b"; a.href = LIENS[d.id]; a.textContent = "Acheter"; a.setAttribute("aria-label", "Acheter " + d.nom); b.replaceWith(a); return; }
   b.setAttribute("aria-label", "Ajouter " + d.nom);
   b.onclick = () => { const oui = !choix.has(d.id); oui ? choix.set(d.id, d) : choix.delete(d.id); b.setAttribute("aria-pressed", oui); b.textContent = oui ? "Ajoutée ✓" : "Ajouter"; maj(); };
 });

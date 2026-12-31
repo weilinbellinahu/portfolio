@@ -101,8 +101,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset
 <article><div class="pic" style="--c:#f9b9a0"><div class="om" style="width:72%"><div class="st" style="--m:url(boutique/stickers/toucherien.webp)"><img src="boutique/stickers/toucherien.webp" width="515" height="620" loading="lazy" alt="Un serveur réparé avec du ruban adhésif"></div></div></div>
 <h2>Touche à rien, ça marche</h2><p class="d">4,9 × 5,9 cm</p><p class="p">3,00 €</p><div class="q" data-i="27"></div></article></div>
 <!--/bugue-->
-<p class="note">Papier autocollant holographique : les zones blanches du dessin deviennent argentées et brillent. À garder à l’abri de l’eau. « Commander » ouvre votre messagerie avec la liste déjà remplie, je vous réponds avec le lien de paiement. Envoi sous enveloppe timbrée, quel que soit le nombre de stickers : 1,70 € en France, offert dès 15 €. Hors de France, 2,50 €.</p></div>
+<p class="note">Papier autocollant holographique : les zones blanches du dessin deviennent argentées et brillent. À garder à l’abri de l’eau. <span data-paye="Vous payez par carte ici même, sans quitter le site.">« Commander » ouvre votre messagerie avec la liste déjà remplie, je vous réponds avec le lien de paiement.</span> Envoi sous enveloppe timbrée, quel que soit le nombre de stickers : 1,70 € en France, offert dès 15 €. Hors de France, 2,50 €.</p></div>
 <div id="bar" hidden><div class="wrap"><div aria-live="polite"><strong id="tot"></strong><small id="port"></small></div><a id="go">Commander</a></div></div>
+<script src="paiement.js?v=1"></script>
 <script>
 const N=["Un jour à Paris", "La promenade", "Life is a beautiful ride", "La fille monstera", "La fille aux coquelicots", "La chemise aux lapins", "L’oiseau à l’écharpe", "Ne me réveillez pas", "Love song", "Pause café", "Love yourself", "Pas dispo, je danse", "Yoga", "Tout schuss !", "Je gère", "Ça roule !", "Un token s’il vous plaît", "L’IA bosse, moi je dors", "1 bug corrigé, 3 offerts", "C’est pas moi, c’est l’IA", "Ça marche sur ma machine", "Hacker du dimanche", "404 motivation introuvable", "Ctrl + Z ma vie", "Vibe codeuse", "Vibe codeur", "Contexte plein à 99 %", "Touche à rien, ça marche"],P=[3.5, 3.5, 3.5, 3.5, 3, 3, 3, 2.5, 2.5, 2.5, 2.5, 3.5, 3.5, 3.5, 3.5, 3.5, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3],MAIL="weilin.bellina.hu@gmail.com",c={};
 // 邮费在这里改：FR=法国，MONDE=国外，OFFERT=满多少包邮（只限法国）
@@ -119,6 +120,11 @@ function draw(){
 const bar=document.getElementById("bar"),tot=document.getElementById("tot"),go=document.getElementById("go");
 document.querySelectorAll(".grid").forEach(g=>g.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=b.parentNode.dataset.i;c[i]=(c[i]||0)+ +b.dataset.d;draw();
   document.querySelector(`.q[data-i="${i}"] button:last-child`).focus()}));
+// 开通收款后，「Commander」改为在本页弹出付款框
+go.onclick=e=>{if(!PAIEMENT.actif)return;e.preventDefault();
+  const k=Object.keys(c).filter(i=>c[i]),t=k.reduce((s,i)=>s+c[i]*Math.round(P[i]*100),0);
+  PAIEMENT.ouvrir({articles:k.map(i=>({id:"stickers/"+document.querySelector(`.q[data-i="${i}"]`).closest("article").querySelector("img").getAttribute("src").match(/([\w-]+)\.webp/)[1],q:c[i]})),total:t,postal:true,
+    port:{FR:t>=PORT.OFFERT*100?"port offert":"port "+eur(PORT.FR),EU:"port "+eur(PORT.MONDE)},vider(){k.forEach(i=>c[i]=0);draw()}})};
 draw();
 // 滚动或移动鼠标时，反光跟着走；系统设了「减少动态」就不动
 const root=document.documentElement;let sx=.5;
