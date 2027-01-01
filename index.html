@@ -53,6 +53,8 @@ section{padding-bottom:72px}
 .affiches .tete h3{font-size:22px;margin:0}.affiches .fl{margin:0}
 .affiches .rail{gap:30px}.affiches .rail>*{flex-basis:calc((100% - 60px)/3)}
 @media(max-width:760px){.rail>*{flex-basis:44%}.affiches .rail{gap:16px}.affiches .rail>*{flex-basis:80%}}
+.fonds .item .an{color:var(--red);font-size:13px;margin:5px 0 0}
+.fonds .item .px{color:var(--muted);font-size:13px;margin:5px 0 0}
 .fonds{margin-top:0}.fonds .rail>*{flex-basis:calc((100% - 120px)/5)}.fonds .item .pic{aspect-ratio:1320/2868;border:4px solid #1b1b1d;border-radius:24px}.fonds .item h3{font-size:15px}
 @media(max-width:760px){.fonds .rail>*{flex-basis:42%}}
 .item .pic.whole{background:#f8d5c4}
@@ -139,7 +141,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;display:flex;justify
   </div>
   <div>
     <h2>Stickers holographiques</h2>
-    <p>Vingt-huit dessins qui changent de couleur avec la lumière. Imprimés et découpés à Bordeaux, envoyés par la poste. De 2,50 à 3,50 €.</p>
+    <p>Vingt-huit dessins qui changent de couleur avec la lumière. Imprimés et découpés à Bordeaux, envoyés par la poste. De 2,50 à 3,50 €.</p>
     <a class="btn" href="stickers.html">Choisir mes stickers</a>
   </div>
 </section>
@@ -152,18 +154,18 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;display:flex;justify
       <div class="pic"><img src="boutique/alphabet.jpg" loading="lazy" alt="Affiche alphabet illustrée de 26 animaux, encadrée"></div>
       <h3>L'alphabet des animaux</h3>
       <p>26 animaux, de l'alligator au zèbre. Cinq formats, de A4 à 50 × 70 cm.</p>
-      <div class="buy"><span class="price">6 €</span><a class="btn" href="affiches.html#alphabet" aria-label="Voir L'alphabet des animaux">Voir</a></div>
+      <div class="buy"><span class="price">6 €</span><a class="btn" href="affiches.html#alphabet" aria-label="Voir L'alphabet des animaux">Voir</a></div>
     </article>
     <article class="item">
       <div class="pic whole"><img src="boutique/calendrier.jpg?v=2" loading="lazy" alt="Aperçu des pages du calendrier illustré 2027"></div>
       <h3>Calendrier illustré 2027</h3>
       <p>Une couverture et douze mois, une illustration par page. PDF en A4, à imprimer chez vous.</p>
-      <div class="buy"><span class="price">8 €</span><a class="btn" href="affiches.html#calendrier" aria-label="Voir Calendrier illustré 2027">Voir</a></div>
+      <div class="buy"><span class="price">8 €</span><a class="btn" href="affiches.html#calendrier" aria-label="Voir Calendrier illustré 2027">Voir</a></div>
     </article>
   </div>
   <div class="glisse affiches">
-    <div class="tete"><h3>Les illustrations, 5 € chacune</h3><div class="fl"><button type="button" data-dir="-1" aria-label="Voir les précédents">←</button><button type="button" data-dir="1" aria-label="Voir les suivants">→</button></div></div>
-    <div class="rail" tabindex="0" role="group" aria-label="Les illustrations à 5 €">
+    <div class="tete"><h3>Les illustrations, 5 € chacune</h3><div class="fl"><button type="button" data-dir="-1" aria-label="Voir les précédents">←</button><button type="button" data-dir="1" aria-label="Voir les suivants">→</button></div></div>
+    <div class="rail" tabindex="0" role="group" aria-label="Les illustrations à 5 €">
     <a class="item" href="affiches.html#sapin">
       <div class="pic"><video class="vit" src="boutique/sapin.mp4" poster="boutique/sapin.jpg" width="720" height="900" muted loop playsinline preload="none" role="img" aria-label="Illustration d'un grand sapin couvert de lumières colorées, dans la nuit bleue"></video></div>
       <h3>Le grand sapin</h3>
@@ -219,33 +221,54 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;display:flex;justify
 
 <section id="fonds">
   <h2>Pour votre téléphone</h2>
-  <p class="intro">Six dessins en fond d'écran, pour iPhone et Android. Et <a href="fonds.html#animes">six fonds animés, pour iPhone</a>.</p>
+  <p class="intro">Six dessins en fond d'écran, pour iPhone et Android. Et <a href="fonds.html#animes">trois fonds animés, pour iPhone</a>, où le dessin bouge quelques secondes quand l'écran s'allume.</p>
   <div class="glisse affiches fonds">
-    <div class="tete"><h3>Les fonds d'écran, 2 € chacun</h3><div class="fl"><button type="button" data-dir="-1" aria-label="Voir les précédents">←</button><button type="button" data-dir="1" aria-label="Voir les suivants">→</button></div></div>
-    <div class="rail" tabindex="0" role="group" aria-label="Les fonds d'écran à 2 €">
+    <div class="tete"><h3>Les fonds d'écran, à partir de 2 €</h3><div class="fl"><button type="button" data-dir="-1" aria-label="Voir les précédents">←</button><button type="button" data-dir="1" aria-label="Voir les suivants">→</button></div></div>
+    <div class="rail" tabindex="0" role="group" aria-label="Les fonds d'écran, à partir de 2 €">
+    <a class="item" href="fonds.html#anime-petales">
+      <div class="pic"><video class="vit" src="boutique/fonds/anime-petales.mp4" poster="boutique/fonds/anime-petales.jpg" width="480" height="1043" muted loop playsinline preload="none" role="img" aria-label="Fond d'écran animé : une fille en noir court avec un bouquet de coquelicots, les pétales rouges s'envolent"></video></div>
+      <h3>La fille aux coquelicots</h3>
+      <p class="an">Animé · 3 €</p>
+    </a>
+    <a class="item" href="fonds.html#anime-quais">
+      <div class="pic"><video class="vit" src="boutique/fonds/anime-quais.mp4" poster="boutique/fonds/anime-quais.jpg" width="480" height="1043" muted loop playsinline preload="none" role="img" aria-label="Fond d'écran animé : une fête sur un bateau la nuit, des faisceaux de lumière colorée balaient le ciel"></video></div>
+      <h3>La nuit sur les quais</h3>
+      <p class="an">Animé · 3 €</p>
+    </a>
+    <a class="item" href="fonds.html#anime-chateau">
+      <div class="pic"><video class="vit" src="boutique/fonds/anime-chateau.mp4" poster="boutique/fonds/anime-chateau.jpg" width="480" height="1043" muted loop playsinline preload="none" role="img" aria-label="Fond d'écran animé : des feuilles d'automne volent devant un château, sous un ciel rose"></video></div>
+      <h3>Le château en automne</h3>
+      <p class="an">Animé · 3 €</p>
+    </a>
     <a class="item" href="fonds.html#sapin">
       <div class="pic"><img src="boutique/fonds/sapin.jpg" loading="lazy" width="480" height="1043" alt="Fond d'écran : un sapin couvert de lumières colorées, dans la nuit bleue"></div>
       <h3>Le grand sapin</h3>
+      <p class="px">2 €</p>
     </a>
     <a class="item" href="fonds.html#promenade">
       <div class="pic"><img src="boutique/fonds/promenade.jpg" loading="lazy" width="480" height="1043" alt="Fond d'écran : une dame couronnée qui promène son petit chien sous la neige"></div>
       <h3>La promenade</h3>
+      <p class="px">2 €</p>
     </a>
     <a class="item" href="fonds.html#chateau">
       <div class="pic"><img src="boutique/fonds/chateau.jpg" loading="lazy" width="480" height="1043" alt="Fond d'écran : un château au-dessus des arbres d'automne, sous un ciel rose"></div>
       <h3>Le château en automne</h3>
+      <p class="px">2 €</p>
     </a>
     <a class="item" href="fonds.html#ride">
       <div class="pic"><img src="boutique/fonds/ride.jpg" loading="lazy" width="480" height="1043" alt="Fond d'écran : deux cyclistes sur fond jaune"></div>
       <h3>Life is a beautiful ride</h3>
+      <p class="px">2 €</p>
     </a>
     <a class="item" href="fonds.html#arche">
       <div class="pic"><img src="boutique/fonds/arche.jpg" loading="lazy" width="480" height="1043" alt="Fond d'écran : une femme blonde devant un clocher, sous une arche"></div>
       <h3>Sous l'arche</h3>
+      <p class="px">2 €</p>
     </a>
     <a class="item" href="fonds.html#gare">
       <div class="pic"><img src="boutique/fonds/gare.jpg" loading="lazy" width="480" height="1043" alt="Fond d'écran : le hall de la gare Saint-Jean à Bordeaux et sa verrière rose"></div>
       <h3>Gare Saint-Jean</h3>
+      <p class="px">2 €</p>
     </a>
     </div>
   </div>
@@ -263,14 +286,14 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;display:flex;justify
   </div>
   <div>
     <h2>Votre famille, en dessin</h2>
-    <p class="des">À partir de 45 €</p>
+    <p class="des">À partir de 45 €</p>
     <p>Toute la tribu, vous en solo, ou le chat qui commande à la maison. Envoyez-moi une photo, je vous dessine sur mesure, en couleurs ou au trait noir.</p>
     <table class="tarifs">
       <thead><tr><td></td><th scope="col">Trait noir</th><th scope="col">En couleurs</th></tr></thead>
       <tbody>
-        <tr><th scope="row">1 personne</th><td>45 €</td><td>75 €</td></tr>
-        <tr><th scope="row">Par personne en plus</th><td>+ 20 €</td><td>+ 35 €</td></tr>
-        <tr><th scope="row">Par animal</th><td>+ 10 €</td><td>+ 20 €</td></tr>
+        <tr><th scope="row">1 personne</th><td>45 €</td><td>75 €</td></tr>
+        <tr><th scope="row">Par personne en plus</th><td>+ 20 €</td><td>+ 35 €</td></tr>
+        <tr><th scope="row">Par animal</th><td>+ 10 €</td><td>+ 20 €</td></tr>
       </tbody>
     </table>
     <p class="note">Vous recevez le dessin par mail, prêt à imprimer. La moitié à la commande, le reste à la fin. Une retouche offerte sur le croquis. Pour un usage personnel ; usage commercial sur devis.</p>
