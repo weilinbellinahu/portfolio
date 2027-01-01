@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fonds d'écran pour téléphone · Weilin Hu</title>
-<meta name="description" content="Les dessins de Weilin Hu pour l'écran de votre téléphone, 2 € chacun : six images fixes et six fonds animés pour iPhone.">
+<meta name="description" content="Les dessins de Weilin Hu pour l'écran de votre téléphone : six images fixes à 2 € et trois fonds animés pour iPhone à 3 €.">
 <meta property="og:title" content="Fonds d'écran pour téléphone · Weilin Hu">
-<meta property="og:description" content="Les dessins de Weilin Hu pour l'écran de votre téléphone, 2 € chacun : six images fixes et six fonds animés pour iPhone.">
+<meta property="og:description" content="Les dessins de Weilin Hu pour l'écran de votre téléphone : six images fixes à 2 € et trois fonds animés pour iPhone à 3 €.">
 <meta property="og:image" content="https://weilinhu.com/boutique/og-arche.jpg">
 <link rel="icon" type="image/png" href="avatar.png">
 <link rel="stylesheet" href="site.css?v=2">
@@ -26,6 +26,12 @@
 #bar[hidden]{display:none}#bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px}
 #bar small{display:block;color:var(--muted);font-size:14px}
 #go{background:var(--red);color:#fff;border-radius:3px;padding:13px 20px;font-weight:bold;text-decoration:none;white-space:nowrap}
+.lot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;max-width:860px;margin-top:32px;padding:18px 22px;border:1px solid var(--line);border-radius:6px}
+.lot h3{font-size:18px;letter-spacing:-.01em}
+.lot p{color:var(--muted);font-size:15px;margin-top:4px;max-width:46ch}
+.lot b{font-size:18px;white-space:nowrap}
+.lot .avant{color:var(--muted);text-decoration:line-through;font-weight:normal;font-size:15px;margin-right:7px}
+@media(max-width:560px){.lot{flex-direction:column;align-items:stretch}.lot .b{text-align:center}}
 .note{color:var(--muted);font-size:15px;max-width:62ch;margin-top:48px}
 body:has(#bar:not([hidden])){padding-bottom:84px}
 @media(max-width:820px){.g{grid-template-columns:1fr 1fr;gap:34px 16px}}
@@ -40,7 +46,7 @@ body:has(#bar:not([hidden])){padding-bottom:84px}
 </header>
 <main>
 <h1 class="titre">Fonds d'écran</h1>
-<p class="chapo">Un dessin à regarder cent fois par jour. 2 € chacun.</p>
+<p class="chapo">Un dessin à regarder cent fois par jour. 2 € l'image fixe, 3 € le fond animé.</p>
 <h2 class="sec" id="animes">Animés, pour iPhone</h2>
 <p class="intro">Le dessin bouge quelques secondes quand l'écran s'allume, puis s'arrête. Il faut un iPhone avec iOS 17 ou plus récent.</p>
 <div class="g">
@@ -48,20 +54,28 @@ body:has(#bar:not([hidden])){padding-bottom:84px}
     <div class="pic"><video src="boutique/fonds/anime-quais.mp4" poster="boutique/fonds/anime-quais.jpg" width="480" height="1040" muted loop playsinline preload="none" aria-label="Fond d'écran animé : une fête sur un bateau la nuit, des faisceaux de lumière colorée balaient le ciel"></video></div>
     <h3>La nuit sur les quais</h3>
     <p>Les lumières de la fête balaient le ciel.</p>
-    <div class="buy"><b>2 €</b><button type="button" class="b" data-id="anime-quais" data-nom="La nuit sur les quais, version animée pour iPhone" data-prix="2" data-anime="1" aria-pressed="false">Ajouter</button></div>
+    <div class="buy"><b>3 €</b><button type="button" class="b" data-id="anime-quais" data-nom="La nuit sur les quais, version animée pour iPhone" data-prix="3" data-anime="1" aria-pressed="false">Ajouter</button></div>
   </article>
   <article id="anime-petales">
     <div class="pic"><video src="boutique/fonds/anime-petales.mp4" poster="boutique/fonds/anime-petales.jpg" width="480" height="1040" muted loop playsinline preload="none" aria-label="Fond d'écran animé : une fille en noir court avec un bouquet de coquelicots, les pétales rouges s'envolent"></video></div>
     <h3>La fille aux coquelicots</h3>
     <p>Les pétales s'envolent de son bouquet.</p>
-    <div class="buy"><b>2 €</b><button type="button" class="b" data-id="anime-petales" data-nom="La fille aux coquelicots, version animée pour iPhone" data-prix="2" data-anime="1" aria-pressed="false">Ajouter</button></div>
+    <div class="buy"><b>3 €</b><button type="button" class="b" data-id="anime-petales" data-nom="La fille aux coquelicots, version animée pour iPhone" data-prix="3" data-anime="1" aria-pressed="false">Ajouter</button></div>
   </article>
   <article id="anime-chateau">
     <div class="pic"><video src="boutique/fonds/anime-chateau.mp4" poster="boutique/fonds/anime-chateau.jpg" width="480" height="1040" muted loop playsinline preload="none" aria-label="Fond d'écran animé : des feuilles d'automne volent devant un château, sous un ciel rose"></video></div>
     <h3>Le château en automne</h3>
     <p>Les feuilles s'envolent.</p>
-    <div class="buy"><b>2 €</b><button type="button" class="b" data-id="anime-chateau" data-nom="Le château en automne, version animée pour iPhone" data-prix="2" data-anime="1" aria-pressed="false">Ajouter</button></div>
+    <div class="buy"><b>3 €</b><button type="button" class="b" data-id="anime-chateau" data-nom="Le château en automne, version animée pour iPhone" data-prix="3" data-anime="1" aria-pressed="false">Ajouter</button></div>
   </article>
+</div>
+<div class="lot">
+  <div>
+    <h3>Les trois animés</h3>
+    <p>Les trois d'un coup, et vous économisez 2 €.</p>
+  </div>
+  <b><span class="avant">9 €</span>7 €</b>
+  <button type="button" class="b" data-id="anime-lot" data-nom="Les trois fonds animés pour iPhone" data-prix="7" data-nb="3" data-anime="1" data-lot="anime-petales anime-quais anime-chateau" aria-pressed="false">Ajouter</button>
 </div>
 <p class="intro">Pour les fonds animés, « Commander » ouvre votre messagerie avec la liste déjà remplie. Je vous réponds avec les informations pour payer par Wero, depuis l'application de votre banque, puis je vous envoie la Live Photo et les étapes pour l'installer.</p>
 <h2 class="sec">Images fixes, pour iPhone et Android</h2>
@@ -106,10 +120,13 @@ body:has(#bar:not([hidden])){padding-bottom:84px}
 <script src="paiement.js?v=1"></script>
 <script>
 const MAIL = "weilin.bellina.hu@gmail.com", choix = new Map(), $ = i => document.getElementById(i);
+// 取消勾选这些商品：打包和里面的单张不能同时在购物单里，否则同一张付两次钱
+function decocher(ids){ ids.forEach(id => { const b = document.querySelector('.b[data-id="' + id + '"]'); if (b && choix.has(id)) { choix.delete(id); b.setAttribute("aria-pressed", "false"); b.textContent = "Ajouter"; } }); }
 function maj(){
   const l = [...choix.values()], t = l.reduce((s, x) => s + +x.prix, 0);
   $("bar").hidden = !l.length;
-  $("tot").textContent = l.length + (l.length > 1 ? " fonds d'écran" : " fond d'écran") + " · " + t + " €";
+  const n = l.reduce((s, x) => s + (+x.nb || 1), 0);   // 打包那条算三张
+  $("tot").textContent = n + (n > 1 ? " fonds d'écran" : " fond d'écran") + " · " + t + " €";
   if (PAIEMENT.actif) document.querySelector("#bar small").textContent = l.some(x => x.anime) ? "Commande par mail" : "À télécharger après le paiement";
   $("go").href = "mailto:" + MAIL + "?subject=" + encodeURIComponent("Commande de fonds d'écran") + "&body=" + encodeURIComponent("Bonjour Weilin,\n\nJe souhaite commander :\n" + l.map(x => "- " + x.nom + " (" + x.prix + " €)").join("\n") + "\n\nTotal : " + t + " €\n\nMerci !");
 }
@@ -130,7 +147,14 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
 document.querySelectorAll(".b").forEach(b => {
   const d = b.dataset;
   b.setAttribute("aria-label", "Ajouter " + d.nom);
-  b.onclick = () => { const oui = !choix.has(d.id); oui ? choix.set(d.id, d) : choix.delete(d.id); b.setAttribute("aria-pressed", oui); b.textContent = oui ? "Ajouté ✓" : "Ajouter"; maj(); };
+  b.onclick = () => {
+    const oui = !choix.has(d.id);
+    oui ? choix.set(d.id, d) : choix.delete(d.id);
+    b.setAttribute("aria-pressed", oui); b.textContent = oui ? "Ajouté ✓" : "Ajouter";
+    if (oui) decocher(d.lot ? d.lot.split(" ")
+      : [...document.querySelectorAll(".b[data-lot]")].filter(x => x.dataset.lot.split(" ").includes(d.id)).map(x => x.dataset.id));
+    maj();
+  };
 });
 </script>
 </body>
