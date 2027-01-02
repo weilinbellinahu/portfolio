@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /calc-channel/
+Disallow: /k7m2x9p4q8r3/
+Disallow: /rest.html
+Disallow: /rest-fr.html
+
+Sitemap: https://weilinhu.com/sitemap.xml
