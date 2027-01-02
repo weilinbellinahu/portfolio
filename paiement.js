@@ -1,6 +1,6 @@
 // 站内收款：弹出付款框，不离开网站。
 // CLE 填 Stripe 的「可公开密钥」（pk_live_…）。留空 = 还没开通，「Commander」照旧走邮件
-const PAIEMENT = { CLE: "", API: "https://boutique-paiement.weilin-bellina-hu.workers.dev" };
+const PAIEMENT = { CLE: "pk_live_51UscpuHhI4aBkMBNF7ZWiMK8kcTWPC53b2BpmZ4byUAcnSntIJjNnj7X2x8aoMPvzm0gc76mNwYwYzVY8SnKtLoN00g0IlWhhF", API: "https://boutique-paiement.weilin-bellina-hu.workers.dev" };
 (() => {
   const C = Object.assign(PAIEMENT, window.PAIEMENT_TEST), RANGE = "commande-weilin";
   const el = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); e.append(...k); return e; };
